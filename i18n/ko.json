@@ -246,7 +246,7 @@
  "menuKeyZoom": "휠 확대, 드래그 이동",
  "menuKeyDay": "치즈의 하루: ← → 넘기기, Space 자동 넘기기, Esc 나가기",
  "menuKeyFull": "F 전체 화면",
- "menuMaking": "만든 과정",
+ "menuMaking": "제작",
  "menuClose": "메뉴 닫기",
  "menuHuntAria": "숨은 설화 찾기, 도감 열기",
  "menuHuntHidden": "숨김",
@@ -254,5 +254,6 @@
  "huntRestart": "처음부터 다시 찾기",
  "huntRestartQ": "찾은 설화를 모두 지우고 처음부터 다시 찾을까요?",
  "panelFull": "전체 화면으로 보면 더 좋아요",
- "huntTap": "눌러서 찾기"
+ "huntTap": "눌러서 찾기",
+ "menuSeams": "이음새"
 }

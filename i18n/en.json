@@ -246,7 +246,7 @@
  "menuKeyZoom": "Wheel to zoom, drag to move",
  "menuKeyDay": "Cheese's Day: ← → to turn, Space to auto-play, Esc to leave",
  "menuKeyFull": "F for full screen",
- "menuMaking": "How it was made",
+ "menuMaking": "Making",
  "menuClose": "Close the menu",
  "menuHuntAria": "Find the hidden folk tales, opens the album",
  "menuHuntHidden": "hidden",
@@ -254,5 +254,6 @@
  "huntRestart": "Start the hunt over",
  "huntRestartQ": "Clear every folk tale you found and start the hunt over?",
  "panelFull": "Best in full screen",
- "huntTap": "Tap to find"
+ "huntTap": "Tap to find",
+ "menuSeams": "Seams"
 }

@@ -246,7 +246,7 @@
  "menuKeyZoom": "ホイールで拡大、ドラッグで移動",
  "menuKeyDay": "チーズの一日：← → でめくる、Space で自動再生、Esc で終了",
  "menuKeyFull": "F で全画面",
- "menuMaking": "制作の過程",
+ "menuMaking": "制作",
  "menuClose": "メニューを閉じる",
  "menuHuntAria": "隠れた昔話を探す、図鑑を開く",
  "menuHuntHidden": "非表示",
@@ -254,5 +254,6 @@
  "huntRestart": "最初から探し直す",
  "huntRestartQ": "見つけた昔話をすべて消して、最初から探し直しますか？",
  "panelFull": "全画面で見るのがおすすめ",
- "huntTap": "タップで見つける"
+ "huntTap": "タップで見つける",
+ "menuSeams": "つなぎ目"
 }

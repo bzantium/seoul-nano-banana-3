@@ -51,12 +51,11 @@ html:lang(ja) #sheet,html:lang(zh-Hans) #sheet{word-break:normal;line-break:stri
 #sheet .mFoot p{margin:0;font-size:12px;opacity:1}
 #sheet .mKeys{opacity:.6;margin-bottom:6px}
 #sheet .mKeys span{display:block}
-#sheet .mMaking{display:flex;align-items:center;gap:6px;opacity:.6}
 #sheet .mFoot .lic{margin:0;opacity:.6}
 #sheet .tog.mLink{background:none;padding:0 4px;border-radius:6px;min-height:44px;font-size:12px;text-decoration:underline;text-underline-offset:3px;color:inherit}
 #sheet .tog.mLink.on{background:none;color:var(--gold,#ffd54a)}
 #sheet .mReset{display:block;margin:2px 0 0 -4px;opacity:.5}
-@media (hover:hover){#sheet .mBig:hover,#sheet .mAlbum:hover{background:rgba(255,255,255,.11)} #sheet .mReset:hover,#sheet .mMaking:hover{opacity:.85}}
+@media (hover:hover){#sheet .mBig:hover,#sheet .mAlbum:hover{background:rgba(255,255,255,.11)} #sheet .mReset:hover{opacity:.85}}
 @media (hover:none),(pointer:coarse){#sheet .mKeys{display:none}}
 #sheet .mX{position:sticky;top:-10px;float:right;z-index:2;width:44px;height:44px;margin:-6px -8px 0 8px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.08);color:var(--silk,#f3e9d8)}
 #sheet .mX svg{width:18px;height:18px}
@@ -97,7 +96,7 @@ html:lang(ja) #sheet,html:lang(zh-Hans) #sheet{word-break:normal;line-break:stri
     const hunt = el("div", "mHunt", [huntGo]);      // owner 12/09: the whole row opens the album (no separate album button)
     const chips = el("div", "row mChips");
     const keys = el("p", "mKeys", [el("span"), el("span"), el("span")]);
-    const making = el("p", "mMaking", [el("span")]);
+    const hMake = el("h3", "mH"), making = el("div", "row mChips mMaking");    // owner 12/09: 제작, chips like 둘러보기
     const foot = el("div", "mFoot");
 
     // order (mobile first, desktop the same)
@@ -107,10 +106,10 @@ html:lang(ja) #sheet,html:lang(zh-Hans) #sheet{word-break:normal;line-break:stri
     chips.after(langH, langs);
     if (help) help.hidden = true;
     baseRow.hidden = true; aRow.hidden = true;     // what is left in them: bFollowCat and bPlay (already hidden), nothing
-    for (const b of [bSeams, resetBtn]) b.classList.add("mLink");
+    resetBtn.classList.add("mLink"); bSeams.removeAttribute("data-i18n");
     resetBtn.classList.add("mReset");
     making.append(bSeams);
-    foot.append(keys, making);
+    foot.append(keys); langs.after(hMake, making);
     if (lic) foot.append(lic);
     foot.append(resetBtn);
     sheet.append(foot);                            // after the hidden story list, so it is last
@@ -135,7 +134,7 @@ html:lang(ja) #sheet,html:lang(zh-Hans) #sheet{word-break:normal;line-break:stri
       huntB.textContent = t("entryHunt"); const hid = !!(Alive.hunt && Alive.hunt.off); huntN.textContent = found + "/" + N + (hid ? " (" + t("menuHuntHidden") + ")" : ""); huntGo.classList.toggle("mHid", hid);
       huntGo.setAttribute("aria-label", t("menuHuntAria")); hunt.hidden = !huntOn() || !!Alive.failed;
       keys.children[0].textContent = t("menuKeyZoom"); keys.children[1].textContent = t("menuKeyDay"); keys.children[2].textContent = t("menuKeyFull");
-      making.firstChild.textContent = t("menuMaking");
+      hMake.textContent = t("menuMaking"); bSeams.textContent = t("menuSeams");
       xBtn.setAttribute("aria-label", t("menuClose")); xBtn.title = t("menuClose");
       hEnjoy.hidden = day.hidden && hunt.hidden;
     }
