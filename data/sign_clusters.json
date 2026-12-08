@@ -345,7 +345,10 @@
     "y": 1700,
     "w": 99,
     "h": 100,
-    "win": 16
+    "win": 16,
+    "accept": [
+     "국밥포차1번지"
+    ]
    },
    {
     "k": 104,
@@ -355,7 +358,10 @@
     "y": 1725,
     "w": 100,
     "h": 80,
-    "win": 15
+    "win": 15,
+    "accept": [
+     "국밥포차1번지"
+    ]
    },
    {
     "k": 110,
@@ -365,16 +371,17 @@
     "y": 1845,
     "w": 138,
     "h": 120,
-    "win": 15
+    "win": 15,
+    "skip_readback": "box lies on the 만두가게 board (checked there)"
    },
    {
     "k": 115,
-    "text": "만두",
-    "old": "만질",
-    "x": 18171,
-    "y": 1820,
-    "w": 142,
-    "h": 80,
+    "text": "만두가게",
+    "old": "만질 | renamed 만두가게 (review)",
+    "x": 18170,
+    "y": 1824,
+    "w": 148,
+    "h": 148,
     "win": 16
    }
   ]
@@ -731,12 +738,13 @@
     "k": "r1",
     "text": "버스정류장",
     "old": "버스 (mangled road paint)",
-    "x": 3950,
-    "y": 2445,
-    "w": 215,
-    "h": 105,
+    "x": 3972,
+    "y": 2436,
+    "w": 222,
+    "h": 128,
     "win": 3,
-    "desc": "inside the white bus-stop box on the road, paint exactly \"버스정류장\" (5 syllables: 버 스 정 류 장) in white road paint, flat on the asphalt and foreshortened in perspective (wide and squat), in clean standard Korean road-marking letters on ONE line, upright and readable for the viewer of this picture (not upside down, not mirrored, not rotated); keep the box outline"
+    "desc": "inside the white bus-stop box on the road, paint exactly \"버스정류장\" (5 syllables: 버 스 정 류 장) in white road paint, flat on the asphalt and foreshortened in perspective (wide and squat), in clean standard Korean road-marking letters on ONE line, upright and readable for the viewer of this picture (not upside down, not mirrored, not rotated); keep the box outline",
+    "kind": "white road marking on the asphalt: plain, thick, evenly spaced block letters as painted on a Korean bus lane, five clean syllables 버 스 정 류 장 in one slanted line, no extra strokes; the letters fill only the middle two-thirds of the white area, leaving bare asphalt at both ends"
    },
    {
     "k": "r2",
@@ -1574,6 +1582,76 @@
     "h": 28,
     "win": 3,
     "desc": "the palace hall name board: dark navy-black board, thin gilded frame, gold brush calligraphy of the three hanja 勤 (diligent: 堇 on the left, 力 on the right, NO four dots at the bottom), 政, 殿, written right to left so from the viewer's left it shows 殿 政 勤; same size and position"
+   }
+  ]
+ },
+ {
+  "name": "night_sundae",
+  "x0": 17204,
+  "x1": 17316,
+  "y0": 1753,
+  "y1": 1867,
+  "pad": 3,
+  "items": [
+   {
+    "k": "ns0",
+    "text": "순대국밥",
+    "old": "순대저컨 (review find, 2026-12-08)",
+    "x": 17206,
+    "y": 1756,
+    "w": 108,
+    "h": 108,
+    "win": 15
+   }
+  ]
+ },
+ {
+  "name": "inventory_extra",
+  "x0": 15728,
+  "x1": 20809,
+  "y0": 0,
+  "y1": 2720,
+  "pad": 3,
+  "items": [
+   {
+    "k": "inv0",
+    "text": "국수집",
+    "old": "촌동식당 (strict inventory, 2026-12-08)",
+    "x": 15728,
+    "y": 1414,
+    "w": 47,
+    "h": 31,
+    "win": 13
+   },
+   {
+    "k": "inv1",
+    "text": "한약방",
+    "old": "리우당 (strict inventory, 2026-12-08)",
+    "x": 16739,
+    "y": 2181,
+    "w": 17,
+    "h": 53,
+    "win": 14
+   },
+   {
+    "k": "inv2",
+    "text": "택배",
+    "old": "564ㅂ (strict inventory, 2026-12-08)",
+    "x": 20319,
+    "y": 2523,
+    "w": 43,
+    "h": 32,
+    "win": 17
+   },
+   {
+    "k": "inv3",
+    "text": "동네야식",
+    "old": "?네야식 (strict inventory, 2026-12-08)",
+    "x": 20767,
+    "y": 1228,
+    "w": 42,
+    "h": 15,
+    "win": 18
    }
   ]
  }

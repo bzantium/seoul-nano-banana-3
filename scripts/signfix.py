@@ -37,9 +37,10 @@ def prompt(items, bx):
 def readback(img, b, want):
     crop = img.crop((max(0, b[0] - 6), max(0, b[1] - 6), min(1024, b[2] + 6), min(1024, b[3] + 6)))
     crop = crop.resize((crop.width * 3, crop.height * 3), Image.LANCZOS)
-    r = vision.ask(crop, "Read the Korean text on this shop signboard exactly as written, character by character. Reply as JSON {\"text\": \"...\"}.", f"readback_{want}", model=vision.PRO) or {}
+    r = vision.ask(crop, "Transcribe the lettering on this board character by character. Write exactly the glyphs you see, even if they form a non-word or a misspelling; do not autocorrect, do not complete missing characters, use ? for unreadable glyphs. Reply as JSON {\"text\": \"...\"}.", f"readback_{want}", model=vision.PRO) or {}
     got = (r.get("text") or "").replace(" ", "")
-    return got, got == want.replace(" ", "")
+    w = want.replace(" ", ""); hanja = any("\u4e00" <= ch <= "\u9fff" for ch in w)
+    return got, got == w or (hanja and got[::-1] == w)          # gate boards read right to left
 
 def edit(tag, base, items, bx):
     m = np.zeros((1024, 1024), np.uint8)

@@ -66,6 +66,18 @@ The model id is `image_model` in `config.json` (or set `SCROLL_MODEL`). Every im
    `scripts/contact2.py` makes before/after sheets. The clusters in `data/sign_clusters.json` were chosen by hand
    for this scroll from the inventory, so a rerun needs its own file in the same format
    ([known issues](docs/known_issues.md)).
+   Second pass: `scripts/signfix2.py <cluster>[:<board>,...] ... | all` repaints the clusters in the 2K windows
+   with context masks and hand-brushed lettering, before the windows are upscaled again.
+   `scripts/readback8k.py <window> ...` is the strict read-back on the 8K scroll.
+   `scripts/touchup8k.py <window> ...` re-upscales and pastes the boards that fail it, and
+   `scripts/fixboard8k.py <cluster>:<board> ...` repaints a board at 8K scale.
+   `scripts/inventory8k.py <x0> <x1> <y0> <y1> <out.json>` lists every board's lettering as drawn.
+   `scripts/sign_metrics.py <out.tsv>` measures boards against their surroundings, and
+   `scripts/sign_sheet.py <before.tif> <after.tif> <out.jpg>` makes a before/after sheet.
+   8K detail fixes: `scripts/fix_region8k.py <tag> <x> <y> <w> <h> <prompt file>` repaints a region at 8K scale,
+   and `scripts/region_to2k.py <tag> <crop x> <crop y>` carries the fix into the 2K window.
+   Checks: `scripts/scan_seams8k.py` and `scripts/patch_borders.py` (seams and patch borders), and
+   `scripts/anatomy_sweep.py` (figures).
 7. **Build.** `scripts/build.py` stitches the windows (`scripts/stitch.py`, pyvips, streaming), writes the
    pyramidal TIFF, the Deep Zoom tiles, the overview and `viewer/scroll.json`, and the seam metrics in
    `data/seams.json`.
