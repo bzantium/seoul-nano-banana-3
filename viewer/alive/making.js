@@ -2,31 +2,31 @@
 // (five languages), its own styles, images under alive/making/. The seam overlay stays one tap away on card 2.
 (() => {
   const S = {
-    ko: { open: "다섯 단계로 보기", title: "만든 과정", prev: "이전", next: "다음", close: "닫기", seams: "이음새 보기", blog: "블로그에서 자세히 보기",
+    ko: { open: "제작 과정", title: "제작 과정", prev: "이전", next: "다음", close: "닫기", seams: "이음새 보기", blog: "블로그에서 자세히 보기",
       c: [["한 장의 밑그림", "먼저 Nano Banana 3가 새벽부터 밤까지 하루 전체를 8:1 그림 한 장에 그렸어요. 이후 모든 단계는 이 구도 위에 디테일만 더해요."],
           ["19개 창으로 다시 그리기", "밑그림을 겹치는 창 19개로 나눠 하나씩 다시 그렸어요. 이웃 창의 가장자리를 마스크로 그대로 지키며 그려서 이음새가 보이지 않아요."],
           ["8K로 키우기", "각 창을 2K에서 8K로 키웠어요. 구도는 그대로 두고 붓 자국과 종이 질감이 살아나요. 왼쪽이 2K, 오른쪽이 8K예요."],
           ["틀린 곳만 고치기", "엉터리 간판, 뭉개진 사람, 가짜 서명은 그 부분만 마스크로 다시 그렸어요. 나머지 픽셀은 그대로예요. 간판은 다른 모델이 글자를 그대로 읽어 낼 때까지 고쳤어요."],
           ["치즈를 걷게 하기", "전단지 속 치즈를 떼어 내고 빈자리를 메운 뒤, 걷는 동작 8프레임을 투명 배경으로 한 번에 받았어요. 그림은 그대로 두고 치즈만 그 위를 걸어요."]] },
-    en: { open: "See it in five steps", title: "How it was made", prev: "Back", next: "Next", close: "Close", seams: "Show the seams", blog: "The full story on the blog",
+    en: { open: "How it was made", title: "How it was made", prev: "Back", next: "Next", close: "Close", seams: "Show the seams", blog: "The full story on the blog",
       c: [["One sketch of the whole day", "Nano Banana 3 first painted the whole day, dawn to night, as one 8:1 picture. Every later step only adds detail to this layout."],
           ["Repainted in 19 windows", "The sketch was cut into 19 overlapping windows and each was repainted. A mask kept the neighbouring window's edge as it was, so no joins show."],
           ["Upscaled to 8K", "Each window went from 2K to 8K. The layout stays put while brush strokes and paper texture come through. Left 2K, right 8K."],
           ["Fixing only what was wrong", "Nonsense signs, smeared figures and fake signatures were repainted inside a mask, leaving every other pixel alone. A sign counted as fixed only when a second model read it back letter for letter."],
           ["Making Cheese walk", "Cheese was lifted out of the poster and the spot filled in, then her walk came back as eight frames on a transparent background in one request. The painting stays as it is; only she moves."]] },
-    ja: { open: "5つのステップで見る", title: "制作の流れ", prev: "戻る", next: "次へ", close: "閉じる", seams: "つなぎ目を表示", blog: "ブログで詳しく見る",
+    ja: { open: "制作の流れ", title: "制作の流れ", prev: "戻る", next: "次へ", close: "閉じる", seams: "つなぎ目を表示", blog: "ブログで詳しく見る",
       c: [["一日を一枚の下絵に", "まず Nano Banana 3 が夜明けから夜までの一日を8:1の一枚の絵に描きました。以降の工程はこの構図に細部を足すだけです。"],
           ["19の窓に分けて描き直す", "下絵を重なり合う19の窓に分け、一つずつ描き直しました。隣の窓の端をマスクでそのまま守るので、つなぎ目が見えません。"],
           ["8Kに拡大", "各窓を2Kから8Kに拡大しました。構図はそのままに、筆の跡と紙の質感が出てきます。左が2K、右が8Kです。"],
           ["間違った所だけ直す", "でたらめな看板、崩れた人物、偽のサインは、その部分だけマスクで描き直しました。ほかの画素はそのままです。看板は別のモデルが一字一句読み取れるまで直しました。"],
           ["チーズを歩かせる", "貼り紙からチーズを切り出して跡を埋め、歩く8コマを透明背景で一度に受け取りました。絵はそのままで、チーズだけがその上を歩きます。"]] },
-    "zh-Hans": { open: "分五步看看", title: "制作过程", prev: "上一步", next: "下一步", close: "关闭", seams: "显示接缝", blog: "在博客中查看详情",
+    "zh-Hans": { open: "制作过程", title: "制作过程", prev: "上一步", next: "下一步", close: "关闭", seams: "显示接缝", blog: "在博客中查看详情",
       c: [["一整天的草图", "先由 Nano Banana 3 把从黎明到夜晚的一整天画成一张 8:1 的画。之后的每一步都只是在这个构图上添加细节。"],
           ["分成 19 个窗口重画", "把草图切成 19 个相互重叠的窗口，逐个重画。用遮罩保留相邻窗口的边缘，所以看不出接缝。"],
           ["放大到 8K", "每个窗口从 2K 放大到 8K。构图不变，笔触和纸张质感显现出来。左边是 2K，右边是 8K。"],
           ["只改错的地方", "乱码招牌、模糊的人物和假签名，只在遮罩内重画，其余像素保持不变。招牌要等另一个模型能逐字读出来才算改好。"],
           ["让芝士走起来", "把芝士从寻猫启事里抠出来并补好空位，再一次请求拿到透明背景的 8 帧走路动画。画面保持原样，只有芝士在上面走。"]] },
-    es: { open: "Verlo en cinco pasos", title: "Cómo se hizo", prev: "Atrás", next: "Siguiente", close: "Cerrar", seams: "Ver las uniones", blog: "La historia completa en el blog",
+    es: { open: "Cómo se hizo", title: "Cómo se hizo", prev: "Atrás", next: "Siguiente", close: "Cerrar", seams: "Ver las uniones", blog: "La historia completa en el blog",
       c: [["Un boceto de todo el día", "Primero Nano Banana 3 pintó el día entero, del alba a la noche, en una sola imagen 8:1. Cada paso posterior solo añade detalle a esta composición."],
           ["Repintado en 19 ventanas", "El boceto se dividió en 19 ventanas solapadas y cada una se repintó. Una máscara conservó el borde de la ventana vecina, así que no se notan las uniones."],
           ["Ampliado a 8K", "Cada ventana pasó de 2K a 8K. La composición no se mueve y aparecen el trazo del pincel y la textura del papel. A la izquierda 2K, a la derecha 8K."],
@@ -101,7 +101,7 @@ html:lang(ja) #making .pg,html:lang(zh-Hans) #making .pg{word-break:normal;line-
   const row = document.querySelector("#sheet .mMaking");
   if (!row) { if (n < 600) setTimeout(() => hook(n + 1), 100); return; }
   {
-    const b = document.createElement("button"); b.type = "button"; b.className = "mLink mMake"; b.onclick = open;
+    const b = document.createElement("button"); b.type = "button"; b.className = "tog mMake"; b.onclick = open;
     const seams = document.getElementById("bSeams"); seams && seams.parentElement === row ? row.insertBefore(b, seams) : row.appendChild(b);
     const lab = () => { b.textContent = L().open; if (el.classList.contains("on")) draw(); };
     lab(); new MutationObserver(lab).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

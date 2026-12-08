@@ -246,7 +246,7 @@
  "menuKeyZoom": "滚轮缩放，拖动移动",
  "menuKeyDay": "芝士的一天：← → 翻页，Space 自动翻页，Esc 退出",
  "menuKeyFull": "F 全屏",
- "menuMaking": "制作过程",
+ "menuMaking": "制作",
  "menuClose": "关闭菜单",
  "menuHuntAria": "寻找隐藏的传说，打开图鉴",
  "menuHuntHidden": "已隐藏",
@@ -254,5 +254,6 @@
  "huntRestart": "从头重新寻找",
  "huntRestartQ": "要清除所有已找到的传说，从头重新寻找吗？",
  "panelFull": "全屏观看效果更好",
- "huntTap": "点一下找到"
+ "huntTap": "点一下找到",
+ "menuSeams": "接缝"
 }

@@ -246,7 +246,7 @@
  "menuKeyZoom": "Rueda para acercar, arrastra para moverte",
  "menuKeyDay": "El día de Queso: ← → para pasar, Espacio para avanzar solo, Esc para salir",
  "menuKeyFull": "F para pantalla completa",
- "menuMaking": "Cómo se hizo",
+ "menuMaking": "Creación",
  "menuClose": "Cerrar el menú",
  "menuHuntAria": "Buscar las leyendas ocultas, abre el álbum",
  "menuHuntHidden": "oculta",
@@ -254,5 +254,6 @@
  "huntRestart": "Empezar la búsqueda de nuevo",
  "huntRestartQ": "¿Borrar todas las leyendas encontradas y empezar la búsqueda de nuevo?",
  "panelFull": "Mejor a pantalla completa",
- "huntTap": "Toca para encontrar"
+ "huntTap": "Toca para encontrar",
+ "menuSeams": "Uniones"
 }
