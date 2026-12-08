@@ -1,17 +1,19 @@
 """Checks table for the people refine: one row per region the driver handled (latest check of each), written to a new
 out/pilot/checks_table_vN.tsv and printed. Usage: people_table.py <region dir name> [...]"""
+import sys
+if __name__ == "__main__" and (len(sys.argv) < 2 or sys.argv[1:2] in (["-h"], ["--help"])): sys.exit(__doc__)
 import sys, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; P = ROOT / "out/pilot"
 rows = [["region", "people", "edge ratio before>after", "anatomy highs before>after", "new highs", "pose flagged", "restored",
          "signs max diff", "read-back", "seam increase", "stories", "verdict", "applied", "retried ok", "kept original"]]
-runs = [json.loads(l) for l in open(ROOT / "data/people_runs.jsonl")]
+runs = [json.loads(l) for l in open(ROOT / "data/people_runs.jsonl")] if (ROOT / "data/people_runs.jsonl").exists() else []
 for name in sys.argv[1:]:
     d = P / name; cs = sorted(d.glob("checks_v*/checks.json"), key=lambda q: q.stat().st_mtime)
     if not cs: rows.append([name, "", "", "", "", "", "", "", "", "", "", "no check", "", "", ""]); continue
     c = json.load(open(cs[-1])); sh, an, sg, se = c["sharpness"], c["anatomy"], c["signs"], c["seams"]
     rp = P / (name + "_r") / "restored.json"; rest = len(json.load(open(rp))["restored"]) if rp.exists() else 0
-    al = [json.loads(l) for l in open(ROOT / "data/apply_region_log.jsonl") if l.strip()]
+    al = [json.loads(l) for l in open(ROOT / "data/apply_region_log.jsonl") if l.strip()] if (ROOT / "data/apply_region_log.jsonl").exists() else []
     done = [a.get("region") for a in al if a.get("region") in (name, name + "_r", name + "_t")]
     applied = bool(done) or any(r.get("event") == "applied" and r.get("name") in (name, name + "_r") for r in runs)
     rt = P / (name + "_t") / "verdict_after_retry.json"; rv = json.load(open(rt)) if rt.exists() else {}

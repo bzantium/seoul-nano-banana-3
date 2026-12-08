@@ -15,3 +15,4 @@
 {"cluster": 42, "text": "한약방", "ok": true, "blur_sigma": 1.3, "edge_ratio": 1.09, "window": 14}
 {"cluster": 42, "text": "택배", "ok": true, "blur_sigma": 0.4, "edge_ratio": 1.06, "window": 17}
 {"cluster": 42, "text": "동네야식", "ok": true, "blur_sigma": 0.7, "edge_ratio": 1.02, "window": 18}
+{"cluster": 14, "text": "건어물", "ok": true, "blur_sigma": 0.7, "edge_ratio": 1.0, "window": 8}

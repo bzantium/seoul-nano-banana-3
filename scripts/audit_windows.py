@@ -5,10 +5,12 @@ For each people apply recorded in out/win/history (state before = that copy, sta
            such as signature removals or a neighbouring apply, overwritten from the stale TIF)
 and for each window, every sign board compared with the copy taken before the first people apply (max abs diff).
 Writes out/audit/audit_vN.json plus a map PNG per finding. Usage: audit_windows.py"""
+import sys
+if __name__ == "__main__" and (len(sys.argv) < 1 or sys.argv[1:2] in (["-h"], ["--help"])): sys.exit(__doc__)
 import sys, json, re
 from pathlib import Path
 import numpy as np, pyvips
-ROOT = Path(__file__).resolve().parent.parent; HI = ROOT / "out/win/history"; P = ROOT / "out/pilot"; O = ROOT / "out/audit"; O.mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent; HI = ROOT / "out/win/history"; P = ROOT / "out/pilot"; O = ROOT / "out/audit"; O.mkdir(parents=True, exist_ok=True)
 pyvips.cache_set_max(0)
 WW, HH, STEP = 6120, 10880, 4496
 signs = [(it["x"] * 4, it["y"] * 4, it["w"] * 4, it["h"] * 4, it["text"]) for c in json.load(open(ROOT / "data/sign_clusters.json")) for it in c["items"]]

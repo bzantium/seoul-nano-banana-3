@@ -4,12 +4,14 @@ records which operation family last changed each pixel (|diff| > 3). Overwrites 
 regressions candidates; a map PNG and a before/after crop sheet are written per finding.
 Families: w08_v7_r / w08_v7_t -> w08_v7; han_v4_r / _t -> han_v4; region_sigS6_v2 -> sigS6_v2 (each sig run its own).
 Usage: audit_overwrite.py   -> out/audit/overwrite_vN.json"""
+import sys
+if __name__ == "__main__" and (len(sys.argv) < 1 or sys.argv[1:2] in (["-h"], ["--help"])): sys.exit(__doc__)
 import json
 from pathlib import Path
 import numpy as np, pyvips
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
-ROOT = Path(__file__).resolve().parent.parent; HI = ROOT / "out/win/history"; O = ROOT / "out/audit"; O.mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent; HI = ROOT / "out/win/history"; O = ROOT / "out/audit"; O.mkdir(parents=True, exist_ok=True)
 pyvips.cache_set_max(0); WW, HH = 6120, 10880
 def fam(f):
     t = f.name.split("Z__", 1)[1][:-4]

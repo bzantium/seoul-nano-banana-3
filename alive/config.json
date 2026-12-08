@@ -1,0 +1,4 @@
+{
+  "image_model": "gemini-nano-banana-3",
+  "scroll_tif": "../.cache/scroll8k.tif"
+}

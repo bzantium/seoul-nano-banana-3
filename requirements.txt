@@ -2,3 +2,4 @@ pyvips[binary]>=2.2   # bundles libvips; or install libvips and use plain pyvips
 numpy>=1.26
 Pillow>=10
 fonttools[woff]>=4.50
+opencv-python-headless>=4.8   # the life layer asset scripts (alive/scripts)

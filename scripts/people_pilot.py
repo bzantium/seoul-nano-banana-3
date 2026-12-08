@@ -72,7 +72,7 @@ people = []                                    # region coords
 DSTEP = 1024                                   # detection tiles overlap by half, so anyone under 1024 px tall is whole in one of them
 dgrid = [(min(x, W - T), min(y, H - T)) for y in range(0, H - T + DSTEP, DSTEP) for x in range(0, W - T + DSTEP, DSTEP)]
 dgrid = list(dict.fromkeys(dgrid))
-PREV = json.load(open(os.environ["PEOPLE_FROM"])) if os.environ.get("PEOPLE_FROM") else (json.load(open(OUT / "people.json")) if RESUME and (OUT / "people.json").exists() else None)   # reuse a finished detection (no billed calls)
+PREV = json.load(open(os.environ["PEOPLE_FROM"])) if os.environ.get("PEOPLE_FROM") else (json.load(open(OUT / "people.json")) if RESUME and (OUT / "people.json").exists() else None)   # reuse a finished detection (no new model calls)
 if PREV: assert PREV["region"] == [X0, Y0, W, H], "PEOPLE_FROM is for another region"; dgrid = []
 from concurrent.futures import ThreadPoolExecutor
 POOL = int(os.environ.get("POOL", "4"))

@@ -1,8 +1,9 @@
-# How the seams and signs were checked
+# How the scroll and the life layer were checked
 
-The scroll is 19 tall windows painted one after another and joined side by side, so there are two ways
-it can fail: a visible seam where two windows meet, and garbled lettering on the hundreds of painted signs.
-This page lists what was measured and what was checked by eye.
+The scroll is 19 tall windows painted one after another and joined side by side, so it can fail in a few
+ways: a visible seam where two windows meet, garbled lettering on the hundreds of painted signs, and broken
+figures in the crowds. The life layer adds its own: a hole or a ghost where a figure was lifted out, and motion
+that stutters. This page lists what was measured and what was checked by eye.
 
 ## Seams
 
@@ -91,6 +92,48 @@ named by its context, repainted and read back.
    scribbles on distant buildings under about 20 px at 2K, which were left as they are.
 
 ![before and after: every board the strict read-back or the inventory caught, left before, right after](figures/signs_contact.jpg)
+
+## People
+
+The windows were painted at 2K and upscaled, so small figures came out soft or broken (merged limbs, faces
+that melt into the crowd). Every figure on the 8K scroll was found and repainted, region by region.
+
+1. **Find.** `scripts/people_pilot.py` lists every person in a region with gemini-3.1-pro-preview on 2048 px tiles,
+   with a box, a role (vendor, child, rider and so on) and what they are doing.
+2. **Repaint.** Each tile is a hard-mask edit: only the figure boxes are open in the mask, and the prompt asks
+   for the same people in the same poses, painted at the scroll's brush scale.
+3. **Check** (`scripts/check_region.py`, one `checks.json` per region): sharpness parity with the paint around
+   (contrast-normalised edge steepness), anatomy of every figure read before and after, a structured pose read
+   (count, role, action, facing) compared in code, seams on every tile edge, the stories in the region, and every
+   sign board pixel-identical plus the strict read-back. A failed model call counts as a fail.
+4. **Retry, or keep the original.** A figure that fails is repainted again from its original pixels with its own
+   role and pose in the prompt, at most twice. A figure that still fails keeps its original pixels.
+5. **Apply.** `scripts/apply_region.py` blends a region into the 8K windows inside the figure masks only, with the
+   sign boxes cut out of the masks, and refuses to write if any board would change.
+
+Over 18 regions and 650 figures, figures read with a serious anatomy problem went from 289 to 47, and 72
+figures kept their original pixels. `scripts/audit_windows.py` replays every apply from the window history and
+counts the pixels changed outside the figure boxes; the only ones are the feathered edges of the masks.
+Boards that the two overlapping windows held in different versions were made the same
+(`scripts/copy_board.py`), so the stitch shows one board.
+
+## The life layer
+
+1. **No hole where a figure was.** A lifted figure leaves the clean painting from layer decomposition (or a
+   hard-mask edit on plain backgrounds), blended into the painting. Each patch is measured in a 4 px ring
+   just outside its mask, as the mean absolute difference from the painting (0 to 255): from 0.47 for the
+   poster to 6.01 for the rider, whose patch sits on a busy street; each was also looked at at 100%.
+2. **Sprites in the painting's style.** Walk and idle frames come from single sheets on a transparent background,
+   aligned per frame (paw baseline and body centroid), and checked for halos on dark and light ground.
+3. **Figures in front stay in front.** Occluders are painting pixels cut with a model matte, drawn over a moving
+   figure only when its feet are above the occluder's base line.
+4. **Same ground.** The patches and occluders were cut against one build of the scroll. After the people repaint,
+   the painting under each of them was put back to those pixels and compared again inside each asset's
+   alpha: a mean difference under 0.1 (0 to 255), the rounding of the JPEG tiles.
+5. **Motion.** `alive/scripts/record.mjs` records the viewer frame by frame on a fake page clock, so every frame
+   is complete; the stills of every scene and the full walk on phone and desktop sizes were looked at frame by
+   frame. A real-time run with the CPU throttled 4x stands in for a mid-range phone. With reduced motion set,
+   the life layer stays off until it is turned on from the menu.
 
 ## The viewer
 

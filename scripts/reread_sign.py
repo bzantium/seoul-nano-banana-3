@@ -1,6 +1,8 @@
 """A region check failed only on a sign read-back while the board is pixel-identical (max diff 0): re-read that board on
 tight crops of region_after (pad 6 and 12) and on the LIVE 8K windows that hold it (pad 24; apply never writes boards).
 If every live read passes, write checks_v(N+1) with the evidence (v N kept). Usage: reread_sign.py <pilot dir>"""
+import sys
+if __name__ == "__main__" and (len(sys.argv) < 2 or sys.argv[1:2] in (["-h"], ["--help"])): sys.exit(__doc__)
 import sys, json, shutil
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))

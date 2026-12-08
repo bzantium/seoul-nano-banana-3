@@ -39,7 +39,7 @@ def run(ci, it):
     if os.environ.get("ERASE_FIRST"):              # the model copies broken glyphs it can see: clear them, then letter fresh
         r = nb.call(f"board8k_{tag}_erase", F / f"{tag}_erased", "Image 2 marks an area of this painting. Repaint only the white area as the plain "
                     "surface around it (same material, texture and light), with no letters, marks or lines. Keep everything else unchanged.",
-                    images=[(F / f"{tag}_base.png", "base_image"), (F / f"{tag}_emask.png", "mask")], size="1K", ar="1:1")
+                    images=[(F / f"{tag}_base.png", "base_image"), (F / f"{tag}_emask.png", "mask")], size="1K", ar="1:1", model_id=os.environ.get("SCROLL_MODEL") or None)
         if r["files"]:
             er = Image.open(F / f"{tag}_erased.png").convert("RGB").resize((1024, 1024), Image.LANCZOS); mm = np.asarray(Image.fromarray(em), np.float32)[..., None] / 255
             base = Image.fromarray((np.asarray(er, np.float32) * mm + np.asarray(base, np.float32) * (1 - mm)).round().astype(np.uint8)); base.save(F / f"{tag}_base.png")
@@ -50,7 +50,7 @@ def run(ci, it):
          'No other text. Keep everything outside the white area unchanged.')
     for attempt in range(3):
         r = nb.call(f"board8k_{tag}_{attempt}", F / f"{tag}_fixed{attempt}", P, images=[(F / f"{tag}_base.png", "base_image"), (F / f"{tag}_mask.png", "mask")],
-                    size="1K", ar="1:1")
+                    size="1K", ar="1:1", model_id=os.environ.get("SCROLL_MODEL") or None)
         if not r["files"]: continue
         fx = Image.open(F / f"{tag}_fixed{attempt}.png").convert("RGB").resize((1024, 1024), Image.LANCZOS)
         pw, ph = max(24, w // 4), max(24, h // 4)

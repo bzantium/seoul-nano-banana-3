@@ -50,14 +50,14 @@
   },
   "m8k": {
    "edge_ratio_band_max": 1.294,
-   "edge_ratio_band_p90": 1.22,
+   "edge_ratio_band_p90": 1.221,
    "scale": 4,
-   "keep_mad": 5.33,
-   "overlap_mad": 6.71,
-   "repainted_part_mad": 10.62,
-   "boundary_ratio": 0.798,
-   "boundary_ratio_band_p90": 0.987,
-   "boundary_ratio_band_max": 1.013
+   "keep_mad": 5.32,
+   "overlap_mad": 6.52,
+   "repainted_part_mad": 9.9,
+   "boundary_ratio": 0.803,
+   "boundary_ratio_band_p90": 1.003,
+   "boundary_ratio_band_max": 1.045
   }
  },
  {
@@ -80,8 +80,8 @@
    "edge_ratio_band_max": 2.444,
    "edge_ratio_band_p90": 1.169,
    "scale": 4,
-   "keep_mad": 6.6,
-   "overlap_mad": 5.99,
+   "keep_mad": 6.48,
+   "overlap_mad": 5.9,
    "repainted_part_mad": 4.27,
    "boundary_ratio": 1.103,
    "boundary_ratio_band_p90": 1.551,
@@ -133,13 +133,13 @@
    "boundary_ratio_band_max": 5.592
   },
   "m8k": {
-   "edge_ratio_band_max": 2.37,
-   "edge_ratio_band_p90": 1.5,
+   "edge_ratio_band_max": 2.426,
+   "edge_ratio_band_p90": 1.506,
    "scale": 4,
-   "keep_mad": 7.08,
-   "overlap_mad": 7.74,
-   "repainted_part_mad": 9.62,
-   "boundary_ratio": 1.016,
+   "keep_mad": 7.01,
+   "overlap_mad": 7.6,
+   "repainted_part_mad": 9.26,
+   "boundary_ratio": 1.018,
    "boundary_ratio_band_p90": 1.43,
    "boundary_ratio_band_max": 4.306
   }
@@ -220,11 +220,11 @@
    "edge_ratio_band_max": 1.231,
    "edge_ratio_band_p90": 1.215,
    "scale": 4,
-   "keep_mad": 6.72,
-   "overlap_mad": 9.03,
-   "repainted_part_mad": 15.55,
-   "boundary_ratio": 1.161,
-   "boundary_ratio_band_p90": 1.553,
+   "keep_mad": 6.19,
+   "overlap_mad": 8.31,
+   "repainted_part_mad": 14.28,
+   "boundary_ratio": 1.133,
+   "boundary_ratio_band_p90": 1.505,
    "boundary_ratio_band_max": 2.156
   }
  },
@@ -305,9 +305,9 @@
    "edge_ratio_band_p90": 1.311,
    "scale": 4,
    "keep_mad": 5.28,
-   "overlap_mad": 7.12,
-   "repainted_part_mad": 12.35,
-   "boundary_ratio": 1.061,
+   "overlap_mad": 7.09,
+   "repainted_part_mad": 12.23,
+   "boundary_ratio": 1.063,
    "boundary_ratio_band_p90": 1.448,
    "boundary_ratio_band_max": 1.886
   }
@@ -472,7 +472,7 @@
    "edge_ratio_band_max": 1.377,
    "edge_ratio_band_p90": 1.031,
    "scale": 4,
-   "keep_mad": 5.62,
+   "keep_mad": 5.61,
    "overlap_mad": 6.55,
    "repainted_part_mad": 9.19,
    "boundary_ratio": 0.936,
@@ -497,14 +497,14 @@
    "boundary_ratio_band_max": 2.288
   },
   "m8k": {
-   "edge_ratio_band_max": 1.28,
-   "edge_ratio_band_p90": 1.112,
+   "edge_ratio_band_max": 1.611,
+   "edge_ratio_band_p90": 1.244,
    "scale": 4,
-   "keep_mad": 4.97,
-   "overlap_mad": 5.83,
-   "repainted_part_mad": 8.24,
-   "boundary_ratio": 1.15,
-   "boundary_ratio_band_p90": 1.391,
+   "keep_mad": 4.91,
+   "overlap_mad": 5.65,
+   "repainted_part_mad": 7.74,
+   "boundary_ratio": 1.167,
+   "boundary_ratio_band_p90": 1.455,
    "boundary_ratio_band_max": 3.726
   }
  }
