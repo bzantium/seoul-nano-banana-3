@@ -7,7 +7,7 @@ through the day until a girl finds her at night, past a balloon slipping away ov
 pulling out before the rain. Ten Korean folk tales (a dokkaebi, a gumiho, the moon rabbit and more) hide in the
 painting for you to find. Everything that moves was lifted out of the painting or painted in its style by the same
 model. This repo holds the pipeline, the life layer, the checks behind both and the viewer. The story is in [the
-blog post](https://bzantium.github.io/posts/seoul-handscroll-nano-banana-3/). It is a demo and an artwork, not a
+blog post](https://bzantium.github.io/posts/seoul-nano-banana-3/). It is a demo and an artwork, not a
 library.
 
 **Open the scroll: https://bzantium.github.io/seoul-nano-banana-3/**
@@ -194,7 +194,7 @@ Cheonggyecheon) are drawn as they are.
 
 ## References
 
-- [The blog post](https://bzantium.github.io/posts/seoul-handscroll-nano-banana-3/)
+- [The blog post](https://bzantium.github.io/posts/seoul-nano-banana-3/)
 - [Gemini API](https://ai.google.dev/gemini-api/docs) (Interactions API for images, generateContent for the sign reader)
 - [libvips / pyvips](https://www.libvips.org/) for the stitch and the Deep Zoom tiles
 - Vendored in `viewer/vendor/`, under their own licences: [OpenSeadragon](https://openseadragon.github.io/) 5.0.1 (BSD-3-Clause),
