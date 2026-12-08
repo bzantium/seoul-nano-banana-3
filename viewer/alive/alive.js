@@ -447,7 +447,10 @@
       const f = Object.values(STORIES).filter(r => r.w).map(r => Math.max(r.w * 1.25 / aw, r.h * 1.25 / ah)).sort((p, q) => p - q);
       if (f.length) { const m = f[f.length >> 1]; top = Math.max(...Object.values(STORIES).filter(r => r.w).map(r => 1 / Math.max(r.w * 1.04 / aw, r.h * 1.04 / ah, Math.min(m * 1.15, Math.max(m * 0.87, Math.max(r.w * 1.25 / aw, r.h * 1.25 / ah)))))); }
     } catch (e) {}
-    REVEAL[0] = Math.max(0.275, top * 1.12); REVEAL[1] = REVEAL[0] * 1.45;
+    // owner 12/09: on phones a secret starts to show at 20% of full size and is clear at 30%
+    const phone = innerWidth < 720;
+    REVEAL[0] = Math.max(phone ? 0.2 : 0.275, top * 1.12);
+    REVEAL[1] = phone && REVEAL[0] <= 0.2 ? 0.3 : REVEAL[0] * 1.45;
     return REVEAL;
   }
   Alive.revealBand = () => revealBand().slice();
@@ -788,7 +791,10 @@
         let target = 1;
         if (w.i === 0) target = (b.state === "fly" && b.t >= b.HOLD0) || b.state === "done" ? 0 : 1;
         else if (live && onScreen({ x: live.p.x - 300, y: live.p.y - 300, w: 600, h: 900 })) target = 0;
-        w.a += (target - w.a) * clamp(dt / 0.35, 0, 1); if (Math.abs(target - w.a) < 0.01) w.a = target;
+        // the bus balloon hands over to the live one in the same pose, so it swaps at once: a cross-fade left a
+        // see-through balloon behind the rising one (owner 12/09)
+        if (w.i === 0) w.a = target;
+        else { w.a += (target - w.a) * clamp(dt / 0.35, 0, 1); if (Math.abs(target - w.a) < 0.01) w.a = target; }
         if (!vis || !big) continue;
         const animate = w.i > 0 && !skipOn("patch") && !reduced.matches;           // the bus balloon rests in the kids' hands until let go
         if (w.a < 1 || animate) { if (!skipOn("patch")) drawStill(w.patch); }
@@ -848,7 +854,8 @@
     if (reduced.matches) { camFit(c); return; }
     const from = curCam(), t0 = performance.now();
     const step = () => { if (Alive.tour || document.body.classList.contains("story")) { flight.raf = 0; return; }
-      const u = clamp((performance.now() - t0) / 1000 / D, 0, 1); camFit(flyCam(from, c, u)); flight.raf = u < 1 ? requestAnimationFrame(step) : 0; };
+      const u = clamp((performance.now() - t0) / 1000 / D, 0, 1), k = flyCam(from, c, u); if (c.slack) k.slack = c.slack * easeIO(u);   // a target past the bottom edge (a tale on a phone) is reached, not clamped
+      camFit(k); flight.raf = u < 1 ? requestAnimationFrame(step) : 0; };
     flight.raf = requestAnimationFrame(step);
   }
   function flyCam(a, b, u) {    // centre eases, height dips out and back in so long hops read as travel
@@ -1619,7 +1626,10 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
       function close() { book.classList.remove("open"); chip.focus({ preventScroll: true }); }
       function flyTo(id) {
         const b = Alive.secretBox(id), h = Math.max(b.h * 2.2, innerHeight / 0.95);
-        const c = { cx: b.x + b.w / 2, cy: clamp(b.y + b.h / 2, h / 2, 10880 - h / 2), h };
+        // on a phone the tale card covers about the bottom third: the secret is centred in the part above it,
+        // even when that means looking a little past the painting's bottom edge (the card hides that strip)
+        const f = innerWidth < 720 ? 0.36 : 0;
+        const c = { cx: b.x + b.w / 2, cy: clamp(b.y + b.h / 2 + h * f / 2, h / 2, 10880 - h / 2 + h * f), h, slack: f ? h : 0 };   // slack: camFit lets cy past the edge
         flyCamTo(c, 2.4);
       }
       book.addEventListener("click", e => { if (e.target === book) close(); });

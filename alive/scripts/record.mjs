@@ -570,6 +570,17 @@ try {
           const bx0=${b.x}*T.s+T.ox-4,by0=${b.y}*T.s+T.oy-4,bx1=(${b.x + b.w})*T.s+T.ox+4,by1=(${b.y + b.h})*T.s+T.oy+4;let k=0;
           for(let i=3,p=0;i<a.length;i+=4,p++){if(!a[i])continue;const X=p%W,Y=(p/W)|0;if(X<bx0||X>bx1||Y<by0||Y>by1)k++}return k})()`);
         const drawn = () => ev(`SeoulAlive.hunt.drawnNow.includes('${id}')`);
+        // nothing unfound shows at the whole-scroll view or just under the band (every story framing sits at least 12% under it)
+        F.guard = { overview: [], under_band: [] };
+        for (const sid of JSON.parse(await ev("JSON.stringify(SeoulAlive.SEC)"))) {
+          const sb = JSON.parse(await ev(`JSON.stringify(SeoulAlive.secretBox('${sid}'))`));
+          for (const [tag, css] of [["overview", await ev("innerHeight/10880")], ["under_band", F.band[0] * 0.98]]) {
+            await ev(`SeoulAlive.camFit({cx:${sb.x + sb.w / 2},cy:Math.min(Math.max(${sb.y + sb.h / 2},innerHeight/${css}/2),10880-innerHeight/${css}/2),h:innerHeight/${css}});1`); await run(0.3);
+            if ((await ev("SeoulAlive.hunt.drawnNow.length")) > 0) F.guard[tag].push(sid);
+          }
+        }
+        F.story_css_max = await ev("(()=>{const r=SeoulAlive.revealBand();return +(r[0]/1.12).toFixed(3)})()");
+        F.guard_ok = !F.guard.overview.length && !F.guard.under_band.length && (await ev("SeoulAlive.hunt.found.size")) === 0;
         await cam(F.band[1] * 1.3); let t = 0; for (; t < 60 && !(await ev(`SeoulAlive.hunt.found.has('${id}')`)); t++) await run(0.1);
         F.found = await ev(`SeoulAlive.hunt.found.has('${id}')`); await run(0.3); F.fx_ink_during = await inkOut(); await shot(`${outdir}/findfx_mid.png`);
         await run(2.0); F.fx_done = await ev("!SeoulAlive.hunt.fx"); F.fx_ink_after = await inkOut();
@@ -578,8 +589,13 @@ try {
         await ev("SeoulAlive.startTour('day',{k:0});1"); await run(3); F.day_hidden = !(await drawn()) && !(await ev("SeoulAlive.hunt.drawnNow.length"));
         await ev("SeoulAlive.endTour(true);1"); await run(0.5);
         await cam(F.band[0] * 0.4); await run(0.5); F.back_drawn = await drawn();
+        // 12/09: "go to this tale" on a phone puts the tiger above the tale card, even at the painting's bottom edge
+        await ev("SeoulAlive.huntUI.flyTo('paw');1"); await run(3.5);
+        F.paw_fly = JSON.parse(await ev(`JSON.stringify((()=>{const b=SeoulAlive.secretBox('paw'),T=SeoulAlive.lastT,d=window.devicePixelRatio||1,c=document.getElementById('huntCard');
+          const vis=c&&getComputedStyle(c).display!=='none';return {bottom:Math.round(((b.y+b.h)*T.s+T.oy)/d),top:Math.round(((b.y)*T.s+T.oy)/d),card_top:Math.round(vis?c.getBoundingClientRect().top:innerHeight*0.64),card_visible:!!vis}})())`));
+        F.paw_above_card = F.paw_fly.bottom <= F.paw_fly.card_top + 2 && F.paw_fly.top >= 0;
         await ev("SeoulAlive.resetProgress&&SeoulAlive.resetProgress();1"); await run(0.5); F.reset_hidden = !(await drawn());
-        F.pass = F.found && F.fx_ink_during > 0 && F.fx_done && F.fx_ink_after === 0 && F.zoomed_out_drawn && F.overview_drawn_or_tiny && F.day_hidden && F.back_drawn && F.reset_hidden;
+        F.pass = F.found && F.fx_ink_during > 0 && F.fx_done && F.fx_ink_after === 0 && F.zoomed_out_drawn && F.overview_drawn_or_tiny && F.day_hidden && F.back_drawn && F.reset_hidden && F.paw_above_card && F.guard_ok;
         R.hunt_1209 = F; console.log("hunt_1209", JSON.stringify(F)); writeFileSync(`${outdir}/hunt_1209.json`, JSON.stringify(F, null, 1));
       }
       // 13: 12/09: the day card's caption shows on a phone from the first show of a fresh page load (steps 1, 2, 12),
@@ -654,7 +670,8 @@ try {
       let n = 0; const dt = 1000 / FPS, f = () => `${outdir}/f${String(n++).padStart(5, "0")}.jpg`;
       await ev("document.getElementById('sbtn').click();1"); await advance(0);
       await ev("document.querySelector('#dayCard .au').click();1");
-      const len = await ev("SeoulAlive.dayLength()"); console.log("day length", len);
+      if (process.env.DAY_K) { await ev(`SeoulAlive.goDay(${+process.env.DAY_K});1`); await advance(0); }   // a clip: start at step DAY_K, DAY_S seconds
+      const len = process.env.DAY_S ? +process.env.DAY_S - 4 : await ev("SeoulAlive.dayLength()"); console.log("day length", len);
       for (let i = 0; i < Math.round((len + 4) * FPS); i++) { await advance(dt, i % 6 === 0); await shot(f()); }
       console.log("frames", n, "end", await ev("JSON.stringify({k:SeoulAlive.tour&&SeoulAlive.tour.k,auto:SeoulAlive.tour&&SeoulAlive.tour.auto})"));
     } else if (preset === "day-debug") {

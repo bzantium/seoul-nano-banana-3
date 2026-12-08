@@ -53,8 +53,13 @@ python scripts/refine.py out/master/ink2_4K.png 0 out/win
 python scripts/upscale.py out/win/w00.png out/win/w00_8k
 python scripts/bulk.py 1 18                          # w01..w18, each continued from its left neighbour, then 8K
 python scripts/build.py                              # stitch, viewer/tiles/, viewer/scroll.json
-cd viewer && python -m http.server 8000              # http://localhost:8000/ (with the life layer)
+cd viewer && python -m http.server 8000              # http://localhost:8000/
 ```
+
+The life layer (`viewer/alive/`) is cut from the published painting at fixed 8K coordinates: its patches, occluders
+and paths fit that scroll only. A fresh run paints a different scroll, so the life layer will not line up with it;
+turn it off from the menu, or serve the committed viewer with the published tiles (below) to see it.
+`scripts/build.py` also overwrites the tracked `viewer/scroll.json`, `viewer/overview_strip.jpg` and `data/seams.json`.
 
 `main` has no tiles. To look at the published scroll locally without a key, serve the built site:
 `git worktree add ../site gh-pages && cd ../site && python -m http.server 8000`.
@@ -182,7 +187,7 @@ while panning, the story card and keys, and the opening (frame times and a pixel
 
 ## Acknowledgments
 
-Built with Gemini Nano Banana 3 during the Gemini API Early Access Program. The composition follows the
+Built with Gemini Nano Banana 3. The composition follows the
 panoramic city scrolls of East Asia, such as 「청명상하도」 (Along the River During the Qingming Festival).
 The shop names, people and stories are fictional; the landmarks (Bukhansan, Gyeongbokgung, Namsan Tower,
 Cheonggyecheon) are drawn as they are.

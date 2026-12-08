@@ -1,0 +1,19 @@
+region	people	edge ratio before>after	anatomy highs before>after	new highs	pose flagged	restored	signs max diff	read-back	seam increase	stories	verdict	applied	retried ok	kept original
+w08_v7	57	0.997>0.992	64>9	2	21	23	0	24/24	0.323	rider:ok,hotteok:ok	pass after retry	yes: w08_v7_r,w08_v7_t	12	23
+han_v4	92	1.079>1.084	31>8	2	9	11	0	0/0	0.228	chicken:ok	pass after retry	yes: han_v4_r,han_v4_t	7	11
+r_w07_market_v2	10	1.043>1.015	0>0	0	0	0	0	7/7	0.085	rider:ok	pass	yes: r_w07_market_v2	0	0
+r_w09_market_end_v3	11	1.142>1.097	0>0	0	4	4	0	1/1	0.063	-	pass after retry	yes: r_w09_market_end_v3_r,r_w09_market_end_v3_t	4	4
+r_palace_a	62	1.058>1.067	35>18	1	4	5	0	5/5	0.127	balloon:ok	pass after retry	yes: r_palace_a_r,r_palace_a_t	5	5
+r_palace_b	27	1.031>1.023	12>1	1	3	4	0	3/3	0.221	-	pass after retry	yes: r_palace_b_r,r_palace_b_t	3	4
+r_cheong_a	54	1.073>1.035	10>0	0	9	9	0	6/6	0.223	heron:ok	pass after retry	yes: r_cheong_a_r,r_cheong_a_t	6	9
+r_cheong_b	68	1.062>1.037	18>4	0	7	0	0	5/5	0.242	heron:ok	pass after retry	yes: r_cheong_b_t	2	5
+r_night_a	54	0.933>0.977	52>0	0	21	0	0	15/15	0.249	tteokbokki:ok	pass after retry	yes: r_night_a_t	15	6
+r_night_b	24	0.875>0.939	13>4	0	2	0	0	10/10	0.133	catfound:ok	pass after retry	yes: r_night_b_t	2	0
+r_rest_0k	4	1.103>1.032	0>0	0	0	0	0	3/3	0.0	-	pass	yes: r_rest_0k	0	0
+r_rest_4k	7	0.866>0.898	2>0	0	2	0	0	6/6	0.091	lostcat:ok	pass after retry	yes: r_rest_4k_t	1	1
+r_rest_9k	17	0.868>0.926	18>0	0	4	0	0	3/3	0.307	lostcat:ok,balloon:ok	pass after retry	yes: r_rest_9k_t	4	0
+r_rest_53k	48	1.064>1.05	5>0	0	4	0	0	6/6	0.044	-	pass after retry	yes: r_rest_53k_t	3	1
+r_rest_58k	26	1.086>1.069	7>0	0	6	0	0	4/4	0.023	proposal:ok	pass after retry	yes: r_rest_58k_t	5	1
+r_rest_62k	22	1.049>1.016	15>3	0	7	0	0	4/4	0.112	proposal:NO,tteokbokki:NO	pass after retry	yes: r_rest_62k_t	7	0
+r_rest_76k	10	1.01>0.982	4>0	0	0	1	0	1/1	0.098	catfound:ok,lastshift:NO	pass after restore	yes: r_rest_76k_r	0	1
+r_rest_81k	57	1.062>1.043	3>0	0	3	0	0	4/4	0.133	-	pass after retry	yes: r_rest_81k_t	2	1

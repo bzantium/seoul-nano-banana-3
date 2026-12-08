@@ -9,7 +9,7 @@ viewer/*.dzi
 *.tiff
 *.v
 # per-call API log (local only)
-data/calls.jsonl
+**/data/calls.jsonl
 # secrets
 .env
 *.key
