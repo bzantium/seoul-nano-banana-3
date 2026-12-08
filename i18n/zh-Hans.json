@@ -183,10 +183,10 @@
  "entryDaySub": "和小猫芝士一起走过首尔的一天",
  "entryHunt": "寻找隐藏的传说",
  "entryHuntSub": "鬼怪、九尾狐和山神正藏在某处",
- "huntHow": "把画面放大，它们就会现身",
+ "huntHow": "把画面放大，它们就会现身。放到最大或点一下就算找到",
  "panelDismiss": "我先随便看看",
  "menuIntro": "关于这幅画",
- "huntTeach": "放大，古老的传说就会出现",
+ "huntTeach": "放大，古老的传说就会出现。看到了就点一下",
  "pinchCoach": "双指张开即可放大",
  "resetProgress": "清除进度",
  "resetConfirm": "要清除芝士的一天和传说的进度吗？",
@@ -252,5 +252,7 @@
  "menuHuntHidden": "已隐藏",
  "huntOn": "重新显示寻找传说",
  "huntRestart": "从头重新寻找",
- "huntRestartQ": "要清除所有已找到的传说，从头重新寻找吗？"
+ "huntRestartQ": "要清除所有已找到的传说，从头重新寻找吗？",
+ "huntShowMe": "直接带我找到",
+ "panelFull": "全屏观看效果更好"
 }

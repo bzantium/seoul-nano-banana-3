@@ -183,10 +183,10 @@
  "entryDaySub": "Walk through a day in Seoul with Cheese the cat",
  "entryHunt": "Find the hidden folk tales",
  "entryHuntSub": "A dokkaebi, a nine-tailed fox and a mountain spirit are hiding somewhere",
- "huntHow": "Zoom in close on a scene and they'll show themselves",
+ "huntHow": "Zoom in close on a scene and they'll show themselves. Zoom all the way in, or tap one, to collect it",
  "panelDismiss": "I'll just look around",
  "menuIntro": "About this painting",
- "huntTeach": "Zoom in and the old tales appear",
+ "huntTeach": "Zoom in and the old tales appear. Tap one when you see it",
  "pinchCoach": "Spread two fingers to zoom in",
  "resetProgress": "Reset progress",
  "resetConfirm": "Clear your Cheese's Day and folk tale progress?",
@@ -252,5 +252,7 @@
  "menuHuntHidden": "hidden",
  "huntOn": "Show the hunt again",
  "huntRestart": "Start the hunt over",
- "huntRestartQ": "Clear every folk tale you found and start the hunt over?"
+ "huntRestartQ": "Clear every folk tale you found and start the hunt over?",
+ "huntShowMe": "Show me",
+ "panelFull": "Best in full screen"
 }

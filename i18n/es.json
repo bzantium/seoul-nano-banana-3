@@ -183,10 +183,10 @@
  "entryDaySub": "Recorre un día en Seúl con el gato Queso",
  "entryHunt": "Busca las leyendas escondidas",
  "entryHuntSub": "Un dokkaebi, una zorra de nueve colas y un espíritu de la montaña se esconden por aquí",
- "huntHow": "Acércate mucho a una escena y aparecerán",
+ "huntHow": "Acércate mucho a una escena y aparecerán. Acércate del todo o tócalas para encontrarlas",
  "panelDismiss": "Solo quiero mirar",
  "menuIntro": "Sobre este cuadro",
- "huntTeach": "Acércate y aparecerán las viejas historias",
+ "huntTeach": "Acércate y aparecerán las viejas historias. Toca una cuando la veas",
  "pinchCoach": "Separa dos dedos para acercar",
  "resetProgress": "Borrar el progreso",
  "resetConfirm": "¿Borrar tu progreso del día de Queso y de las leyendas?",
@@ -252,5 +252,7 @@
  "menuHuntHidden": "oculta",
  "huntOn": "Mostrar de nuevo la búsqueda",
  "huntRestart": "Empezar la búsqueda de nuevo",
- "huntRestartQ": "¿Borrar todas las leyendas encontradas y empezar la búsqueda de nuevo?"
+ "huntRestartQ": "¿Borrar todas las leyendas encontradas y empezar la búsqueda de nuevo?",
+ "huntShowMe": "Muéstramela",
+ "panelFull": "Mejor a pantalla completa"
 }

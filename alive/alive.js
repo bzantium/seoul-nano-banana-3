@@ -270,11 +270,14 @@
     // S5 night: from behind the bin to the girl's open arms, then the painted hug returns
     {
       const k = 1.0, sc = new Script(), C = catTools(sc, k);
-      const P = [{ x: 77140, y: 10292 }, { x: 76990, y: 10318 }, { x: 76770, y: 10345 }];
+      // owner 12/09: she used to cross the bin's and the pole's foot lines while overlapping them, so she flipped from
+      // behind to in front mid-body and seemed to walk through them. Now she stays behind both (feet above y 10305)
+      // until she is clear of the pole and the bag (left edge about x 76809), and only then steps forward to the girl.
+      const P = [{ x: 77140, y: 10290 }, { x: 76990, y: 10297 }, { x: 76735, y: 10301 }, { x: 76690, y: 10338 }];
       sc.add(0.8, (u, st) => { st.x = P[0].x; st.y = P[0].y; st.sh = "walk"; st.f = 0; st.flip = true; });
-      C.walk(P[0], P[1], true); C.walk(P[1], P[2], true);
-      C.stand(P[2], 0.5, "step", 2, true);
-      C.hop(P[2], { x: 76600, y: 10170 }, 0.42, 60, ["step"], true);
+      C.walk(P[0], P[1], true); C.walk(P[1], P[2], true); C.walk(P[2], P[3], true);
+      C.stand(P[3], 0.5, "step", 2, true);
+      C.hop(P[3], { x: 76600, y: 10170 }, 0.42, 60, ["step"], true);
       sc.add(0.28, (u, st) => { st.x = 76590; st.y = 10165; st.sh = "step"; st.f = 3; st.flip = true; st.a = 1 - ease(u); st.hug = ease(clamp(u * 1.4, 0, 1)); });
       sc.add(30, (u, st) => { st.hide = true; st.hug = 1; });
       catScene({ id: "s5", script: sc, k, grade: "s5", light: { dx: 0.15, sx: 1.2, a: 1.1, soft: 0.3 }, bbox: { x: 76200, y: 9700, w: 1200, h: 800 }, arm: true,
@@ -438,7 +441,7 @@
   const REVEAL = [0.275, 0.4];
   let revealKey = "";
   function revealBand() {
-    const key = innerWidth + "x" + innerHeight + ":" + Object.keys(STORIES).length; if (key === revealKey) return REVEAL; revealKey = key;
+    const key = innerWidth + "x" + innerHeight + ":" + (window.devicePixelRatio || 1) + ":" + Object.keys(STORIES).length; if (key === revealKey) return REVEAL; revealKey = key;
     let top = 0;
     try {
       const bar = document.getElementById("bar"), cap = document.getElementById("cap");
@@ -451,6 +454,10 @@
     const phone = innerWidth < 720;
     REVEAL[0] = Math.max(phone ? 0.2 : 0.275, top * 1.12);
     REVEAL[1] = phone && REVEAL[0] <= 0.2 ? 0.3 : REVEAL[0] * 1.45;
+    // the viewer stops at 1 image px per device px (maxZoomPixelRatio 1), so on a 2x screen the deepest zoom is
+    // 0.5 css px per image px: the band must end below that, or a secret never counts as found there (owner 12/09)
+    const maxCss = 1 / Math.max(1, window.devicePixelRatio || 1);
+    if (REVEAL[1] > maxCss * 0.9) { REVEAL[1] = maxCss * 0.9; REVEAL[0] = Math.min(REVEAL[0], REVEAL[1] / 1.35); }
     return REVEAL;
   }
   Alive.revealBand = () => revealBand().slice();
@@ -942,7 +949,9 @@
   }
   function withCard(c) {   // keep the framed subject above the card: shift the camera down by half the card
     const { bar, card } = dayBox(), sc = c.h / Math.max(1, innerHeight - bar);
-    return { ...c, cy: c.cy + card * sc / 2, slack: card * sc };
+    // looking past the painting's foot is only hidden where the card spans the screen (a phone); on a wide screen
+    // the card is 580 px and the void would show beside it as a black band (owner 12/09), so stay inside there
+    return { ...c, cy: c.cy + card * sc / 2, slack: innerWidth < 720 ? card * sc : 0 };
   }
   function stopCam(id, foot) {
     let r = STORIES[id]; if (!r) return curCam();
@@ -1225,7 +1234,7 @@
 #dayCard .tx.swap{opacity:0}
 html:lang(ja) #dayCard .tx,html:lang(zh-Hans) #dayCard .tx{word-break:normal;line-break:strict}
 #dayCard .tx b{color:var(--gold,#ffd54a);font-weight:600;display:block;margin-bottom:1px}
-#dayCard .nav{display:flex;align-items:center;justify-content:space-between;height:44px}
+#dayCard .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:44px} #dayCard .nav .pv{justify-self:start} #dayCard .nav .nx{justify-self:end}
 #dayCard .nav button{height:44px;padding:0 12px;font-size:13px;opacity:.9} #dayCard .nav button:disabled{opacity:.25;cursor:default}
 #dayCard .nav .au{font-size:12.5px;opacity:.75}
 #dayCard .nx.cue{color:var(--gold,#ffd54a);opacity:1;animation:dcue 1.8s ease-in-out infinite}
@@ -1349,6 +1358,9 @@ html:lang(ja) #startPanel,html:lang(zh-Hans) #startPanel{word-break:normal;line-
 @media (min-width:720px){#startPanel{left:calc(16px + var(--sl,0px));right:auto;bottom:calc(var(--bar,30px) + var(--sb,0px) + 16px);width:400px;border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.35)}}
 #startPanel h2{margin:0 34px 4px 0;font-size:18px;letter-spacing:1px;font-weight:600}
 #startPanel .in{margin:0 0 12px;font-size:13.5px;line-height:1.5;opacity:.82}
+#startPanel .fs{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;padding:7px 12px;border:1px solid rgba(255,236,200,.28);border-radius:999px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;opacity:.9}
+#startPanel .fs::before{content:"";width:12px;height:12px;border:1.6px solid currentColor;border-radius:2px;flex:none}
+@media (hover:hover){#startPanel .fs:hover{opacity:1;background:rgba(255,255,255,.08)}}
 #startPanel .x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:inherit;font:inherit;font-size:15px;opacity:.75;cursor:pointer;border-radius:10px}
 #startPanel .en{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,236,200,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
 #startPanel .en b{display:block;font-size:15px;font-weight:600;color:var(--gold,#ffd54a)} #startPanel .en span{display:block;font-size:12.5px;line-height:1.45;opacity:.8;margin-top:2px}
@@ -1371,11 +1383,16 @@ body.panel #sbtn,body.panel #huntChip{opacity:0!important;pointer-events:none}
       const PAW = '<svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="#f3d9c4" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 22.5c0-4 3-7.2 6.5-7.2s6.5 3.2 6.5 7.2c0 3-2.6 4.3-6.5 4.3s-6.5-1.3-6.5-4.3z"/><ellipse cx="8" cy="13.5" rx="2.4" ry="3.2" transform="rotate(-18 8 13.5)"/><ellipse cx="13.4" cy="8.6" rx="2.4" ry="3.3" transform="rotate(-6 13.4 8.6)"/><ellipse cx="20.6" cy="8.6" rx="2.4" ry="3.3" transform="rotate(6 20.6 8.6)"/><ellipse cx="26" cy="13.5" rx="2.4" ry="3.2" transform="rotate(18 26 13.5)"/></g></svg>';
       const SEAL = '<svg viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(-5 17 17)"><rect x="5" y="5" width="24" height="24" rx="3" fill="#b0302a"/><rect x="8" y="8" width="18" height="18" rx="2" fill="none" stroke="#f3d9c4" stroke-width="1.6"/><text x="17" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#f3d9c4">설</text></g></svg>';
       const el = document.createElement("div"); el.id = "startPanel"; el.setAttribute("role", "region");
-      el.innerHTML = '<button class="x" type="button">' + SVG.x + '</button><h2></h2><p class="in"></p>' +
+      el.innerHTML = '<button class="x" type="button">' + SVG.x + '</button><h2></h2><p class="in"></p><button class="fs" type="button" hidden></button>' +
         '<button class="en day" type="button">' + PAW + '<div><b></b><span></span></div></button>' +
         '<button class="en hunt" type="button">' + SEAL + '<div><b></b><span class="sub"></span><span class="how"></span></div></button>' +
         '<button class="ds" type="button"></button>';
       document.body.appendChild(el);
+      // owner 12/09: the first guide suggests full screen (where the browser has it; not on iPhone)
+      { const fs = el.querySelector(".fs"), ok = !!document.fullscreenEnabled && !/iPhone|iPod/.test(navigator.userAgent);
+        const upd = () => { fs.hidden = !ok || !!document.fullscreenElement; };
+        fs.onclick = () => { document.documentElement.requestFullscreen().catch(() => {}); };
+        document.addEventListener("fullscreenchange", upd); upd(); }
       const coach = document.createElement("div"); coach.id = "pinchCoach";
       coach.innerHTML = '<svg viewBox="0 0 96 72" aria-hidden="true"><g fill="none" stroke="#2b241c" stroke-width="2.4" stroke-linecap="round"><path d="M30 66c-6-8-8-16-4-22l10-4 4 8"/><path class="f" d="M36 40l-10-14"/><path class="f f2" d="M44 46l14 10"/><path d="M40 48c6 6 12 10 22 12"/></g><g class="f" fill="#2b241c"><circle cx="26" cy="26" r="3.2"/></g><g class="f f2" fill="#2b241c"><circle cx="58" cy="56" r="3.2"/></g></svg><div></div>';
       document.body.appendChild(coach);
@@ -1387,7 +1404,7 @@ body.panel #sbtn,body.panel #huntChip{opacity:0!important;pointer-events:none}
         $p(".day b").textContent = T("entryDay"); $p(".day span").textContent = T("entryDaySub");
         $p(".hunt b").innerHTML = ""; $p(".hunt b").append(T("entryHunt"), Object.assign(document.createElement("i"), { textContent: huntN() }));
         $p(".hunt .sub").textContent = T("entryHuntSub"); $p(".hunt .how").textContent = T("huntHow");
-        $p(".ds").textContent = T("panelDismiss"); $p(".x").setAttribute("aria-label", T("close") || T("huntClose"));
+        $p(".ds").textContent = T("panelDismiss"); $p(".fs").textContent = T("panelFull"); $p(".x").setAttribute("aria-label", T("close") || T("huntClose"));
         el.setAttribute("aria-label", T("title"));
         $p(".hunt").hidden = !HUNT; $p(".day").hidden = !!Alive.failed;
         // returning visitors: the story button is the tour chip (no duration or step count, owner)
@@ -1564,6 +1581,9 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
       hunt.warm = {}; for (const [k, v] of Object.entries(hintT)) if (v >= 3) hunt.warm[k] = true;
       hunt.off = !HUNT || LS.get("seoulHuntOff") === "1";
       const count = () => hunt.found.size;
+      // owner 12/09: the fox's frame is a painted door and the tiger's carries ink smudges, so their sprite alpha made a
+      // door-shaped or blotchy shadow; these hand-cut masks (frame 0 size) hold only the creature
+      const SILM = {}; for (const k of ["gumiho", "paw"]) { const i = new Image(); i.src = BASE + "sil_" + k + ".webp"; SILM[k] = i; }
       function thumb(id, sil) {      // the found secret, drawn small from its own frames; sil: only its shape, for a locked slot
         const S = A && A.sec && A.sec[SECF[id]], c = document.createElement("canvas");
         if (!S) return c;
@@ -1580,7 +1600,11 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
         if (!sil && id === "dragon") { x.fillStyle = "#b9bfc2"; x.fillRect(0, 0, c.width, c.height); }
         // the whole secret at its natural aspect (owner 12/09: no cropping); patches keep only a hair of their feathered edge off
         const sc = im.width / (S.cw * S.frames), ins = ["gumiho", "paw"].includes(id) ? 0.04 : 0.01;
-        x.drawImage(im, (f * S.cw + S.cw * ins) * sc, S.ch * ins * sc, S.cw * (1 - 2 * ins) * sc, S.ch * (1 - 2 * ins) * sc, 0, 0, c.width, c.height);
+        const mk = sil && SILM[id] && SILM[id].complete && SILM[id].naturalWidth ? SILM[id] : null;
+        if (mk) {             // cropped to the creature, so it sits in the middle of the slot (owner 12/09)
+          const q = Math.min(1.5 * S.cw / mk.naturalWidth, 260 / mk.naturalWidth, 220 / mk.naturalHeight, 1.5);
+          c.width = Math.round(mk.naturalWidth * q); c.height = Math.round(mk.naturalHeight * q); x.drawImage(mk, 0, 0, c.width, c.height); }
+        else x.drawImage(im, (f * S.cw + S.cw * ins) * sc, S.ch * ins * sc, S.cw * (1 - 2 * ins) * sc, S.ch * (1 - 2 * ins) * sc, 0, 0, c.width, c.height);
         if (sil) {             // a flat ink shadow: alpha cut at half, so faint washes (cloud, mist) drop out and the figure reads
           const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
           for (let i = 0; i < p.length; i += 4) { const on = p[i + 3] > 120; p[i] = 150; p[i + 1] = 124; p[i + 2] = 92; p[i + 3] = on ? 140 : 0; }
@@ -1596,6 +1620,7 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
         book.querySelector(".replay").textContent = T("huntTour"); book.querySelector(".card").textContent = T("huntCard");
         book.querySelector(".replay").style.display = book.querySelector(".card").style.display = count() >= N ? "" : "none";
         book.querySelector(".off").textContent = T(hunt.off ? "huntOn" : "huntOff"); book.querySelector(".off").setAttribute("aria-pressed", hunt.off ? "true" : "false");
+        book.querySelector(".off").style.display = hunt.off ? "" : "none";   // owner 12/09: no "hide the hunt"; the button only brings a hidden hunt back
         book.querySelector(".close").textContent = T("huntClose");
         const rs = book.querySelector(".restart"); rs.textContent = T("huntRestart"); rs.parentElement.style.display = count() || Object.keys(hintT).length ? "" : "none";
         const g = book.querySelector(".grid"); g.innerHTML = "";
@@ -1615,7 +1640,10 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
             if (tier >= 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntNear");
               b.onclick = () => { close(); const bx = Alive.secretBox(id), h = Math.min(10880, Math.max(innerHeight / 0.3, 2600)); const c = { cx: bx.x + bx.w / 2 + (Math.random() - 0.5) * h * 0.3, cy: clamp(bx.y + bx.h / 2, h / 2, 10880 - h / 2), h };
                 flyCamTo(c, 2.4); };
-              el.appendChild(b); }
+              el.appendChild(b);
+              // owner 12/09: one more step after "take me nearby": fly right onto it, close enough that it counts as found
+              const sm = document.createElement("button"); sm.className = "hb"; sm.type = "button"; sm.textContent = T("huntShowMe");
+              sm.onclick = () => { close(); flyTo(id); }; el.appendChild(sm); }
             if (tier < 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntHint");
               b.onclick = () => { hintT[id] = tier + 1; if (hintT[id] >= 3) hunt.warm[id] = true; saveHints(); render(); }; el.appendChild(b); }
           }
@@ -1643,7 +1671,7 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
         for (const k of Object.keys(hintT)) delete hintT[k];
         try { localStorage.removeItem("seoulSecrets"); localStorage.removeItem("seoulSecretHints"); } catch (e) {}
         show(); Alive.panel && Alive.panel.refresh && Alive.panel.refresh(); window.SeoulMenu && window.SeoulMenu.render();
-        book.querySelector(".off").focus({ preventScroll: true });
+        book.querySelector(".close").focus({ preventScroll: true });
       };
       book.querySelector(".replay").onclick = () => { close(); replay(); };
       book.querySelector(".card").onclick = () => shareCard();
