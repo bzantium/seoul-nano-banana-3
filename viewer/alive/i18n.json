@@ -6,7 +6,7 @@
   "followStop": "화면을 누르면 멈춰요",
   "huntChip": "숨은 설화",
   "huntTitle": "한국 설화 도감",
-  "huntIntro": "이 그림에는 한국 설화 10개가 숨어 있어요. 확대해서 찾아보세요",
+  "huntIntro": "이 그림에는 한국 설화 10개가 숨어 있어요. 확대해서 찾고, 보이면 눌러요",
   "huntFound": "설화 발견!",
   "huntHint": "힌트 더 보기",
   "huntWarm": "가까이 가면 표시가 반짝여요",
@@ -122,10 +122,10 @@
   "entryDaySub": "고양이 치즈와 함께 서울의 하루를 걸어요",
   "entryHunt": "숨은 설화 찾기",
   "entryHuntSub": "도깨비, 구미호, 산신령이 어딘가 숨어 있어요",
-  "huntHow": "장면을 크게 확대하면 모습을 드러내요. 끝까지 확대하거나 눌러서 찾아요",
+  "huntHow": "장면을 크게 확대하면 모습을 드러내요. 보이면 눌러서 찾아요",
   "panelDismiss": "그냥 둘러볼게요",
   "menuIntro": "이 그림 소개",
-  "huntTeach": "확대하면 숨은 옛이야기가 나타나요. 보이면 눌러 보세요",
+  "huntTeach": "확대하면 숨은 옛이야기가 나타나요. 보이면 눌러서 찾아요",
   "pinchCoach": "두 손가락으로 벌려 확대해요",
   "resetProgress": "진행 기록 지우기",
   "resetConfirm": "치즈의 하루와 숨은 설화 기록을 지울까요?",
@@ -192,7 +192,8 @@
   "sec_gumiho_t": "천 년을 산 여우는 꼬리가 아홉 개가 되고 사람으로 둔갑한대요. 퇴근길 지하철 창가에 앉은 아가씨 뒤로 하얀 꼬리 아홉 개가 살짝 보여요. 눈이 마주치자 슬쩍 웃어요.",
   "sec_gumiho_h": "지나가는 창문 안",
   "sec_gumiho_r": "밤 다리 위의 지하철",
-  "panelFull": "전체 화면으로 보면 더 좋아요"
+  "panelFull": "전체 화면으로 보면 더 좋아요",
+  "huntTap": "눌러서 찾기"
  },
  "en": {
   "life": "Life",
@@ -201,7 +202,7 @@
   "followStop": "Tap to stop",
   "huntChip": "Folk tales",
   "huntTitle": "Korean folk tale album",
-  "huntIntro": "Ten Korean folk tales hide in this painting. Zoom in to find them",
+  "huntIntro": "Ten Korean folk tales hide in this painting. Zoom in, and tap one when you see it",
   "huntFound": "A tale found!",
   "huntHint": "More of a hint",
   "huntWarm": "The counter glows when you are close",
@@ -317,7 +318,7 @@
   "entryDaySub": "Walk through a day in Seoul with Cheese the cat",
   "entryHunt": "Find the hidden folk tales",
   "entryHuntSub": "A dokkaebi, a nine-tailed fox and a mountain spirit are hiding somewhere",
-  "huntHow": "Zoom in close on a scene and they'll show themselves. Zoom all the way in, or tap one, to collect it",
+  "huntHow": "Zoom in close on a scene and they'll show themselves. Tap one to collect it",
   "panelDismiss": "I'll just look around",
   "menuIntro": "About this painting",
   "huntTeach": "Zoom in and the old tales appear. Tap one when you see it",
@@ -387,7 +388,8 @@
   "sec_gumiho_t": "In Korean tales, a fox that lives a thousand years grows nine tails and can take human form: a gumiho. In a lit subway window on the ride home, nine white tails peek out behind a young woman. She meets your eye and smiles.",
   "sec_gumiho_h": "Inside a passing window",
   "sec_gumiho_r": "The subway on the night bridge",
-  "panelFull": "Best in full screen"
+  "panelFull": "Best in full screen",
+  "huntTap": "Tap to find"
  },
  "ja": {
   "life": "動き",
@@ -396,7 +398,7 @@
   "followStop": "タップで止まります",
   "huntChip": "隠れた昔話",
   "huntTitle": "韓国の昔話図鑑",
-  "huntIntro": "この絵には韓国の昔話が10個かくれています。拡大して探してみて",
+  "huntIntro": "この絵には韓国の昔話が10個隠れています。拡大して、見えたらタップしてね",
   "huntFound": "昔話を発見！",
   "huntHint": "もう少しヒント",
   "huntWarm": "近づくとカウンターが光ります",
@@ -512,7 +514,7 @@
   "entryDaySub": "猫のチーズと一緒にソウルの一日を歩きます",
   "entryHunt": "隠れた昔話を探す",
   "entryHuntSub": "トッケビ、九尾の狐、山の神がどこかに隠れています",
-  "huntHow": "場面を大きく拡大すると姿を現します。さらに拡大するか、タップして見つけてね",
+  "huntHow": "場面を大きく拡大すると姿を現します。見えたらタップして見つけてね",
   "panelDismiss": "自由に見てみる",
   "menuIntro": "この絵について",
   "huntTeach": "拡大すると昔話が現れます。見えたらタップしてね",
@@ -582,7 +584,8 @@
   "sec_gumiho_t": "千年生きた狐は尾が九本になり、人に化けるといいます。帰りの地下鉄の窓辺に座る娘さんの後ろに、白い尾が九本ちらりと見えます。目が合うと、そっと笑います。",
   "sec_gumiho_h": "通り過ぎる窓の中",
   "sec_gumiho_r": "夜の橋の上の地下鉄",
-  "panelFull": "全画面で見るのがおすすめ"
+  "panelFull": "全画面で見るのがおすすめ",
+  "huntTap": "タップで見つける"
  },
  "zh-Hans": {
   "life": "动起来",
@@ -591,7 +594,7 @@
   "followStop": "轻点画面即可停止",
   "huntChip": "隐藏的传说",
   "huntTitle": "韩国民间故事图鉴",
-  "huntIntro": "这幅画里藏着10个韩国民间故事，放大来找找看",
+  "huntIntro": "这幅画里藏着10个韩国民间传说。放大寻找，看到了就点一下",
   "huntFound": "发现传说！",
   "huntHint": "再多一点提示",
   "huntWarm": "靠近时计数会发光",
@@ -707,7 +710,7 @@
   "entryDaySub": "和小猫芝士一起走过首尔的一天",
   "entryHunt": "寻找隐藏的传说",
   "entryHuntSub": "鬼怪、九尾狐和山神正藏在某处",
-  "huntHow": "把画面放大，它们就会现身。放到最大或点一下就算找到",
+  "huntHow": "把画面放大，它们就会现身。看到了就点一下",
   "panelDismiss": "我先随便看看",
   "menuIntro": "关于这幅画",
   "huntTeach": "放大，古老的传说就会出现。看到了就点一下",
@@ -777,7 +780,8 @@
   "sec_gumiho_t": "传说活了千年的狐狸会长出九条尾巴，还能变成人。下班路上的地铁里，窗边坐着一位姑娘，身后隐约露出九条白尾巴。和你对上眼，她悄悄一笑。",
   "sec_gumiho_h": "驶过的车窗里",
   "sec_gumiho_r": "夜晚桥上的地铁",
-  "panelFull": "全屏观看效果更好"
+  "panelFull": "全屏观看效果更好",
+  "huntTap": "点一下找到"
  },
  "es": {
   "life": "Vida",
@@ -786,7 +790,7 @@
   "followStop": "Toca para parar",
   "huntChip": "Leyendas",
   "huntTitle": "Álbum de cuentos coreanos",
-  "huntIntro": "Hay diez cuentos coreanos escondidos en este cuadro. Acércate para encontrarlos",
+  "huntIntro": "Diez cuentos populares coreanos se esconden en esta pintura. Acércate y toca uno cuando lo veas",
   "huntFound": "¡Leyenda encontrada!",
   "huntHint": "Otra pista",
   "huntWarm": "El contador brilla cuando estás cerca",
@@ -902,7 +906,7 @@
   "entryDaySub": "Recorre un día en Seúl con el gato Queso",
   "entryHunt": "Busca las leyendas escondidas",
   "entryHuntSub": "Un dokkaebi, una zorra de nueve colas y un espíritu de la montaña se esconden por aquí",
-  "huntHow": "Acércate mucho a una escena y aparecerán. Acércate del todo o tócalas para encontrarlas",
+  "huntHow": "Acércate mucho a una escena y aparecerán. Toca uno para encontrarlo",
   "panelDismiss": "Solo quiero mirar",
   "menuIntro": "Sobre este cuadro",
   "huntTeach": "Acércate y aparecerán las viejas historias. Toca una cuando la veas",
@@ -972,6 +976,7 @@
   "sec_gumiho_t": "En los cuentos coreanos, un zorro que vive mil años tiene nueve colas y puede tomar forma humana: una gumiho. En una ventana del metro, nueve colas blancas asoman tras una joven. Te mira y sonríe.",
   "sec_gumiho_h": "Dentro de una ventana que pasa",
   "sec_gumiho_r": "El metro sobre el puente de noche",
-  "panelFull": "Mejor a pantalla completa"
+  "panelFull": "Mejor a pantalla completa",
+  "huntTap": "Toca para encontrar"
  }
 }

@@ -570,9 +570,10 @@
       const x0 = Math.max(b.x, -T.ox / T.s), x1 = Math.min(b.x + b.w, -T.ox / T.s + viewW), y0 = Math.max(b.y, -T.oy / T.s), y1 = Math.min(b.y + b.h, -T.oy / T.s + viewH);
       const inView = Math.max(0, x1 - x0) / Math.min(b.w, viewW) > 0.6 && Math.max(0, y1 - y0) / Math.min(b.h, viewH) > 0.6;
       // found: revealed and in view for 1.5 s, and actually showing at some point in that time
+      // owner 12/09: zooming only reveals; a tap collects. Shown clearly in view for 2 s without a tap: a "tap to find" cue
       if (!hunt.found.has(id) && r > 0.8 && inView && !Alive.tour) {
-        hunt.seen[id] = (hunt.seen[id] || 0) + dt; if (showing && r > 0.8) hunt.sv[id] = true;
-        if (hunt.seen[id] >= 1.5 && hunt.sv[id]) foundSecret(id, b);
+        hunt.seen[id] = (hunt.seen[id] || 0) + dt; if (showing) hunt.sv[id] = true;
+        if (hunt.seen[id] >= 2 && hunt.sv[id] && hunt.tapCue) hunt.tapCue(id, ((b.x + b.w / 2) * T.s + T.ox) / dpr, ((b.y + b.h / 2) * T.s + T.oy) / dpr);
       } else { hunt.seen[id] = 0; hunt.sv[id] = false; }
       // near miss: over a secret, not zoomed in enough, the camera at rest: a faint glint once per session
       if (Alive.cue !== false && !reduced.matches && !hunt.found.has(id) && r < 0.05 && T.css > REVEAL[0] * 0.33 && inView && !hunt.cueShown[id] && hunt.still > 1.5) { hunt.cueShown[id] = now; }
@@ -633,6 +634,7 @@
     hunt.found.add(id); LS.set("seoulSecrets", JSON.stringify([...hunt.found]));
     hunt.fx = { id, b: { x: b.x, y: b.y, w: b.w, h: b.h }, t: 0, seed: SEC.indexOf(id) * 0.7 };
     const sx = ((b.x + b.w / 2) * T.s + T.ox) / dpr, sy = ((b.y + b.h / 2) * T.s + T.oy) / dpr;
+    hunt.tapCueHide && hunt.tapCueHide();
     hunt.onFound && hunt.onFound(id, sx, sy);
   }
   Alive.camFit = c => camFit(c); Alive.curCam = () => curCam();
@@ -1499,6 +1501,10 @@ body.panel #sbtn{opacity:0!important;pointer-events:none} @media (max-width:719p
 #huntChip{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(var(--bar,44px) + env(safe-area-inset-bottom) + 8px);z-index:7;height:36px;padding:0 13px 0 9px;border-radius:18px;border:0;display:none;align-items:center;gap:7px;background:rgba(32,28,24,.78);color:#f6efe1;font:inherit;font-size:13.5px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.25);transition:opacity .5s,transform .25s}
 #huntChip .seal{width:18px;height:18px;border-radius:3px;background:#b8322a;box-shadow:inset 0 0 0 2px #b8322a,inset 0 0 0 3.5px #f3d9c4;transform:rotate(-4deg)}
 #huntChip .n{font-variant-numeric:tabular-nums;color:#ffd54a}
+#tapCue{position:fixed;z-index:8;transform:translate(-50%,calc(-100% - 18px));padding:6px 12px;border-radius:999px;background:rgba(32,28,24,.88);color:#ffd54a;font-size:13.5px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
+#tapCue::after{content:"";position:absolute;left:50%;top:100%;width:14px;height:14px;margin:6px 0 0 -7px;border-radius:50%;border:2px solid #ffd54a;animation:tapr 1.2s ease-out infinite}
+#tapCue.on{opacity:1} @keyframes tapr{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion: reduce){#tapCue::after{animation:none}}
 #huntChip.tick{transform:scale(1.12)} #huntChip.warm{box-shadow:0 0 0 2px rgba(255,213,74,.55),0 2px 14px rgba(255,200,80,.45)}
 body.intro #huntChip{opacity:0;pointer-events:none}
 /* owner 12/09: the count stays on screen; only on a phone, where the day and story cards span the width, it steps aside */
@@ -1751,9 +1757,17 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
         if (r < 0.6) return;
         for (const id of Alive.SEC) { if (hunt.found.has(id)) continue; const b = Alive.secretBox(id);
           // only while it is actually showing (some secrets have hidden phases)
-          if (p.x > b.x - 40 && p.x < b.x + b.w + 40 && p.y > b.y - 40 && p.y < b.y + b.h + 40 && performance.now() - (hunt.lastShow[id] || -1e9) < 400) { foundSecret(id, b); break; } }
+          const pad = Math.max(40, (innerWidth < 720 ? 32 : 18) / Math.max(1e-3, viewXf().css));     // a finger is wide: at least 32 css px around it on a phone
+          if (p.x > b.x - pad && p.x < b.x + b.w + pad && p.y > b.y - pad && p.y < b.y + b.h + pad && performance.now() - (hunt.lastShow[id] || -1e9) < 400) { foundSecret(id, b); break; } }
       });
       }
+      const cue = document.createElement("div"); cue.id = "tapCue"; cue.setAttribute("aria-hidden", "true"); document.body.appendChild(cue);
+      hunt.tapCue = (id, x, y) => {
+        if (LS.get("seoulTapTaught") === "1" || cue._id === id) return;
+        cue._id = id; cue.textContent = T("huntTap"); cue.style.left = x + "px"; cue.style.top = y + "px"; cue.classList.add("on");
+        clearTimeout(cue._t); cue._t = setTimeout(() => { cue.classList.remove("on"); }, 6000);
+      };
+      hunt.tapCueHide = () => { LS.set("seoulTapTaught", "1"); cue.classList.remove("on"); };
       Alive.huntUI = { open, close, render, flyTo, refresh: () => show() };
     })();
     if (H.$("bLife")) H.$("bLife").onclick = () => setOn(!Alive.on);

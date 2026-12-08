@@ -72,7 +72,7 @@
  "followStop": "Toca para parar",
  "huntChip": "Leyendas",
  "huntTitle": "Álbum de cuentos coreanos",
- "huntIntro": "Hay diez cuentos coreanos escondidos en este cuadro. Acércate para encontrarlos",
+ "huntIntro": "Diez cuentos populares coreanos se esconden en esta pintura. Acércate y toca uno cuando lo veas",
  "huntFound": "¡Leyenda encontrada!",
  "huntHint": "Otra pista",
  "huntWarm": "El contador brilla cuando estás cerca",
@@ -183,7 +183,7 @@
  "entryDaySub": "Recorre un día en Seúl con el gato Queso",
  "entryHunt": "Busca las leyendas escondidas",
  "entryHuntSub": "Un dokkaebi, una zorra de nueve colas y un espíritu de la montaña se esconden por aquí",
- "huntHow": "Acércate mucho a una escena y aparecerán. Acércate del todo o tócalas para encontrarlas",
+ "huntHow": "Acércate mucho a una escena y aparecerán. Toca uno para encontrarlo",
  "panelDismiss": "Solo quiero mirar",
  "menuIntro": "Sobre este cuadro",
  "huntTeach": "Acércate y aparecerán las viejas historias. Toca una cuando la veas",
@@ -253,5 +253,6 @@
  "huntOn": "Mostrar de nuevo la búsqueda",
  "huntRestart": "Empezar la búsqueda de nuevo",
  "huntRestartQ": "¿Borrar todas las leyendas encontradas y empezar la búsqueda de nuevo?",
- "panelFull": "Mejor a pantalla completa"
+ "panelFull": "Mejor a pantalla completa",
+ "huntTap": "Toca para encontrar"
 }
