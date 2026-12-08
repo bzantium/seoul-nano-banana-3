@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1c1a17">
+<link rel="icon" href="data:,">
+<title>서울의 하루 (A Day in Seoul)</title>
+<style>
+  @font-face { font-family:"ScrollUI"; src:url("vendor/fonts/ScrollUI-Regular.woff2") format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"ScrollUI"; src:url("vendor/fonts/ScrollUI-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"NotoJPSub"; src:url("vendor/fonts/NotoSansJPSub.woff2") format("woff2"); font-weight:400 600; font-display:swap; }
+  @font-face { font-family:"LangNames"; src:url("vendor/fonts/NotoLangNames.woff2") format("woff2"); font-display:swap; }
+  @font-face { font-family:"NotoSCSub"; src:url("vendor/fonts/NotoSansSCSub.woff2") format("woff2"); font-weight:400 600; font-display:swap; }
+  :root { --bg:#1c1a17; --silk:#efe6d2; --seal:#b3352b; --gold:#ffd54a;
+          --sb:env(safe-area-inset-bottom, 0px); --st:env(safe-area-inset-top, 0px); --sl:env(safe-area-inset-left, 0px); --sr:env(safe-area-inset-right, 0px);
+          --bar:30px; --kb:0px; }
+  html, body { margin:0; height:100%; height:100dvh; background:var(--bg); color:var(--silk); overflow:hidden;
+               overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+               -webkit-tap-highlight-color:transparent; font-family:"ScrollUI", "NotoJPSub", "NotoSCSub", system-ui, sans-serif; }
+  html:lang(ja) body { font-family:"NotoJPSub", "ScrollUI", "NotoSCSub", system-ui, sans-serif; }
+  html:lang(zh-Hans) body { font-family:"NotoSCSub", "ScrollUI", "NotoJPSub", system-ui, sans-serif; }
+  #osd { position:fixed; inset:0; touch-action:none; }
+  #osd canvas { touch-action:none; }
+  button { font:inherit; color:var(--silk); background:none; border:0; padding:0; cursor:pointer; touch-action:manipulation; }
+
+  /* corner menu button */
+  #menu { position:fixed; top:calc(10px + var(--st)); right:calc(10px + var(--sr)); z-index:8; width:44px; height:44px; border-radius:50%;
+          background:rgba(28,26,23,.55); display:grid; place-items:center; }
+  #menu span, #menu span::before, #menu span::after { display:block; width:16px; height:2px; background:var(--silk); border-radius:1px; position:relative; content:""; }
+  #menu span::before { position:absolute; top:-5px; } #menu span::after { position:absolute; top:5px; }
+  #title { position:fixed; top:calc(14px + var(--st)); left:calc(14px + var(--sl)); z-index:7; font-weight:600; font-size:15px; letter-spacing:1px;
+           text-shadow:0 1px 6px #000c; pointer-events:none; transition:opacity .6s; }
+
+  /* time-of-day bar */
+  #bar { position:fixed; left:var(--sl); right:var(--sr); bottom:var(--kb); height:calc(var(--bar) + var(--sb)); z-index:7; touch-action:none; }
+  #track { position:absolute; left:24px; right:24px; top:12px; height:6px; border-radius:3px;
+           background:linear-gradient(90deg,#3d4a66 0%,#a9b6c6 8%,#e9d7a8 22%,#f4e6b8 40%,#f0c27a 58%,#e07a4a 70%,#6a4a7a 80%,#26305a 90%,#11152b 100%); }
+  #sun, #moon { position:absolute; top:5px; font-size:12px; line-height:20px; }
+  #sun { left:-17px; } #moon { right:-16px; }
+  #vpr { position:absolute; top:-5px; height:16px; border:2px solid #fff; border-radius:5px; box-sizing:border-box; box-shadow:0 0 0 1px #0008; pointer-events:none; }
+  .dot { position:absolute; top:-3px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:var(--gold); border:2px solid #1c1a17;
+         box-sizing:border-box; }
+  .dot.cur { background:#fff; }
+
+  /* caption strip */
+  /* caption: full text, never clamped; nav on a slim row under the text */
+  #cap { position:fixed; left:var(--sl); right:var(--sr); bottom:calc(var(--bar) + var(--sb) + var(--kb)); z-index:7; display:none; flex-direction:column;
+         padding:8px 12px 2px; background:rgba(20,18,16,.84); }
+  /* the text box is as tall as the longest caption in this language (--capH, measured), so the strip never jumps between stories */
+  #cap .tx { padding-right:34px; height:min(var(--capH, auto), 40dvh); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  #cap .t1 { font-size:14.5px; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; transition:opacity .14s; }
+  #cap .t1.swap { opacity:0; }
+  html:lang(ja) #cap .t1, html:lang(zh-Hans) #cap .t1 { word-break:normal; line-break:strict; }
+  #cap .t1 b { color:var(--gold); font-weight:600; display:block; margin-bottom:1px; }
+  #cap .nav { display:flex; align-items:center; justify-content:center; gap:4px; height:34px; }
+  #cap .ar { width:56px; height:44px; margin:-5px 0; font-size:12px; opacity:.85; border-radius:8px; }
+  #cap .ar:disabled { opacity:.22; cursor:default; }
+  #cap .kh { display:none; }
+  #cap .cnt { font-size:12px; opacity:.6; min-width:44px; text-align:center; font-variant-numeric:tabular-nums; }
+  #cap .x { position:absolute; top:0; right:0; width:44px; height:44px; font-size:13px; opacity:.75; }
+  #cap { transition:opacity .3s; } #cap.far { opacity:.6; }
+  /* the way into the stories: a pill where the story card appears */
+  #sbtn { position:fixed; left:calc(10px + var(--sl)); bottom:calc(var(--bar) + var(--sb) + var(--kb) + 8px); z-index:7; height:36px; padding:0 14px 0 12px;
+          border-radius:18px; background:rgba(20,18,16,.82); font-size:13.5px; display:flex; align-items:center; gap:7px; box-shadow:0 2px 10px rgba(0,0,0,.35);
+          transition:opacity .3s; }
+  #sbtn b { color:var(--gold); font-weight:600; }
+  #sbtn .n { font-size:11.5px; padding:1px 6px; border-radius:9px; background:rgba(255,213,74,.18); color:var(--gold); font-variant-numeric:tabular-nums; }
+  body.story #sbtn { opacity:0; pointer-events:none; }
+  :focus { outline:none; } :focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+
+  /* bottom sheet */
+  #shade { position:fixed; inset:0; z-index:9; background:rgba(0,0,0,.25); display:none; }
+  #sheet { position:fixed; left:0; right:0; bottom:0; z-index:10; background:#24211d; border-radius:16px 16px 0 0;
+           padding:10px 16px calc(16px + var(--sb)); transform:translateY(105%); transition:transform .28s ease; max-height:70dvh; overflow:auto;
+           overscroll-behavior:contain; }
+  #sheet.open { transform:none; }
+  #sheet .grab { width:40px; height:4px; border-radius:2px; background:#fff4; margin:0 auto 10px; }
+  #sheet h2 { margin:0 0 4px; font-size:17px; font-weight:600; }
+  #sheet p { margin:0 0 12px; font-size:13.5px; line-height:1.55; opacity:.85; }
+  #sheet .row { display:flex; gap:8px; margin:6px 0 14px; flex-wrap:wrap; }
+  #sheet .tog { padding:8px 14px; border-radius:18px; background:rgba(255,255,255,.08); font-size:13.5px; }
+  #sheet .tog.on { background:var(--seal); }
+  #langs .tog { font-family:"ScrollUI", "LangNames", sans-serif; }
+  #sheet .lic { font-size:12px; opacity:.6; margin-top:-4px; }
+  #sheet .lic a { color:var(--silk); }
+  #slist { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
+  #slist button { text-align:left; padding:9px 10px; border-radius:10px; background:rgba(255,255,255,.06); font-size:13.5px; }
+
+  /* opening unroll: the UI waits, then fades in */
+  #bar, #menu, #fs, #title { transition:opacity .5s; }
+  #sbtn { transition:opacity .5s; }
+  body.intro #bar, body.intro #menu, body.intro #fs, body.intro #title, body.intro #cap, body.intro #sbtn { opacity:0 !important; pointer-events:none; }
+  #fadein { position:fixed; inset:0; z-index:20; background:#1c1a17; transition:opacity .45s; pointer-events:none; }
+  #hint { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:7; padding:10px 16px; border-radius:20px;
+          background:rgba(20,18,16,.8); font-size:14px; display:none; pointer-events:none; }
+  #hint i { display:inline-block; animation:nudge 1.2s ease-in-out infinite; font-style:normal; }
+  @keyframes nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(10px); } }
+  .wb { border-left:2px dashed #ff4d3a; background:rgba(255,77,58,.10); pointer-events:none; }
+  .wbl { color:#fff; background:#ff4d3a; font:11px system-ui; padding:1px 4px; position:absolute; top:4px; left:2px; }
+  .openseadragon-canvas { cursor:grab; } .openseadragon-canvas:active { cursor:grabbing; }
+  #tip { position:fixed; z-index:8; padding:4px 9px; border-radius:6px; background:rgba(20,18,16,.92); font-size:13px; pointer-events:none;
+         display:none; white-space:nowrap; transform:translate(-50%, -100%); }
+  #fs { position:fixed; top:calc(10px + var(--st)); right:calc(62px + var(--sr)); z-index:8; width:44px; height:44px; border-radius:50%;
+        background:rgba(28,26,23,.55); font-size:16px; display:none; }
+  @media (hover: hover) and (pointer: fine) {
+    #fs { display:block; }
+    :root { --bar:34px; }
+    #track { top:14px; height:7px; }
+    .dot { width:14px; height:14px; margin-left:-7px; top:-4px; }
+    #bar { cursor:pointer; }
+    #cap .ar:not(:disabled):hover, #cap .x:hover, #sbtn:hover, #menu:hover, #fs:hover { background-color:rgba(255,255,255,.12); }
+    #sbtn:hover { background-color:rgba(48,44,38,.92); }
+  }
+  @media (min-width: 900px) {
+    /* wide screens: the caption becomes a compact card in the lower-left corner */
+    /* fixed size and place: the arrows and the counter sit in the same spot for every story */
+    #cap { left:calc(16px + var(--sl)); right:auto; bottom:calc(var(--bar) + var(--sb) + var(--kb) + 10px); width:400px; box-sizing:border-box;
+           border-radius:12px; padding:14px 16px 6px; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+    #cap .tx { height:var(--capH, auto); padding-right:30px; overflow:hidden; }
+    #cap .t1 { font-size:15px; line-height:1.55; }
+    #cap .t1 b { margin-bottom:3px; }
+    #cap .nav { justify-content:flex-start; gap:2px; height:38px; margin-top:8px; border-top:1px solid rgba(255,255,255,.08); padding-top:4px; }
+    #cap .ar { width:40px; height:32px; margin:0; }
+    #cap .x { top:6px; right:6px; width:34px; height:34px; border-radius:8px; }
+    #cap .kh { display:block; margin-left:auto; font-size:12px; opacity:.5; white-space:nowrap; }
+    #sbtn { left:calc(16px + var(--sl)); bottom:calc(var(--bar) + var(--sb) + var(--kb) + 10px); height:40px; font-size:14px; padding:0 16px 0 14px; }
+    /* wide screens: the menu opens as a right-hand panel and the art stays usable beside it */
+    #sheet { left:auto; top:0; width:400px; max-height:none; border-radius:16px 0 0 16px; transform:translateX(105%);
+             padding:16px 18px calc(16px + var(--sb)); }
+    #sheet .grab { display:none; }
+    #shade { display:none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { #sheet { transition:none; } #hint i { animation:none; } }
+  @media (orientation: landscape) and (max-height: 500px) {
+    :root { --bar:26px; }
+    #cap .t1 { font-size:13px; line-height:1.4; } #cap .tx { max-height:45dvh; }
+    #title { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<div id="osd"></div>
+<div id="title" data-i18n="title">서울의 하루</div>
+<button id="menu" data-i18n-aria="menu"><span></span></button>
+<button id="fs" data-i18n-aria="fsTitle" data-i18n-title="fsTitle">&#9974;</button>
+<div id="tip"></div>
+<div id="hint"><span data-i18n="hint">옆으로 밀어서 두루마리를 펼쳐 보세요</span> <i>&#8594;</i></div>
+<div id="cap"><button class="x" id="bClose" data-i18n-aria="close">&#10005;</button>
+  <div class="tx" id="capTx"><div class="t1" id="cK"></div></div>
+  <div class="nav"><button class="ar" id="bPrev" data-i18n-aria="prev">&#9664;</button><span class="cnt" id="cN"></span><button class="ar" id="bNext" data-i18n-aria="next">&#9654;</button><span class="kh" data-i18n="keyHint"></span></div></div>
+<button id="sbtn"><b>&#10022;</b><span data-i18n="storiesHead">숨은 이야기</span><span class="n" id="sbtnN"></span></button>
+<div id="bar"><div id="track"><span id="sun">&#9728;</span><span id="moon">&#9790;</span><div id="vpr"></div></div></div>
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-label="menu">
+  <div class="grab"></div>
+  <h2 data-i18n="title">서울의 하루</h2>
+  <p data-i18n="about"></p>
+  <div class="row"><button class="tog" id="bPlay" data-i18n="play"></button><button class="tog" id="bSeams" data-i18n="seams"></button><button class="tog" id="bHome" data-i18n="home"></button><button class="tog" id="bFull" data-i18n="full"></button></div>
+  <p style="font-size:12.5px;opacity:.65" data-i18n="deskHelp"></p>
+  <p class="lic"><span data-i18n="license"></span> <a href="https://github.com/bzantium/seoul-nano-banana-3" target="_blank" rel="noopener" data-i18n="source">GitHub</a></p>
+  <h2 data-i18n="language">언어</h2>
+  <div class="row" id="langs"></div>
+  <h2 data-i18n="storiesHead">숨은 이야기</h2>
+  <div id="slist" style="margin-top:8px"></div>
+</div>
+<script src="vendor/openseadragon/openseadragon.min.js"></script>
+<script src="intro.js"></script>
+<script>
+(async function () {
+  // ---------- opening: rolled scroll that unrolls over the live viewer (once per session; ?intro=1 replays) ----------
+  const SS = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, x) => { try { sessionStorage.setItem(k, x); } catch (e) {} } };
+  const qIntro = new URLSearchParams(location.search).get("intro");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let introDone = false, afterIntro = [];
+  const whenIntroDone = f => introDone ? f() : afterIntro.push(f);
+  const endIntro = () => { introDone = true; document.body.classList.remove("intro"); SS.set("seoulIntro", "1"); afterIntro.forEach(f => f()); afterIntro = []; };
+  let viewerRef = null;
+  if (qIntro !== "0" && (qIntro === "1" || qIntro === "pause" || !SS.get("seoulIntro"))) {
+    document.body.classList.add("intro");
+    if (reduced) {
+      const f = document.createElement("div"); f.id = "fadein"; document.body.appendChild(f);
+      setTimeout(() => { f.style.opacity = "0"; endIntro(); setTimeout(() => f.remove(), 500); }, 250);
+    } else {
+      window.SeoulIntro.run({ paintH: () => innerHeight - document.getElementById("bar").getBoundingClientRect().height,
+        isReady: () => { const it = viewerRef && viewerRef.world.getItemAt(0); return !!(it && it.getFullyLoaded()); },
+        paused: qIntro === "pause", onDone: endIntro });
+    }
+  } else introDone = true;
+  const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, x) => { try { localStorage.setItem(k, x); } catch (e) {} } };
+  // ---------- language: ?lang= override, then the saved choice, then the browser's languages ----------
+  const LANGS = ["ko", "en", "ja", "zh-Hans", "es"];
+  const norm = l => { l = (l || "").toLowerCase(); if (l.startsWith("zh")) return "zh-Hans"; const b = l.split("-")[0]; return LANGS.includes(b) ? b : null; };
+  let lang = norm(new URLSearchParams(location.search).get("lang")) || norm(LS.get("seoulLang"))
+             || (navigator.languages || [navigator.language]).map(norm).find(Boolean) || "en";
+  let T = {};
+  async function loadLang(l) {
+    T = await (await fetch(`i18n/${l}.json`)).json(); lang = l;
+    document.documentElement.lang = l; document.title = T.pageTitle;
+    document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = T[e.dataset.i18n]);
+    document.querySelectorAll("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", T[e.dataset.i18nAria]));
+    document.querySelectorAll("[data-i18n-title]").forEach(e => e.title = T[e.dataset.i18nTitle]);
+  }
+  try { await loadLang(lang); } catch (e) { await loadLang("ko"); }
+  let meta;
+  try { meta = await (await fetch("scroll.json")).json(); }
+  catch (e) { document.body.insertAdjacentHTML("beforeend", `<p style='position:fixed;top:45%;width:100%;text-align:center'>${T.loadError}</p>`); return; }
+  const W = meta.W, H = meta.H, S = meta.stories;
+  const $ = id => document.getElementById(id);
+  const v = viewerRef = OpenSeadragon({
+    element: $("osd"), prefixUrl: "vendor/openseadragon/images/", tileSources: "tiles/scroll.dzi",
+    showNavigationControl: false, maxZoomPixelRatio: 1.0, visibilityRatio: 1, constrainDuringPan: true,
+    animationTime: 0.9, springStiffness: 9, blendTime: 0, immediateRender: false, imageLoaderLimit: 8,
+    minZoomImageRatio: 1, preserveImageSizeOnResize: false, smoothTileEdgesMinZoom: Infinity,
+    gestureSettingsTouch: { flickEnabled: true, flickMinSpeed: 30, flickMomentum: 0.4, pinchToZoom: true, pinchRotate: false,
+                            clickToZoom: false, dblClickToZoom: false, dragToPan: true, scrollToZoom: false },
+    gestureSettingsMouse: { flickEnabled: true, flickMomentum: 0.3, clickToZoom: false, dblClickToZoom: false, scrollToZoom: true, pinchRotate: false },
+    zoomPerScroll: 1.25
+  });
+  // tiles missing (a fresh clone of main has none until scripts/build.py runs): say so instead of a raw error
+  v.addHandler("open-failed", () => {
+    document.getElementById("intro")?.remove(); endIntro();
+    ["bar", "sbtn", "cap", "hint"].forEach(id => { const e = $(id); if (e) e.style.display = "none"; });
+    document.querySelectorAll(".openseadragon-message").forEach(e => e.remove());
+    const p = document.createElement("p"); p.style.cssText = "position:fixed;top:42%;width:100%;text-align:center;line-height:1.6;padding:0 20px;box-sizing:border-box";
+    p.textContent = T.loadError; const s = document.createElement("small"); s.style.opacity = ".6";
+    s.textContent = "tiles/scroll.dzi not found: build the tiles with scripts/build.py, or serve the gh-pages branch.";
+    p.append(document.createElement("br"), s); document.body.appendChild(p);
+  });
+  const R = (x, y, w, h) => v.viewport.imageToViewportRectangle(x, y, w, h);
+  const barH = () => $("bar").getBoundingClientRect().height;
+
+  // ---------- opening: fill the height at dawn ----------
+  function fillHeightAt(xImg, immediate) {
+    const ah = innerHeight - barH(), sc = H / ah;            // image px per screen px
+    v.viewport.fitBounds(R(xImg, 0, innerWidth * sc, innerHeight * sc), immediate);
+  }
+  function home(immediate) { fillHeightAt(0, immediate); }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // the full-height view is the minimum zoom (set on open and resize): at 8:1 anything smaller is a thin ribbon
+  v.addHandler("open", () => {
+    home(true); v.viewport.minZoomLevel = v.viewport.getZoom() * 0.999; drawBar();
+    whenIntroDone(() => {
+      if (!LS.get("seoulScrollHint")) {
+        $("hint").style.display = "block";
+        const off = () => { $("hint").style.display = "none"; LS.set("seoulScrollHint", "1"); };
+        setTimeout(off, 3500); v.addOnceHandler("canvas-drag", off);
+      }
+      setTimeout(() => $("title").style.opacity = "0", 4000);
+    });
+  });
+  addEventListener("resize", () => { const b = v.viewport.viewportToImageRectangle(v.viewport.getBounds());
+    requestAnimationFrame(() => { v.viewport.minZoomLevel = null; fillHeightAt(0, true); v.viewport.minZoomLevel = v.viewport.getZoom() * 0.999;
+      fillHeightAt(Math.max(0, b.x), true); measureCap(); if (si >= 0) { stopFly(); v.viewport.fitBounds(frame(si), true); } drawBar(); }); });
+
+  // ---------- double tap: zoom in at the spot, or back out when already close ----------
+  v.addHandler("canvas-double-click", e => {
+    e.preventDefaultAction = true;
+    const z = v.viewport.getZoom(), zmax = v.viewport.getMaxZoom(), zmin = v.viewport.getMinZoom();
+    const p = v.viewport.pointFromPixel(e.position);
+    if (z * 2.2 > zmax) { v.viewport.zoomTo(Math.max(zmin, z / 4), p); } else { v.viewport.zoomBy(2.2, p); }
+    v.viewport.applyConstraints();
+  });
+
+  // ---------- time-of-day bar: position, scrubbing, story dots ----------
+  const track = $("track"), vpr = $("vpr");
+  let rafBar = 0;
+  function drawBar() {
+    rafBar = 0;
+    const b = v.viewport.viewportToImageRectangle(v.viewport.getBounds(true)), tw = track.clientWidth;
+    const x = Math.max(0, b.x / W) * tw, w = Math.min(1, b.width / W) * tw;
+    vpr.style.transform = `translateX(${x - 2}px)`; vpr.style.width = Math.max(8, w + 4) + "px";
+  }
+  // at the full-height zoom the constraint centres the image, which tucks its foot under the bar: keep it top-aligned instead
+  v.addHandler("animation-finish", () => {
+    if (v.viewport.getZoom() > v.viewport.getMinZoom() * 1.02) return;
+    const r = v.viewport.viewportToImageRectangle(v.viewport.getBounds());
+    if (Math.abs(r.y) > 4) fillHeightAt(Math.max(0, Math.min(W - r.width, r.x)), false);
+  });
+  v.addHandler("animation", () => { if (!rafBar) rafBar = requestAnimationFrame(() => { drawBar(); dimIfFar(); }); });
+  S.forEach((s, i) => { const d = document.createElement("button"); d.className = "dot"; d.style.left = ((s.x + s.w / 2) / W * 100) + "%";
+    d.setAttribute("aria-label", s.title); d.tabIndex = -1; d.style.pointerEvents = "none"; track.appendChild(d); });
+  // one tap target for the whole bar: a tap within 22 px of a story dot opens the nearest story, anything else scrubs
+  function nearestDot(clientX) {
+    const r = track.getBoundingClientRect(); let best = -1, bd = 23;
+    S.forEach((s, i) => { const dx = Math.abs(r.left + (s.x + s.w / 2) / W * r.width - clientX); if (dx < bd) { bd = dx; best = i; } });
+    return best;
+  }
+  let scrub = false, downX = 0, moved = false;
+  function scrubTo(clientX) {
+    const r = track.getBoundingClientRect(), f = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    const b = v.viewport.viewportToImageRectangle(v.viewport.getBounds());
+    const c = v.viewport.imageToViewportCoordinates(f * W, b.y + b.height / 2);
+    v.viewport.panTo(c, true); v.viewport.applyConstraints(true);
+  }
+  $("bar").addEventListener("pointerdown", e => { tip.style.display = "none"; stopFly(); scrub = true; moved = false; downX = e.clientX; $("bar").setPointerCapture(e.pointerId); stopPlay(); });
+  $("bar").addEventListener("pointermove", e => { if (!scrub) return; if (Math.abs(e.clientX - downX) > 6) moved = true; if (moved) scrubTo(e.clientX); });
+  $("bar").addEventListener("pointerup", e => { if (!scrub) return; scrub = false;
+    if (!moved) { const k = nearestDot(e.clientX); if (k >= 0) show(k); else scrubTo(e.clientX); } });
+  $("bar").addEventListener("pointercancel", () => { scrub = false; });
+
+  // ---------- stories: a fixed-size caption that stays until closed ----------
+  const cap = $("cap");
+  const NUM = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
+  let si = -1, capBoxH = 0, SC = [];
+  function hideStory() { cap.style.display = "none"; cap.classList.remove("far"); si = -1; document.body.classList.remove("story");
+    track.querySelectorAll(".dot").forEach(d => d.classList.remove("cur")); }
+  function dimIfFar() {   // keep the caption, dim it a little while the active story is off screen
+    if (si < 0) return; const s = S[si], b = v.viewport.viewportToImageRectangle(v.viewport.getBounds(true));
+    const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+    cap.classList.toggle("far", cx < b.x || cx > b.x + b.width || cy < b.y || cy > b.y + b.height);
+  }
+  // measure every caption in the current language at the real width; the text box takes the tallest, so nothing moves between stories
+  function fillCap(i) { const k = $("cK"); k.textContent = ""; const b = document.createElement("b"); b.textContent = `${NUM[i]} ${st(i).title}`; k.append(b, st(i).text); }
+  function measureCap() {
+    const shown = cap.style.display === "flex";
+    if (!shown) { cap.style.visibility = "hidden"; cap.style.display = "flex"; }
+    cap.style.setProperty("--capH", "auto"); let hmax = 0;
+    S.forEach((_, i) => { fillCap(i); hmax = Math.max(hmax, $("cK").getBoundingClientRect().height); });
+    cap.style.setProperty("--capH", Math.ceil(hmax + 2) + "px");
+    if (si >= 0) fillCap(si);
+    capBoxH = cap.getBoundingClientRect().height;
+    if (!shown) { cap.style.display = "none"; cap.style.visibility = ""; }
+    computeTargets();
+  }
+  // story framing: every story at nearly the same scale (median fit, within -13%/+15%), unless the subject would not fit
+  function area() {
+    const top = 8 + parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--st") || 0);
+    const bottom = innerHeight - barH() - capBoxH - 6;
+    return { top, bottom, aw: innerWidth - 12, ah: Math.max(80, bottom - top) };
+  }
+  function computeTargets() {
+    const A = area(), fit = (s, pad) => Math.max(s.w * pad / A.aw, s.h * pad / A.ah);
+    const f = S.map(s => fit(s, 1.25)), m = [...f].sort((p, q) => p - q)[f.length >> 1], scMax = H / (innerHeight - barH());
+    SC = S.map((s, i) => Math.min(scMax, Math.max(fit(s, 1.04), Math.min(m * 1.15, Math.max(m * 0.87, f[i])))));
+  }
+  function frame(i) {
+    const s = S[i], { top, bottom, ah } = area(), sc = SC[i];
+    const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+    // keep the painting edge-to-edge: no empty band above it, below it (down to the caption) or at the ends
+    let x = cx - (innerWidth / 2) * sc, y = cy - (top + ah / 2) * sc;
+    x = Math.max(0, Math.min(x, W - innerWidth * sc));
+    y = Math.max(0, Math.min(y, H - (bottom + 6) * sc));
+    return R(x, y, innerWidth * sc, innerHeight * sc);
+  }
+  // one continuous flight (fixed 1.1 s): pan with ease-in-out, pulling back a little on long jumps, never stopping half way
+  let fly = 0;
+  function stopFly() { if (fly) { cancelAnimationFrame(fly); fly = 0; } }
+  function viewOf(r) { return { cx: r.x + r.width / 2, cy: r.y + r.height / 2, sc: r.width / innerWidth }; }
+  function setView(cx, cy, sc, slack = 0) {   // slack: how far the foot of the painting may rise above the bar (it may end at the caption)
+    const vw = innerWidth * sc, vh = innerHeight * sc, ah = (innerHeight - barH()) * sc;
+    const x = Math.max(0, Math.min(cx - vw / 2, W - vw)), y = Math.max(0, Math.min(cy - vh / 2, H - ah + slack));
+    v.viewport.fitBounds(R(x, y, vw, vh), true); drawBar(); dimIfFar();
+  }
+  function flyTo(rect) {
+    stopFly();
+    const a = viewOf(v.viewport.viewportToImageRectangle(v.viewport.getBounds(true))), t = viewOf(v.viewport.viewportToImageRectangle(rect));
+    const slack = Math.max(0, (t.cy - innerHeight * t.sc / 2) - (H - (innerHeight - barH()) * t.sc));
+    if (reduceMotion.matches) { setView(t.cx, t.cy, t.sc, slack); return; }   // no flight, just cut to the story
+    const scMax = H / (innerHeight - barH()), big = Math.max(a.sc, t.sc);
+    const dist = Math.abs(t.cx - a.cx) / (innerWidth * big);             // in screen widths
+    const bump = Math.max(0, Math.min(Math.log(scMax / big), Math.log(1 + dist) * 0.5));
+    const t0 = performance.now(), dur = 1100;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const sc = Math.exp(Math.log(a.sc) + (Math.log(t.sc) - Math.log(a.sc)) * e + bump * Math.sin(Math.PI * e));
+      setView(a.cx + (t.cx - a.cx) * e, a.cy + (t.cy - a.cy) * e, sc, slack * e);
+      fly = p < 1 ? requestAnimationFrame(step) : 0;
+    };
+    fly = requestAnimationFrame(step);
+  }
+  function nudge(dir) {   // at either end: a small bump of the card instead of wrapping across the whole scroll
+    cap.animate?.([{ transform: "translateX(0)" }, { transform: `translateX(${dir * 7}px)` }, { transform: "translateX(0)" }], { duration: 260, easing: "ease-out" });
+  }
+  function show(i) {
+    stopPlay(); closeSheet();
+    if (i < 0 || i >= S.length) { if (si >= 0) { nudge(i < 0 ? -1 : 1); return; } i = Math.max(0, Math.min(S.length - 1, i)); }
+    const was = si; si = i;
+    renderCap(was >= 0 && was !== si);
+    track.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("cur", k === si));
+    cap.style.display = "flex"; cap.classList.remove("far"); document.body.classList.add("story");
+    flyTo(frame(si));
+  }
+  const step = d => show(si < 0 ? (d > 0 ? 0 : S.length - 1) : si + d);
+  for (const id of ["bPrev", "bNext", "bClose", "sbtn"]) $(id).addEventListener("pointerdown", e => { if (e.pointerType === "mouse") e.preventDefault(); });  // no sticky focus after a click
+  $("bNext").onclick = () => step(1);
+  $("bPrev").onclick = () => step(-1);
+  $("bClose").onclick = hideStory;
+  $("sbtn").onclick = () => {    // start from the story nearest the middle of the screen
+    const b = v.viewport.viewportToImageRectangle(v.viewport.getBounds()), mid = b.x + b.width / 2; let k = 0;
+    S.forEach((s, i) => { if (Math.abs(s.x + s.w / 2 - mid) < Math.abs(S[k].x + S[k].w / 2 - mid)) k = i; });
+    show(k);
+  };
+  $("sbtnN").textContent = S.length;
+  v.addHandler("canvas-press", () => { stopPlay(); stopFly(); });
+
+  // ---------- bottom sheet ----------
+  const sheet = $("sheet"), shade = $("shade");
+  function openSheet() { sheet.classList.add("open"); shade.style.display = "block"; }
+  function closeSheet() { sheet.classList.remove("open"); shade.style.display = "none"; }
+  $("menu").onclick = () => sheet.classList.contains("open") ? closeSheet() : openSheet();
+  shade.onclick = closeSheet;
+  const st = i => T.stories[S[i].id];
+  let swapT = null;
+  function renderCap(fade) {
+    if (si < 0) return;
+    $("cN").textContent = `${si + 1} / ${S.length}`; $("bPrev").disabled = si === 0; $("bNext").disabled = si === S.length - 1;
+    clearTimeout(swapT); const k = $("cK");
+    if (!fade || reduceMotion.matches) { k.classList.remove("swap"); fillCap(si); $("capTx").scrollTop = 0; return; }
+    k.classList.add("swap");   // crossfade the text only; the box keeps its size
+    swapT = setTimeout(() => { fillCap(si); $("capTx").scrollTop = 0; k.classList.remove("swap"); }, 140);
+  }
+  function renderList() {
+    $("slist").textContent = "";
+    S.forEach((s, i) => { const b = document.createElement("button"); b.textContent = `${NUM[i]} ${st(i).title}`; b.onclick = () => show(i); $("slist").appendChild(b); });
+    $("langs").textContent = "";
+    LANGS.forEach(l => { const b = document.createElement("button"); b.className = "tog" + (l === lang ? " on" : ""); b.lang = l;
+      b.textContent = { ko: "한국어", en: "English", ja: "日本語", "zh-Hans": "简体中文", es: "Español" }[l];
+      b.onclick = async () => { await loadLang(l); LS.set("seoulLang", l); renderList(); await document.fonts.ready; measureCap(); renderCap();
+        if (si >= 0) flyTo(frame(si)); };
+      $("langs").appendChild(b); });
+  }
+  renderList();
+  $("bHome").onclick = () => { closeSheet(); hideStory(); stopFly(); home(); };
+  let seams = [];
+  $("bSeams").onclick = e => {
+    e.currentTarget.classList.toggle("on");
+    if (seams.length) { seams.forEach(s => v.removeOverlay(s)); seams = []; return; }
+    meta.windows.forEach((w, i) => { if (!i) return; const el = document.createElement("div"); el.className = "wb";
+      el.innerHTML = `<span class="wbl">w${String(i).padStart(2, "0")}</span>`; v.addOverlay(el, R(w.x0, 0, w.ov, H)); seams.push(el); });
+    closeSheet();
+  };
+  let playing = null;
+  function stopPlay() { if (playing) { cancelAnimationFrame(playing); playing = null; $("bPlay").classList.remove("on"); } }
+  $("bPlay").onclick = () => {
+    if (playing) { stopPlay(); return; }
+    $("bPlay").classList.add("on"); closeSheet(); hideStory(); stopFly();
+    let x = v.viewport.viewportToImageRectangle(v.viewport.getBounds()).x; const step = W / (60 * 70);
+    const tick = () => { fillHeightAt(x, true); x += step; const b = v.viewport.viewportToImageRectangle(v.viewport.getBounds());
+      if (b.x + b.width >= W - 2) { stopPlay(); return; } playing = requestAnimationFrame(tick); };
+    tick();
+  };
+  // ---------- desktop: fullscreen, keyboard, wheel vs trackpad, dot tooltips ----------
+  function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+  $("fs").onclick = toggleFull; $("bFull").onclick = () => { closeSheet(); toggleFull(); };
+  function panBy(fx, fy) { stopFly(); const b = v.viewport.getBounds(); v.viewport.panBy(new OpenSeadragon.Point(b.width * fx, b.height * fy)); v.viewport.applyConstraints(); }
+  addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    // the menu and language selector keep their keys (Tab/Enter/arrows); only Esc closes the panel
+    if ((sheet.classList.contains("open") || e.target.closest?.("#sheet")) && k !== "Escape") return;
+    if (si >= 0 && (k === "ArrowRight" || k === "ArrowLeft")) { e.preventDefault(); step(k === "ArrowRight" ? 1 : -1); return; }   // story mode: turn pages
+    if (k === " " || k === "n" || k === "N") { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
+    else if (k === "p" || k === "P" || k === "PageUp" || k === "[") { e.preventDefault(); step(-1); }
+    else if (k === "PageDown" || k === "]") { e.preventDefault(); step(1); }
+    else if (k === "ArrowRight") { e.preventDefault(); stopPlay(); panBy(0.33, 0); }
+    else if (k === "ArrowLeft") { e.preventDefault(); stopPlay(); panBy(-0.33, 0); }
+    else if (k === "ArrowUp") { e.preventDefault(); panBy(0, -0.25); }
+    else if (k === "ArrowDown") { e.preventDefault(); panBy(0, 0.25); }
+    else if (k === "+" || k === "=") { v.viewport.zoomBy(1.5); v.viewport.applyConstraints(); }
+    else if (k === "-" || k === "_") { v.viewport.zoomBy(1 / 1.5); v.viewport.applyConstraints(); }
+    else if (k === "f" || k === "F") toggleFull();
+    else if (k === "Escape") { stopPlay(); if (sheet.classList.contains("open")) closeSheet(); else if (si >= 0) hideStory(); else home(); }
+  });
+  // wheel: ctrl+wheel (trackpad pinch) and mouse notches zoom at the cursor; trackpad two-finger scroll pans
+  v.addHandler("canvas-scroll", e => {
+    const ev = e.originalEvent; if (!ev) return;
+    const mouseNotch = ev.deltaMode === 1 || (Math.abs(ev.deltaY) >= 50 && Math.abs(ev.deltaX) < 1 && Number.isInteger(ev.deltaY));
+    if (ev.ctrlKey || mouseNotch) return;                      // let OpenSeadragon zoom at the cursor
+    e.preventDefaultAction = true; stopPlay();
+    const sc = v.viewport.getBounds().width / v.viewport.getContainerSize().x;
+    v.viewport.panBy(new OpenSeadragon.Point((ev.deltaX || ev.deltaY) * sc, (ev.deltaX ? ev.deltaY : 0) * sc), true);
+    v.viewport.applyConstraints(true);
+  });
+  const tip = $("tip");
+  $("bar").addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const k = nearestDot(e.clientX);
+    if (k < 0) { tip.style.display = "none"; return; }
+    const r = track.getBoundingClientRect(); tip.textContent = `${NUM[k]} ${st(k).title}`; tip.style.display = "block";
+    tip.style.left = (r.left + (S[k].x + S[k].w / 2) / W * r.width) + "px"; tip.style.top = (r.top - 8) + "px"; });
+  $("bar").addEventListener("mouseleave", () => tip.style.display = "none");
+  function vvFit() { const vv = window.visualViewport; if (!vv) return;
+    const lost = Math.max(0, Math.round(innerHeight - (vv.height + vv.offsetTop)));
+    document.documentElement.style.setProperty("--kb", (vv.scale > 1.01 ? 0 : lost) + "px"); }
+  window.visualViewport?.addEventListener("resize", vvFit); window.visualViewport?.addEventListener("scroll", vvFit); vvFit();
+  document.addEventListener("gesturestart", e => e.preventDefault());   // iOS page zoom
+  window.__lang = l => loadLang(l).then(() => document.fonts.ready).then(() => { renderList(); measureCap(); renderCap(); if (si >= 0) { stopFly(); v.viewport.fitBounds(frame(si), true); } });
+  window.__viewer = v; window.__show = show; window.__home = home; window.__S = S; window.__si = () => si; window.__area = () => ({ ...area(), capBoxH, SC }); window.__flying = () => !!fly;
+  document.fonts.ready.then(measureCap); measureCap();
+})();
+</script>
+</body>
+</html>

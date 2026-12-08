@@ -1,0 +1,69 @@
+{
+ "langName": "Español",
+ "title": "Un día en Seúl",
+ "pageTitle": "Un día en Seúl (A Day in Seoul)",
+ "hint": "Desliza hacia un lado para desenrollar el pergamino",
+ "about": "Del amanecer a la noche, un día en Seúl en un solo pergamino. Desliza y amplía para encontrar las historias escondidas. La pintura está hecha con IA.",
+ "play": "Ver pasar el día",
+ "seams": "Ver uniones",
+ "home": "Al inicio",
+ "full": "Pantalla completa",
+ "deskHelp": "En el ordenador: rueda para ampliar, arrastra para moverte, flechas para desplazarte. Dentro de una historia, ← → pasan de una a otra. Espacio para la siguiente historia, Esc para salir de ella, F para pantalla completa.",
+ "storiesHead": "Historias escondidas",
+ "language": "Idioma",
+ "loadError": "No se pudo cargar la pintura. Recarga la página.",
+ "prev": "Historia anterior",
+ "next": "Historia siguiente",
+ "close": "Cerrar historia",
+ "menu": "Menú",
+ "fsTitle": "Pantalla completa (F)",
+ "stories": {
+  "lostcat": {
+   "title": "Se busca gato",
+   "text": "Al amanecer, frente a la panadería, hay un cartel de «Se busca gato». El panadero deja un platito de leche para Queso."
+  },
+  "balloon": {
+   "title": "El globo amarillo",
+   "text": "En la parada del autobús, el globo amarillo de un niño se escapa hacia el cielo. Síguelo todo el día y descubre adónde llega."
+  },
+  "heron": {
+   "title": "La garza ladrona de gimbap",
+   "text": "En los pasaderos del Cheonggyecheon, una garza le roba el gimbap a un oficinista. ¡Qué susto se lleva!"
+  },
+  "rider": {
+   "title": "Más rápido que la lluvia",
+   "text": "Se acercan nubes negras, así que un repartidor corre en su scooter rojo."
+  },
+  "hotteok": {
+   "title": "Hotteok bajo la lluvia",
+   "text": "Cae un chaparrón y la vendedora cubre su fruta con plástico. Bajo el toldo, dos niños comparten un hotteok."
+  },
+  "chicken": {
+   "title": "El ladrón de pollo",
+   "text": "En un pícnic junto al río Han, un perrito sale corriendo con un muslo de pollo. La familia se ríe al verlo."
+  },
+  "towerballoon": {
+   "title": "¿Dónde está el globo?",
+   "text": "Al atardecer, el globo amarillo de la mañana está enganchado en la antena de la Torre Namsan."
+  },
+  "proposal": {
+   "title": "Propuesta en la azotea",
+   "text": "En una azotea al atardecer, un joven ofrece un anillo bajo unas lucecitas. Un gato en el tejado de al lado mira en silencio."
+  },
+  "tteokbokki": {
+   "title": "El tteokbokki de la abuela",
+   "text": "Es hora de cerrar, y la abuela le da el último plato de tteokbokki a un estudiante cansado."
+  },
+  "catfound": {
+   "title": "¡Apareció Queso!",
+   "text": "Bajo una farola, una niña por fin encuentra a Queso, el gato que perdió al amanecer. El cartel sigue en el poste."
+  },
+  "lastshift": {
+   "title": "El turno de noche",
+   "text": "En la tienda Luz de Luna, quien trabaja de noche se ha dormido sobre un libro. Fuera, un repartidor come ramen instantáneo en la acera."
+  }
+ },
+ "keyHint": "← → pasar historias",
+ "license": "La pintura y las teselas tienen licencia CC BY-NC 4.0; el código, MIT.",
+ "source": "GitHub"
+}
