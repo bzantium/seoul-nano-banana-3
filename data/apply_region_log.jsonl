@@ -1,0 +1,24 @@
+{"region": "w08_v7_r", "touched": [[7, 1109339], [8, 5342431], [9, 786744]]}
+{"region": "han_v4_r", "touched": [[9, 1272617], [10, 3217562], [11, 1135765]]}
+{"region": "r_w09_market_end_v3_r", "touched": [[9, 287220]]}
+{"region": "r_w07_market_v2", "touched": [[6, 336452], [7, 2680787], [8, 341213]]}
+{"region": "r_palace_a_r", "touched": [[2, 1558992], [3, 5510329], [4, 239974]]}
+{"region": "r_palace_b_r", "touched": [[3, 1738496], [4, 3216523], [5, 155491]]}
+{"region": "r_cheong_a_r", "touched": [[4, 505391], [5, 2849758], [6, 251749]]}
+{"region": "w08_v7_t", "touched": [[7, 1489289], [8, 6306515], [9, 786744]]}
+{"region": "han_v4_t", "touched": [[9, 1373894], [10, 3642083], [11, 1313260]]}
+{"region": "r_palace_a_t", "touched": [[2, 2032152], [3, 5983489], [4, 239974]]}
+{"region": "r_palace_b_t", "version": 2, "superseding": true, "people": 4, "touched": [[3, 165598], [4, 250698]]}
+{"region": "r_cheong_b_t", "version": 2, "superseding": false, "people": 68, "touched": [[5, 645633], [6, 4867372], [7, 189630]]}
+{"region": "r_cheong_a_t", "version": 2, "superseding": true, "people": 9, "touched": [[4, 66507], [5, 420801]]}
+{"region": "r_w09_market_end_v3_t", "version": 2, "superseding": true, "people": 4, "touched": [[9, 182592]]}
+{"region": "r_rest_53k_t", "version": 2, "superseding": false, "people": 48, "touched": [[11, 442186], [12, 692808]]}
+{"region": "r_night_a_t", "version": 2, "superseding": false, "people": 54, "touched": [[14, 1709098], [15, 6174986]]}
+{"region": "r_rest_76k_r", "version": 2, "superseding": false, "people": 10, "touched": [[16, 463742], [17, 969067]]}
+{"region": "r_night_b_t", "version": 2, "superseding": false, "people": 24, "touched": [[15, 1833401], [16, 2723068], [17, 6647]]}
+{"region": "r_rest_9k_t", "version": 2, "superseding": false, "people": 17, "touched": [[1, 21399], [2, 2402887], [3, 149420]]}
+{"region": "r_rest_62k_t", "version": 2, "superseding": false, "people": 22, "touched": [[13, 208228], [14, 2050867]]}
+{"region": "r_rest_0k", "version": 2, "superseding": false, "people": 4, "touched": [[0, 78207]]}
+{"region": "r_rest_58k_t", "version": 2, "superseding": false, "people": 26, "touched": [[12, 709002], [13, 1428109]]}
+{"region": "r_rest_4k_t", "version": 2, "superseding": false, "people": 7, "touched": [[0, 1468737], [1, 2599435]]}
+{"region": "r_rest_81k_t", "version": 2, "superseding": false, "people": 57, "touched": [[17, 379474], [18, 1287179]]}

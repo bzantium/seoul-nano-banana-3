@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np
 from PIL import Image, ImageFilter
-import nb, geom as G, strict_read as TU
+import nb, geom as G, strict_read as TU, keep
 Image.MAX_IMAGE_PIXELS = None
 ROOT = nb.ROOT; W = ROOT / "out/win"; F = ROOT / "out/fix/board8k"; F.mkdir(parents=True, exist_ok=True); U = G.UP
 
@@ -27,7 +27,7 @@ def run(ci, it):
     x, y, w, h = it["x"] * U, it["y"] * U, it["w"] * U, it["h"] * U; i = top_window(x + w // 2); ox = G.x0(i) * U
     win = Image.open(W / f"w{i:02d}_8k.png").convert("RGB")
     cx = int(min(max(0, x + w / 2 - ox - 512), G.WIN_W * U - 1024)); cy = int(min(max(0, y + h / 2 - 512), win.height - 1024))
-    base = win.crop((cx, cy, cx + 1024, cy + 1024)); tag = f"c{ci}_{it['k']}"; base.save(F / f"{tag}_base.png")
+    base = win.crop((cx, cy, cx + 1024, cy + 1024)); tag = keep.fresh_tag(F, f"c{ci}_{it['k']}"); base.save(F / f"{tag}_base.png")
     m = np.zeros((1024, 1024), np.uint8); bx = (x - ox - cx - 12, y - cy - 12, x - ox - cx + w + 12, y - cy + h + 12); m[bx[1]:bx[3], bx[0]:bx[2]] = 255
     Image.fromarray(m).save(F / f"{tag}_mask.png")
     orig = base
@@ -68,10 +68,10 @@ def run(ci, it):
     for j in range(G.N):
         oj = G.x0(j) * U; wj = G.WIN_W * U
         if X + 1024 <= oj or X >= oj + wj: continue
-        p8 = W / f"w{j:02d}_8k.png"; wi = Image.open(p8).convert("RGB"); a0 = max(0, X - oj); a1 = min(wj, X + 1024 - oj); sx = a0 + oj - X
+        p8 = W / f"w{j:02d}_8k.png"; keep.lock_acquire(); keep.backup(p8, f"board8k_{tag}"); wi = Image.open(p8).convert("RGB"); a0 = max(0, X - oj); a1 = min(wj, X + 1024 - oj); sx = a0 + oj - X
         reg = np.asarray(wi.crop((a0, Y, a1, Y + 1024)), np.float32); aa = a[:, sx:sx + a1 - a0]
         if not aa.any(): continue
-        wi.paste(Image.fromarray((np.asarray(soft, np.float32)[:, sx:sx + a1 - a0] * aa + reg * (1 - aa)).round().astype(np.uint8)), (a0, Y)); wi.save(p8)
+        wi.paste(Image.fromarray((np.asarray(soft, np.float32)[:, sx:sx + a1 - a0] * aa + reg * (1 - aa)).round().astype(np.uint8)), (a0, Y)); keep.save_window(wi, p8); keep.lock_release()
     return {"cluster": ci, "text": it["text"], "ok": True, "blur_sigma": best[1], "edge_ratio": round(1 + best[0], 2), "window": i}
 
 if __name__ == "__main__":

@@ -6,13 +6,14 @@ import json, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import pyvips
-import geom as G, stitch, seam
+import geom as G, stitch, seam, keep
 
 ROOT = Path(__file__).resolve().parent.parent
 W8 = ROOT / "out/win"; TIF = ROOT / ".cache/scroll8k.tif"; V = ROOT / "viewer"
 (ROOT / ".cache").mkdir(exist_ok=True)
 
 def main(metrics=True):
+    keep.backup(TIF, "prebuild")                # the previous scroll stays, for before/after
     files = [W8 / f"w{i:02d}_8k.png" for i in range(G.N)]
     t = time.time()
     tmp = ROOT / ".cache/scroll8k_flat.tif"

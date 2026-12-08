@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np
 from PIL import Image, ImageFilter
-import nb, geom as G, stitch, vision
+import nb, keep, geom as G, stitch, vision
 Image.MAX_IMAGE_PIXELS = None
 ROOT = nb.ROOT; W = ROOT / "out/win"; F = ROOT / "out/fix/touch8k"; F.mkdir(parents=True, exist_ok=True); U = G.UP
 
@@ -31,7 +31,7 @@ for n, g in enumerate(groups):
         p = ROOT / ".cache/scroll2k.png"; stitch.stitch([W / f"w{i:02d}.png" for i in range(G.N)], 1, str(p)); S = Image.open(p).convert("RGB")
     xs = [i["x"] + i["w"] / 2 for _, i in g]; ys = [i["y"] + i["h"] / 2 for _, i in g]
     cx = int(min(max(0, sum(xs) / len(xs) - 512), S.width - 1024)); cy = int(min(max(0, sum(ys) / len(ys) - 512), S.height - 1024))
-    tag = f"tu_{g[0][0]}_{n}_{cx}"; S.crop((cx, cy, cx + 1024, cy + 1024)).save(F / f"{tag}_2k.png")
+    tag = keep.fresh_tag(F, f"tu_{g[0][0]}_{n}_{cx}", "_2k.png"); S.crop((cx, cy, cx + 1024, cy + 1024)).save(F / f"{tag}_2k.png")
     todo = list(g); done = []
     for attempt in range(2):
         if not todo: break
@@ -51,11 +51,11 @@ for n, g in enumerate(groups):
         for i in range(G.N):
             ox = G.x0(i) * U; ww = G.WIN_W * U
             if X + w <= ox or X >= ox + ww: continue
-            p8 = W / f"w{i:02d}_8k.png"; win = Image.open(p8).convert("RGB")
+            p8 = W / f"w{i:02d}_8k.png"; keep.lock_acquire(); keep.backup(p8, tag); win = Image.open(p8).convert("RGB")
             a0 = max(0, X - ox); a1 = min(ww, X + w - ox); sx = a0 + ox - X
             reg = np.asarray(win.crop((a0, Y, a1, Y + h)), np.float32)
             out = np.asarray(src, np.float32)[:, sx:sx + a1 - a0] * a[:, sx:sx + a1 - a0] + reg * (1 - a[:, sx:sx + a1 - a0])
-            win.paste(Image.fromarray(out.round().astype(np.uint8)), (a0, Y)); win.save(p8)
+            win.paste(Image.fromarray(out.round().astype(np.uint8)), (a0, Y)); keep.save_window(win, p8); keep.lock_release()
         with open(ROOT / "data/touchup8k_log.jsonl", "a") as f: f.write(json.dumps({"cluster": c, "text": it["text"], "crop2k": [cx, cy], "ok": True}, ensure_ascii=False) + "\n")
     for c, it in todo:
         with open(ROOT / "data/touchup8k_log.jsonl", "a") as f: f.write(json.dumps({"cluster": c, "text": it["text"], "crop2k": [cx, cy], "ok": False}, ensure_ascii=False) + "\n")

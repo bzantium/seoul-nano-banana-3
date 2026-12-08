@@ -24,11 +24,11 @@
    "edge_ratio_band_max": 2.025,
    "edge_ratio_band_p90": 1.126,
    "scale": 4,
-   "keep_mad": 6.23,
-   "overlap_mad": 7.38,
-   "repainted_part_mad": 10.64,
-   "boundary_ratio": 1.053,
-   "boundary_ratio_band_p90": 1.074,
+   "keep_mad": 5.73,
+   "overlap_mad": 6.65,
+   "repainted_part_mad": 9.23,
+   "boundary_ratio": 1.049,
+   "boundary_ratio_band_p90": 1.081,
    "boundary_ratio_band_max": 2.075
   }
  },
@@ -49,11 +49,11 @@
    "boundary_ratio_band_max": 1.134
   },
   "m8k": {
-   "edge_ratio_band_max": 1.334,
-   "edge_ratio_band_p90": 1.221,
+   "edge_ratio_band_max": 1.294,
+   "edge_ratio_band_p90": 1.22,
    "scale": 4,
-   "keep_mad": 5.34,
-   "overlap_mad": 6.72,
+   "keep_mad": 5.33,
+   "overlap_mad": 6.71,
    "repainted_part_mad": 10.62,
    "boundary_ratio": 0.798,
    "boundary_ratio_band_p90": 0.987,
@@ -80,12 +80,12 @@
    "edge_ratio_band_max": 2.444,
    "edge_ratio_band_p90": 1.169,
    "scale": 4,
-   "keep_mad": 7.97,
-   "overlap_mad": 7.39,
-   "repainted_part_mad": 5.74,
-   "boundary_ratio": 1.07,
-   "boundary_ratio_band_p90": 1.392,
-   "boundary_ratio_band_max": 1.89
+   "keep_mad": 6.6,
+   "overlap_mad": 5.99,
+   "repainted_part_mad": 4.27,
+   "boundary_ratio": 1.103,
+   "boundary_ratio_band_p90": 1.551,
+   "boundary_ratio_band_max": 1.898
   }
  },
  {
@@ -105,13 +105,13 @@
    "boundary_ratio_band_max": 1.328
   },
   "m8k": {
-   "edge_ratio_band_max": 1.933,
+   "edge_ratio_band_max": 2.577,
    "edge_ratio_band_p90": 1.252,
    "scale": 4,
-   "keep_mad": 5.23,
-   "overlap_mad": 5.51,
-   "repainted_part_mad": 6.32,
-   "boundary_ratio": 0.91,
+   "keep_mad": 4.2,
+   "overlap_mad": 4.43,
+   "repainted_part_mad": 5.1,
+   "boundary_ratio": 0.914,
    "boundary_ratio_band_p90": 1.127,
    "boundary_ratio_band_max": 1.214
   }
@@ -133,13 +133,13 @@
    "boundary_ratio_band_max": 5.592
   },
   "m8k": {
-   "edge_ratio_band_max": 1.995,
-   "edge_ratio_band_p90": 1.499,
+   "edge_ratio_band_max": 2.37,
+   "edge_ratio_band_p90": 1.5,
    "scale": 4,
-   "keep_mad": 7.59,
-   "overlap_mad": 8.34,
-   "repainted_part_mad": 10.45,
-   "boundary_ratio": 1.044,
+   "keep_mad": 7.08,
+   "overlap_mad": 7.74,
+   "repainted_part_mad": 9.62,
+   "boundary_ratio": 1.016,
    "boundary_ratio_band_p90": 1.43,
    "boundary_ratio_band_max": 4.306
   }
@@ -162,12 +162,12 @@
   },
   "m8k": {
    "edge_ratio_band_max": 1.273,
-   "edge_ratio_band_p90": 1.053,
+   "edge_ratio_band_p90": 1.181,
    "scale": 4,
-   "keep_mad": 7.11,
-   "overlap_mad": 7.54,
-   "repainted_part_mad": 8.77,
-   "boundary_ratio": 0.893,
+   "keep_mad": 6.39,
+   "overlap_mad": 6.76,
+   "repainted_part_mad": 7.82,
+   "boundary_ratio": 0.892,
    "boundary_ratio_band_p90": 1.105,
    "boundary_ratio_band_max": 1.234
   }
@@ -192,8 +192,8 @@
    "edge_ratio_band_max": 17.407,
    "edge_ratio_band_p90": 4.038,
    "scale": 4,
-   "keep_mad": 7.35,
-   "overlap_mad": 8.61,
+   "keep_mad": 6.78,
+   "overlap_mad": 8.18,
    "repainted_part_mad": 12.17,
    "boundary_ratio": 1.421,
    "boundary_ratio_band_p90": 4.541,
@@ -220,11 +220,11 @@
    "edge_ratio_band_max": 1.231,
    "edge_ratio_band_p90": 1.215,
    "scale": 4,
-   "keep_mad": 8.07,
-   "overlap_mad": 10.67,
-   "repainted_part_mad": 18.0,
-   "boundary_ratio": 1.138,
-   "boundary_ratio_band_p90": 1.483,
+   "keep_mad": 6.72,
+   "overlap_mad": 9.03,
+   "repainted_part_mad": 15.55,
+   "boundary_ratio": 1.161,
+   "boundary_ratio_band_p90": 1.553,
    "boundary_ratio_band_max": 2.156
   }
  },
@@ -248,11 +248,11 @@
    "edge_ratio_band_max": 1.697,
    "edge_ratio_band_p90": 1.465,
    "scale": 4,
-   "keep_mad": 10.22,
-   "overlap_mad": 9.4,
-   "repainted_part_mad": 7.08,
-   "boundary_ratio": 0.909,
-   "boundary_ratio_band_p90": 1.365,
+   "keep_mad": 9.27,
+   "overlap_mad": 8.66,
+   "repainted_part_mad": 6.93,
+   "boundary_ratio": 0.903,
+   "boundary_ratio_band_p90": 1.378,
    "boundary_ratio_band_max": 1.547
   }
  },
@@ -273,14 +273,14 @@
    "boundary_ratio_band_max": 1.709
   },
   "m8k": {
-   "edge_ratio_band_max": 1.397,
-   "edge_ratio_band_p90": 1.217,
+   "edge_ratio_band_max": 1.272,
+   "edge_ratio_band_p90": 1.209,
    "scale": 4,
-   "keep_mad": 6.52,
-   "overlap_mad": 7.71,
-   "repainted_part_mad": 11.09,
-   "boundary_ratio": 0.992,
-   "boundary_ratio_band_p90": 1.406,
+   "keep_mad": 5.81,
+   "overlap_mad": 6.64,
+   "repainted_part_mad": 9.01,
+   "boundary_ratio": 1.026,
+   "boundary_ratio_band_p90": 1.403,
    "boundary_ratio_band_max": 1.572
   }
  },
@@ -304,11 +304,11 @@
    "edge_ratio_band_max": 1.626,
    "edge_ratio_band_p90": 1.311,
    "scale": 4,
-   "keep_mad": 6.17,
-   "overlap_mad": 8.05,
-   "repainted_part_mad": 13.37,
-   "boundary_ratio": 1.067,
-   "boundary_ratio_band_p90": 1.4,
+   "keep_mad": 5.28,
+   "overlap_mad": 7.12,
+   "repainted_part_mad": 12.35,
+   "boundary_ratio": 1.061,
+   "boundary_ratio_band_p90": 1.448,
    "boundary_ratio_band_max": 1.886
   }
  },
@@ -332,12 +332,12 @@
    "edge_ratio_band_max": 1.385,
    "edge_ratio_band_p90": 1.062,
    "scale": 4,
-   "keep_mad": 7.17,
-   "overlap_mad": 8.9,
-   "repainted_part_mad": 13.79,
-   "boundary_ratio": 0.924,
-   "boundary_ratio_band_p90": 1.088,
-   "boundary_ratio_band_max": 1.243
+   "keep_mad": 6.91,
+   "overlap_mad": 8.42,
+   "repainted_part_mad": 12.7,
+   "boundary_ratio": 0.931,
+   "boundary_ratio_band_p90": 1.09,
+   "boundary_ratio_band_max": 1.258
   }
  },
  {
@@ -360,12 +360,12 @@
    "edge_ratio_band_max": 1.089,
    "edge_ratio_band_p90": 1.032,
    "scale": 4,
-   "keep_mad": 9.1,
-   "overlap_mad": 10.41,
-   "repainted_part_mad": 14.14,
-   "boundary_ratio": 1.049,
-   "boundary_ratio_band_p90": 1.374,
-   "boundary_ratio_band_max": 2.287
+   "keep_mad": 8.45,
+   "overlap_mad": 9.82,
+   "repainted_part_mad": 13.7,
+   "boundary_ratio": 1.059,
+   "boundary_ratio_band_p90": 1.422,
+   "boundary_ratio_band_max": 2.346
   }
  },
  {
@@ -388,11 +388,11 @@
    "edge_ratio_band_max": 1.195,
    "edge_ratio_band_p90": 1.097,
    "scale": 4,
-   "keep_mad": 7.92,
-   "overlap_mad": 8.86,
-   "repainted_part_mad": 11.55,
-   "boundary_ratio": 0.981,
-   "boundary_ratio_band_p90": 1.229,
+   "keep_mad": 7.68,
+   "overlap_mad": 8.67,
+   "repainted_part_mad": 11.47,
+   "boundary_ratio": 0.988,
+   "boundary_ratio_band_p90": 1.271,
    "boundary_ratio_band_max": 1.611
   }
  },
@@ -414,13 +414,13 @@
   },
   "m8k": {
    "edge_ratio_band_max": 3.839,
-   "edge_ratio_band_p90": 1.561,
+   "edge_ratio_band_p90": 1.586,
    "scale": 4,
-   "keep_mad": 6.64,
-   "overlap_mad": 7.76,
-   "repainted_part_mad": 10.93,
-   "boundary_ratio": 1.188,
-   "boundary_ratio_band_p90": 1.768,
+   "keep_mad": 5.97,
+   "overlap_mad": 6.75,
+   "repainted_part_mad": 8.93,
+   "boundary_ratio": 1.197,
+   "boundary_ratio_band_p90": 1.86,
    "boundary_ratio_band_max": 4.177
   }
  },
@@ -441,13 +441,13 @@
    "boundary_ratio_band_max": 2.64
   },
   "m8k": {
-   "edge_ratio_band_max": 1.381,
-   "edge_ratio_band_p90": 1.077,
+   "edge_ratio_band_max": 1.487,
+   "edge_ratio_band_p90": 1.149,
    "scale": 4,
-   "keep_mad": 7.59,
-   "overlap_mad": 9.2,
-   "repainted_part_mad": 13.76,
-   "boundary_ratio": 0.95,
+   "keep_mad": 6.98,
+   "overlap_mad": 7.86,
+   "repainted_part_mad": 10.34,
+   "boundary_ratio": 0.957,
    "boundary_ratio_band_p90": 1.525,
    "boundary_ratio_band_max": 2.533
   }
@@ -472,10 +472,10 @@
    "edge_ratio_band_max": 1.377,
    "edge_ratio_band_p90": 1.031,
    "scale": 4,
-   "keep_mad": 5.85,
-   "overlap_mad": 6.75,
-   "repainted_part_mad": 9.3,
-   "boundary_ratio": 0.943,
+   "keep_mad": 5.62,
+   "overlap_mad": 6.55,
+   "repainted_part_mad": 9.19,
+   "boundary_ratio": 0.936,
    "boundary_ratio_band_p90": 1.357,
    "boundary_ratio_band_max": 1.822
   }
@@ -497,15 +497,15 @@
    "boundary_ratio_band_max": 2.288
   },
   "m8k": {
-   "edge_ratio_band_max": 1.475,
+   "edge_ratio_band_max": 1.28,
    "edge_ratio_band_p90": 1.112,
    "scale": 4,
-   "keep_mad": 5.33,
-   "overlap_mad": 6.18,
-   "repainted_part_mad": 8.59,
-   "boundary_ratio": 1.162,
+   "keep_mad": 4.97,
+   "overlap_mad": 5.83,
+   "repainted_part_mad": 8.24,
+   "boundary_ratio": 1.15,
    "boundary_ratio_band_p90": 1.391,
-   "boundary_ratio_band_max": 3.768
+   "boundary_ratio_band_max": 3.726
   }
  }
 ]

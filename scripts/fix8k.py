@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np, pyvips
 from PIL import Image, ImageFilter
-import nb, geom as G, signfix
+import nb, geom as G, signfix, keep
 Image.MAX_IMAGE_PIXELS = None
 ci = int(sys.argv[1]); c = json.load(open(nb.ROOT / "data/sign_clusters.json"))[ci]; U = G.UP
 big = pyvips.Image.new_from_file(str(nb.ROOT / ".cache/scroll8k.tif"))
@@ -26,8 +26,8 @@ for i in range(G.N):
     if cx + 1024 <= ox or cx >= ox + ww: continue
     p8 = signfix.W / f"w{i:02d}_8k.png"
     if not (signfix.W / f"w{i:02d}_8k_presign.png").exists(): shutil.copy(p8, signfix.W / f"w{i:02d}_8k_presign.png")
-    win = Image.open(p8).convert("RGB"); x0w = max(0, cx - ox); x1w = min(ww, cx + 1024 - ox)
+    keep.lock_acquire(); keep.backup(p8, f"fix8k_c{ci}"); win = Image.open(p8).convert("RGB"); x0w = max(0, cx - ox); x1w = min(ww, cx + 1024 - ox)
     region = win.crop((x0w, cy, x1w, cy + 1024)); sx = x0w + ox - cx
     win.paste(Image.fromarray(signfix.paste(region, cur.crop((sx, 0, sx + x1w - x0w, 1024)), m[:, sx:sx + x1w - x0w], 6).round().astype(np.uint8)), (x0w, cy))
-    win.save(p8); print("pasted", i)
+    keep.save_window(win, p8); keep.lock_release(); print("pasted", i)
 print(json.dumps({"cluster8k": ci, "crop8k": [cx, cy], "signs": res}, ensure_ascii=False))
