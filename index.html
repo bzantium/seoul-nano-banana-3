@@ -169,7 +169,7 @@
 </div>
 <script src="vendor/openseadragon/openseadragon.min.js"></script>
 <script src="intro.js"></script>
-<script src="alive/alive.js?v=1208220229"></script>
+<script src="alive/alive.js?v=1208220906"></script>
 <script src="alive/menu.js?v=1208203430"></script>
 <script src="alive/making.js?v=1208214541"></script>
 <script>
@@ -235,7 +235,9 @@
   });
   window.__viewer = v;
   const R = (x, y, w, h) => v.viewport.imageToViewportRectangle(x, y, w, h);
-  const barH = () => $("bar").getBoundingClientRect().height;
+  const barLayout = () => $("bar").getBoundingClientRect().height;
+  // owner 12/09: the painting runs under the timeline bar (framing uses the full height), so no black strip shows below it
+  const barH = () => 0;
 
   // ---------- opening: fill the height at dawn ----------
   function fillHeightAt(xImg, immediate) {
@@ -333,7 +335,7 @@
   // story framing: every story at nearly the same scale (median fit, within -13%/+15%), unless the subject would not fit
   function area() {
     const top = 8 + parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--st") || 0);
-    const bottom = innerHeight - barH() - capBoxH - 6;
+    const bottom = innerHeight - barLayout() - capBoxH - 6;
     return { top, bottom, aw: innerWidth - 12, ah: Math.max(80, bottom - top) };
   }
   function computeTargets() {

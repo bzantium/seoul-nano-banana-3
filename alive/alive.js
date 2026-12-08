@@ -842,15 +842,15 @@
 
   // ---------- tours ----------
   function camFit(c) {    // c: {cx, cy, h} in image px -> immediate viewport
-    const ah = innerHeight - (barH());
+    const ah = innerHeight;   // owner 12/09: frames use the full height, the painting runs under the bar
     const sc = Math.min(c.h, 10880 * 0.995) / ah, W = innerWidth * sc, H = innerHeight * sc;   // never wider than the full height
     c = { ...c, h: Math.min(c.h, 10880 * 0.995) };
-    const cy = clamp(c.cy, H / 2 - (innerHeight - ah) * sc, 10880 - H / 2 + (c.slack || 0));
+    const cy = clamp(c.cy, c.h / 2, 10880 + c.h / 2 - H + (c.slack || 0));     // the view never shows past the painting's edges
     v.viewport.fitBounds(v.viewport.imageToViewportRectangle(c.cx - W / 2, cy - c.h / 2, W, H), true);
   }
   function curCam() {
     const b = v.viewport.viewportToImageRectangle(v.viewport.getBounds(true));
-    const ah = innerHeight - (barH());
+    const ah = innerHeight;
     return { cx: b.x + b.width / 2, cy: b.y + b.height * (ah / innerHeight) / 2, h: b.height * ah / innerHeight };
   }
   // one camera flight at a time, timed in seconds (not frames), and any camera input of the user's or a story stops it
@@ -1370,7 +1370,7 @@ html:lang(ja) #startPanel,html:lang(zh-Hans) #startPanel{word-break:normal;line-
 #startPanel .en svg{flex:none;width:34px;height:34px}
 #startPanel .ds{display:block;margin:6px auto 0;padding:10px 14px;border:0;background:none;color:inherit;font:inherit;font-size:13px;opacity:.7;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 @media (hover:hover){#startPanel .en:hover{background:rgba(255,255,255,.11)} #startPanel .x:hover,#startPanel .ds:hover{opacity:1}}
-body.panel #sbtn,body.panel #huntChip{opacity:0!important;pointer-events:none}
+body.panel #sbtn{opacity:0!important;pointer-events:none} @media (max-width:719px){body.panel #huntChip{opacity:0!important;pointer-events:none}}
 #sbtnN{display:none!important}
 #sheet #bFollowCat,#sheet h2[data-i18n="storiesHead"],#sheet #slist{display:none!important}
 #pinchCoach{position:fixed;left:50%;top:40%;z-index:10;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:10px;padding:16px 18px 14px;border-radius:16px;background:rgba(250,244,232,.94);color:#2b241c;box-shadow:0 6px 26px rgba(0,0,0,.3);pointer-events:none;font-family:inherit;font-size:14px;text-align:center;max-width:78vw}
@@ -1500,7 +1500,9 @@ body.panel #sbtn,body.panel #huntChip{opacity:0!important;pointer-events:none}
 #huntChip .seal{width:18px;height:18px;border-radius:3px;background:#b8322a;box-shadow:inset 0 0 0 2px #b8322a,inset 0 0 0 3.5px #f3d9c4;transform:rotate(-4deg)}
 #huntChip .n{font-variant-numeric:tabular-nums;color:#ffd54a}
 #huntChip.tick{transform:scale(1.12)} #huntChip.warm{box-shadow:0 0 0 2px rgba(255,213,74,.55),0 2px 14px rgba(255,200,80,.45)}
-body.story #huntChip,body.intro #huntChip,body.touring #huntChip{opacity:0;pointer-events:none}
+body.intro #huntChip{opacity:0;pointer-events:none}
+/* owner 12/09: the count stays on screen; only on a phone, where the day and story cards span the width, it steps aside */
+@media (max-width:719px){body.story #huntChip,body.touring #huntChip{opacity:0;pointer-events:none}}
 body.panel #huntCard{display:none}
 #huntToast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-8px);z-index:8;max-width:min(88vw,460px);padding:10px 14px 10px 16px;border-radius:14px;background:rgba(32,28,24,.84);color:#f6efe1;font-size:14px;line-height:1.45;display:flex;gap:10px;align-items:center;opacity:0;transition:opacity .5s,transform .5s;pointer-events:auto}
 #huntToast button{background:none;border:0;color:inherit;opacity:.7;font:inherit;cursor:pointer;padding:2px 4px}
@@ -1637,13 +1639,13 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
             const tier = hintT[id] || 1;
             if (tier >= 2) add("rg", T(`sec_${id}_r`));
             if (tier >= 3) add("rg", T("huntWarm"));
-            if (tier >= 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntNear");
-              b.onclick = () => { close(); const bx = Alive.secretBox(id), h = Math.min(10880, Math.max(innerHeight / 0.3, 2600)); const c = { cx: bx.x + bx.w / 2 + (Math.random() - 0.5) * h * 0.3, cy: clamp(bx.y + bx.h / 2, h / 2, 10880 - h / 2), h };
-                flyCamTo(c, 2.4); };
-              el.appendChild(b);
-              // owner 12/09: one more step after "take me nearby": fly right onto it, close enough that it counts as found
-              const sm = document.createElement("button"); sm.className = "hb"; sm.type = "button"; sm.textContent = T("huntShowMe");
+            // owner 12/09: one button at a time; "take me nearby" turns into "show me" (fly right onto it, counted as found)
+            if (tier >= 4) { const sm = document.createElement("button"); sm.className = "hb"; sm.type = "button"; sm.textContent = T("huntShowMe");
               sm.onclick = () => { close(); flyTo(id); }; el.appendChild(sm); }
+            else if (tier >= 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntNear");
+              b.onclick = () => { hintT[id] = 4; saveHints(); close(); const bx = Alive.secretBox(id), h = Math.min(10880, Math.max(innerHeight / 0.3, 2600)); const c = { cx: bx.x + bx.w / 2 + (Math.random() - 0.5) * h * 0.3, cy: clamp(bx.y + bx.h / 2, h / 2, 10880 - h / 2), h };
+                flyCamTo(c, 2.4); };
+              el.appendChild(b); }
             if (tier < 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntHint");
               b.onclick = () => { hintT[id] = tier + 1; if (hintT[id] >= 3) hunt.warm[id] = true; saveHints(); render(); }; el.appendChild(b); }
           }
