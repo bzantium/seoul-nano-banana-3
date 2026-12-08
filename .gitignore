@@ -1,0 +1,21 @@
+# generated: windows, masters, renders, videos, caches (rebuild with the scripts)
+.cache/
+out/
+viewer/tiles/
+viewer/*.dzi
+*.mp4
+*.webm
+*.tif
+*.tiff
+*.v
+# per-call API log (local only)
+data/calls.jsonl
+# secrets
+.env
+*.key
+secrets*
+# tooling
+__pycache__/
+node_modules/
+.venv/
+venv/

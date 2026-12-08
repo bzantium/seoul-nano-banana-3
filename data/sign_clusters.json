@@ -1,0 +1,1580 @@
+[
+ {
+  "x0": 1014,
+  "x1": 1378,
+  "y0": 1397,
+  "y1": 1431,
+  "items": [
+   {
+    "k": 2,
+    "text": "문구사",
+    "old": "문운양업",
+    "x": 1014,
+    "y": 1397,
+    "w": 52,
+    "h": 18,
+    "win": 0
+   },
+   {
+    "k": 8,
+    "text": "찻집",
+    "old": "기와-불",
+    "x": 1318,
+    "y": 1406,
+    "w": 60,
+    "h": 25,
+    "win": 1
+   }
+  ]
+ },
+ {
+  "x0": 2203,
+  "x1": 2343,
+  "y0": 1406,
+  "y1": 1431,
+  "items": [
+   {
+    "k": 9,
+    "text": "떡집",
+    "old": "상옥목장",
+    "x": 2203,
+    "y": 1406,
+    "w": 58,
+    "h": 25,
+    "win": 1
+   },
+   {
+    "k": 10,
+    "text": "방앗간",
+    "old": "순님분공방",
+    "x": 2282,
+    "y": 1406,
+    "w": 61,
+    "h": 25,
+    "win": 1
+   }
+  ]
+ },
+ {
+  "x0": 4683,
+  "x1": 5068,
+  "y0": 1405,
+  "y1": 1507,
+  "items": [
+   {
+    "k": 18,
+    "text": "찻집",
+    "old": "기와골방",
+    "x": 4683,
+    "y": 1475,
+    "w": 75,
+    "h": 32,
+    "win": 3
+   },
+   {
+    "k": 21,
+    "text": "문구사",
+    "old": "순화문방",
+    "x": 5010,
+    "y": 1405,
+    "w": 58,
+    "h": 28,
+    "win": 4
+   }
+  ]
+ },
+ {
+  "x0": 6243,
+  "x1": 6416,
+  "y0": 918,
+  "y1": 1345,
+  "items": [
+   {
+    "k": 27,
+    "text": "청계천",
+    "old": "청계천 리조",
+    "x": 6243,
+    "y": 1282,
+    "w": 35,
+    "h": 63,
+    "win": 5
+   },
+   {
+    "k": 25,
+    "text": "청계빌딩",
+    "old": "청기상어 리스",
+    "x": 6244,
+    "y": 918,
+    "w": 75,
+    "h": 18,
+    "win": 5
+   },
+   {
+    "k": 26,
+    "text": "청계상가",
+    "old": "래미안",
+    "x": 6371,
+    "y": 934,
+    "w": 45,
+    "h": 28,
+    "win": 5
+   }
+  ]
+ },
+ {
+  "x0": 9077,
+  "x1": 9795,
+  "y0": 1310,
+  "y1": 1815,
+  "items": [
+   {
+    "k": 45,
+    "text": "정육점",
+    "old": "병탁간",
+    "x": 9077,
+    "y": 1725,
+    "w": 69,
+    "h": 90,
+    "win": 7
+   },
+   {
+    "k": 42,
+    "text": "철물점",
+    "old": "연겁대우제",
+    "x": 9084,
+    "y": 1550,
+    "w": 46,
+    "h": 175,
+    "win": 7
+   },
+   {
+    "k": 47,
+    "text": "꽃집",
+    "old": "맹잇강림",
+    "x": 9237,
+    "y": 1555,
+    "w": 62,
+    "h": 105,
+    "win": 7
+   },
+   {
+    "k": 60,
+    "text": "국밥",
+    "old": "지가",
+    "x": 9546,
+    "y": 1310,
+    "w": 46,
+    "h": 45,
+    "win": 8
+   },
+   {
+    "k": 62,
+    "text": "떡집",
+    "old": "떡상",
+    "x": 9734,
+    "y": 1650,
+    "w": 61,
+    "h": 100,
+    "win": 8
+   }
+  ]
+ },
+ {
+  "x0": 9933,
+  "x1": 10461,
+  "y0": 1863,
+  "y1": 2120,
+  "items": [
+   {
+    "k": 64,
+    "text": "시장분식",
+    "old": "재막문서",
+    "x": 9933,
+    "y": 1863,
+    "w": 229,
+    "h": 177,
+    "win": 8
+   },
+   {
+    "k": 65,
+    "text": "과일가게",
+    "old": "바암승권",
+    "x": 10193,
+    "y": 1970,
+    "w": 268,
+    "h": 150,
+    "win": 8
+   }
+  ]
+ },
+ {
+  "x0": 14322,
+  "x1": 14594,
+  "y0": 1367,
+  "y1": 1406,
+  "items": [
+   {
+    "k": 76,
+    "text": "세탁소",
+    "old": "번덕김세탁",
+    "x": 14322,
+    "y": 1367,
+    "w": 60,
+    "h": 29,
+    "win": 12
+   },
+   {
+    "k": 78,
+    "text": "골목슈퍼",
+    "old": "골목슈퍼소",
+    "x": 14522,
+    "y": 1371,
+    "w": 72,
+    "h": 35,
+    "win": 12
+   }
+  ]
+ },
+ {
+  "x0": 16030,
+  "x1": 16861,
+  "y0": 746,
+  "y1": 1545,
+  "items": [
+   {
+    "k": 84,
+    "text": "남산상회",
+    "old": "남산알상잔",
+    "x": 16030,
+    "y": 1505,
+    "w": 122,
+    "h": 40,
+    "win": 14
+   },
+   {
+    "k": 83,
+    "text": "서울빌딩",
+    "old": "TOYOTA 116",
+    "x": 16695,
+    "y": 746,
+    "w": 166,
+    "h": 48,
+    "win": 14
+   }
+  ]
+ },
+ {
+  "x0": 16860,
+  "x1": 17526,
+  "y0": 1520,
+  "y1": 2035,
+  "items": [
+   {
+    "k": 106,
+    "text": "노래연습장",
+    "old": "궤현승장",
+    "x": 16860,
+    "y": 1855,
+    "w": 176,
+    "h": 180,
+    "win": 15
+   },
+   {
+    "k": 98,
+    "text": "당구장",
+    "old": "노래레당",
+    "x": 17376,
+    "y": 1700,
+    "w": 127,
+    "h": 95,
+    "win": 15
+   },
+   {
+    "k": 97,
+    "text": "순대국",
+    "old": "만대국",
+    "x": 17487,
+    "y": 1520,
+    "w": 39,
+    "h": 135,
+    "win": 15
+   }
+  ]
+ },
+ {
+  "x0": 17793,
+  "x1": 18313,
+  "y0": 1345,
+  "y1": 1965,
+  "items": [
+   {
+    "k": 99,
+    "text": "골목포차",
+    "old": "만다공포차",
+    "x": 17793,
+    "y": 1345,
+    "w": 42,
+    "h": 170,
+    "win": 15
+   },
+   {
+    "k": 100,
+    "text": "다방",
+    "old": "차방",
+    "x": 17850,
+    "y": 1465,
+    "w": 61,
+    "h": 60,
+    "win": 15
+   },
+   {
+    "k": 102,
+    "text": "포장마차",
+    "old": "등포포차",
+    "x": 17966,
+    "y": 1545,
+    "w": 37,
+    "h": 137,
+    "win": 15
+   },
+   {
+    "k": 112,
+    "text": "국밥",
+    "old": "용우1인전",
+    "x": 18030,
+    "y": 1700,
+    "w": 99,
+    "h": 100,
+    "win": 16
+   },
+   {
+    "k": 104,
+    "text": "포차1번지",
+    "old": "동포1번지",
+    "x": 18034,
+    "y": 1725,
+    "w": 100,
+    "h": 80,
+    "win": 15
+   },
+   {
+    "k": 110,
+    "text": "과일가게",
+    "old": "만들 과일",
+    "x": 18168,
+    "y": 1845,
+    "w": 138,
+    "h": 120,
+    "win": 15
+   },
+   {
+    "k": 115,
+    "text": "만두",
+    "old": "만질",
+    "x": 18171,
+    "y": 1820,
+    "w": 142,
+    "h": 80,
+    "win": 16
+   }
+  ]
+ },
+ {
+  "x0": 16725,
+  "x1": 17181,
+  "y0": 1845,
+  "y1": 2075,
+  "items": [
+   {
+    "k": "r1",
+    "text": "노래연습장",
+    "old": "깊_내연습장 (partial fix)",
+    "x": 16725,
+    "y": 1870,
+    "w": 300,
+    "h": 205,
+    "win": 15
+   },
+   {
+    "k": "r2",
+    "text": "분식",
+    "old": "놀앤인",
+    "x": 17081,
+    "y": 1845,
+    "w": 100,
+    "h": 60,
+    "win": 15
+   }
+  ]
+ },
+ {
+  "x0": 1312,
+  "x1": 1384,
+  "y0": 1402,
+  "y1": 1435,
+  "items": [
+   {
+    "k": "r3",
+    "text": "다방",
+    "old": "찻임 (c0 near miss)",
+    "x": 1312,
+    "y": 1402,
+    "w": 72,
+    "h": 33,
+    "win": 1
+   }
+  ]
+ },
+ {
+  "x0": 9214,
+  "x1": 9275,
+  "y0": 1500,
+  "y1": 1585,
+  "items": [
+   {
+    "k": "r4",
+    "text": "국수",
+    "old": "만성국 (recheck)",
+    "x": 9214,
+    "y": 1515,
+    "w": 30,
+    "h": 70,
+    "win": 8
+   },
+   {
+    "k": "r5",
+    "text": "이발소",
+    "old": "만석간 (recheck)",
+    "x": 9245,
+    "y": 1500,
+    "w": 30,
+    "h": 72,
+    "win": 8
+   }
+  ]
+ },
+ {
+  "x0": 1419,
+  "x1": 1471,
+  "y0": 1398,
+  "y1": 1414,
+  "items": [
+   {
+    "k": "r6",
+    "text": "한약방",
+    "old": "천도한집 (recheck)",
+    "x": 1419,
+    "y": 1398,
+    "w": 52,
+    "h": 16,
+    "win": 1
+   }
+  ]
+ },
+ {
+  "x0": 9244,
+  "x1": 9900,
+  "y0": 1270,
+  "y1": 1879,
+  "pad": 4,
+  "items": [
+   {
+    "k": "m0",
+    "text": "약국",
+    "old": "market recheck",
+    "x": 9544,
+    "y": 1270,
+    "w": 16,
+    "h": 42,
+    "win": 8
+   },
+   {
+    "k": "m1",
+    "text": "미용실",
+    "old": "market recheck",
+    "x": 9494,
+    "y": 1300,
+    "w": 44,
+    "h": 38,
+    "win": 8
+   },
+   {
+    "k": "m2",
+    "text": "여관",
+    "old": "market recheck",
+    "x": 9419,
+    "y": 1320,
+    "w": 20,
+    "h": 52,
+    "win": 8
+   },
+   {
+    "k": "m3",
+    "text": "양복점",
+    "old": "market recheck",
+    "x": 9441,
+    "y": 1332,
+    "w": 44,
+    "h": 28,
+    "win": 8
+   },
+   {
+    "k": "m4",
+    "text": "신발",
+    "old": "market recheck",
+    "x": 9441,
+    "y": 1361,
+    "w": 53,
+    "h": 37,
+    "win": 8
+   },
+   {
+    "k": "m5",
+    "text": "국밥",
+    "old": "market recheck",
+    "x": 9543,
+    "y": 1315,
+    "w": 53,
+    "h": 40,
+    "win": 8
+   },
+   {
+    "k": "m6",
+    "text": "식당",
+    "old": "market recheck",
+    "x": 9591,
+    "y": 1315,
+    "w": 30,
+    "h": 18,
+    "win": 8
+   },
+   {
+    "k": "m7",
+    "text": "한복",
+    "old": "market recheck",
+    "x": 9367,
+    "y": 1408,
+    "w": 44,
+    "h": 50,
+    "win": 8
+   },
+   {
+    "k": "m8",
+    "text": "이불",
+    "old": "market recheck",
+    "x": 9396,
+    "y": 1420,
+    "w": 40,
+    "h": 50,
+    "win": 8
+   },
+   {
+    "k": "m9",
+    "text": "잡화",
+    "old": "market recheck",
+    "x": 9357,
+    "y": 1463,
+    "w": 32,
+    "h": 50,
+    "win": 8
+   },
+   {
+    "k": "m10",
+    "text": "모자",
+    "old": "market recheck",
+    "x": 9325,
+    "y": 1495,
+    "w": 32,
+    "h": 52,
+    "win": 8
+   },
+   {
+    "k": "m11",
+    "text": "건어물",
+    "old": "market recheck",
+    "x": 9275,
+    "y": 1478,
+    "w": 40,
+    "h": 75,
+    "win": 8
+   },
+   {
+    "k": "m12",
+    "text": "이발소",
+    "old": "market recheck",
+    "x": 9244,
+    "y": 1500,
+    "w": 31,
+    "h": 75,
+    "win": 8
+   },
+   {
+    "k": "m13",
+    "text": "젓갈",
+    "old": "market recheck",
+    "x": 9631,
+    "y": 1455,
+    "w": 23,
+    "h": 48,
+    "win": 8
+   },
+   {
+    "k": "m14",
+    "text": "반찬가게",
+    "old": "market recheck",
+    "x": 9646,
+    "y": 1510,
+    "w": 48,
+    "h": 105,
+    "win": 8
+   },
+   {
+    "k": "m15",
+    "text": "그릇",
+    "old": "market recheck",
+    "x": 9701,
+    "y": 1629,
+    "w": 33,
+    "h": 65,
+    "win": 8
+   },
+   {
+    "k": "m16",
+    "text": "떡집",
+    "old": "market recheck",
+    "x": 9742,
+    "y": 1665,
+    "w": 53,
+    "h": 80,
+    "win": 8
+   },
+   {
+    "k": "m17",
+    "text": "왕만두",
+    "old": "market recheck",
+    "x": 9795,
+    "y": 1699,
+    "w": 105,
+    "h": 180,
+    "win": 8
+   }
+  ]
+ },
+ {
+  "x0": 9893,
+  "x1": 10159,
+  "y0": 2174,
+  "y1": 2338,
+  "pad": 5,
+  "items": [
+   {
+    "k": "s0",
+    "text": "어묵",
+    "old": "stall recheck",
+    "x": 9893,
+    "y": 2303,
+    "w": 50,
+    "h": 35,
+    "win": 8
+   },
+   {
+    "k": "s1",
+    "text": "김밥",
+    "old": "stall recheck",
+    "x": 10128,
+    "y": 2174,
+    "w": 31,
+    "h": 26,
+    "win": 8
+   }
+  ]
+ },
+ {
+  "x0": 3828,
+  "x1": 4763,
+  "y0": 1226,
+  "y1": 1514,
+  "pad": 4,
+  "items": [
+   {
+    "k": "g1",
+    "text": "興禮門",
+    "old": "(illegible inner gate board)",
+    "x": 3828,
+    "y": 1226,
+    "w": 74,
+    "h": 28,
+    "win": 3,
+    "desc": "the name board under the eaves of the palace gate: a dark navy-black wooden board with a thin gilded frame and the three hanja characters \"興禮門\" written right to left in gold brush calligraphy, like the real Heungnyemun board; same size and position as the existing board"
+   },
+   {
+    "k": "g2",
+    "text": "光化門",
+    "old": "찻집 (wrong for a palace gate)",
+    "x": 4678,
+    "y": 1474,
+    "w": 85,
+    "h": 40,
+    "win": 4,
+    "desc": "the name board under the eaves of the palace gate: a dark navy-black wooden board with a thin gilded frame and the three hanja characters \"光化門\" written right to left in gold brush calligraphy, like the real Gwanghwamun board; same size and position as the existing board"
+   }
+  ]
+ },
+ {
+  "x0": 3655,
+  "x1": 4600,
+  "y0": 1960,
+  "y1": 2650,
+  "pad": 6,
+  "items": [
+   {
+    "k": "r1",
+    "text": "버스정류장",
+    "old": "버스 (mangled road paint)",
+    "x": 3950,
+    "y": 2445,
+    "w": 215,
+    "h": 105,
+    "win": 3,
+    "desc": "inside the white bus-stop box on the road, paint exactly \"버스정류장\" (5 syllables: 버 스 정 류 장) in white road paint, flat on the asphalt and foreshortened in perspective (wide and squat), in clean standard Korean road-marking letters on ONE line, upright and readable for the viewer of this picture (not upside down, not mirrored, not rotated); keep the box outline"
+   },
+   {
+    "k": "r2",
+    "text": "버스전용",
+    "old": "ㅅ ㅣ (fake road paint)",
+    "x": 3655,
+    "y": 2545,
+    "w": 360,
+    "h": 100,
+    "win": 3,
+    "desc": "in the bus lane, paint exactly \"버스전용\" (4 syllables: 버 스 전 용) in white road paint, flat on the asphalt and foreshortened in perspective (wide and squat), in clean standard Korean road-marking letters on ONE line, upright and readable for the viewer of this picture (not upside down, not mirrored, not rotated); keep the lane lines"
+   },
+   {
+    "k": "r3",
+    "text": "천천히",
+    "old": "(new, before the crosswalk)",
+    "x": 4380,
+    "y": 2555,
+    "w": 190,
+    "h": 85,
+    "win": 4,
+    "desc": "empty road lane before the crosswalk: paint \"천천히\" in white road paint on the asphalt, flat on the road surface and foreshortened in the road's perspective (wide and squat, as seen from above at an angle), in the standard Korean road-marking lettering; keep any existing lane lines"
+   },
+   {
+    "k": "p1",
+    "text": "",
+    "old": "(fake text on bus stop panel)",
+    "x": 4055,
+    "y": 1960,
+    "w": 66,
+    "h": 290,
+    "win": 3,
+    "desc": "the bus stop sign panel: keep the post and frame; its face shows only a simple white bus pictogram at the top and plain coloured route bands below, no letters or numbers"
+   }
+  ]
+ },
+ {
+  "x0": 9360,
+  "x1": 9695,
+  "y0": 1432,
+  "y1": 1615,
+  "pad": 3,
+  "items": [
+   {
+    "k": "q1",
+    "text": "반찬",
+    "old": "번원가게 (c14 miss)",
+    "x": 9646,
+    "y": 1510,
+    "w": 48,
+    "h": 105,
+    "win": 8,
+    "desc": "tall narrow white signboard seen edge-on in perspective: repaint it reading exactly \"반찬\" in two large bold upright Hangul letters stacked top to bottom; keep the board shape"
+   },
+   {
+    "k": "q2",
+    "text": "이불",
+    "old": "이틀 (c14 miss)",
+    "x": 9400,
+    "y": 1430,
+    "w": 35,
+    "h": 31,
+    "win": 8,
+    "desc": "small signboard seen at an angle in perspective: repaint it reading exactly \"이불\" in bold clean Hangul, the letters upright and following the board's slant; keep the board shape and colours"
+   },
+   {
+    "k": "q3",
+    "text": "잡화",
+    "old": "갈화 (c14 miss)",
+    "x": 9360,
+    "y": 1458,
+    "w": 29,
+    "h": 45,
+    "win": 8,
+    "desc": "small signboard seen at an angle in perspective: repaint it reading exactly \"잡화\" in bold clean Hangul, the letters upright and following the board's slant; keep the board shape and colours"
+   }
+  ]
+ },
+ {
+  "x0": 6366,
+  "x1": 6430,
+  "y0": 925,
+  "y1": 970,
+  "pad": 5,
+  "items": [
+   {
+    "k": "cg",
+    "text": "청계상가",
+    "old": "청계상기 (context check)",
+    "x": 6366,
+    "y": 925,
+    "w": 64,
+    "h": 45,
+    "win": 5,
+    "desc": "large black lettering painted directly on the building wall, reading exactly \"청계상가\" (four clean Hangul syllables; the last is 가 with its vowel attached), same size, slant and style as before"
+   }
+  ]
+ },
+ {
+  "x0": 9400,
+  "x1": 9435,
+  "y0": 1430,
+  "y1": 1461,
+  "pad": 3,
+  "items": [
+   {
+    "k": "q2b",
+    "text": "솜",
+    "old": "이름 (c18 miss)",
+    "x": 9400,
+    "y": 1430,
+    "w": 35,
+    "h": 31,
+    "win": 8,
+    "desc": "small white signboard seen at an angle: repaint it with the single large bold Hangul syllable \"솜\" centred on the board, upright; keep the board shape and colours"
+   }
+  ]
+ },
+ {
+  "x0": 3412,
+  "x1": 3482,
+  "y0": 1119,
+  "y1": 1147,
+  "pad": 3,
+  "items": [
+   {
+    "k": "h1",
+    "text": "勤政殿",
+    "old": "(garbled hall board)",
+    "x": 3412,
+    "y": 1119,
+    "w": 70,
+    "h": 28,
+    "win": 3,
+    "desc": "the name board under the eaves of the main palace hall: a dark navy-black wooden board with a thin gilded frame and the three hanja characters \"勤政殿\" written right to left in gold brush calligraphy, like the real Geunjeongjeon board; same size and position"
+   }
+  ]
+ },
+ {
+  "x0": 9589,
+  "x1": 9622,
+  "y0": 1313,
+  "y1": 1335,
+  "pad": 2,
+  "items": [
+   {
+    "k": "m6b",
+    "text": "밥",
+    "old": "식ㅇ (c14 tiny miss)",
+    "x": 9589,
+    "y": 1313,
+    "w": 33,
+    "h": 22,
+    "win": 8,
+    "desc": "tiny white signboard: repaint it with the single bold black Hangul syllable \"밥\" centred, upright; keep the board shape"
+   }
+  ]
+ },
+ {
+  "name": "bus",
+  "x0": 5070,
+  "x1": 5345,
+  "y0": 1986,
+  "y1": 2100,
+  "pad": 4,
+  "items": [
+   {
+    "k": "bus0",
+    "text": "광화문",
+    "old": "sweep bus",
+    "x": 5070,
+    "y": 2028,
+    "w": 66,
+    "h": 24,
+    "win": 4,
+    "desc": "the lit destination display above the bus windscreen: clean white-on-dark Hangul \"광화문\", same size"
+   },
+   {
+    "k": "bus1",
+    "text": "",
+    "old": "sweep bus",
+    "x": 5183,
+    "y": 1986,
+    "w": 41,
+    "h": 21,
+    "win": 4,
+    "desc": "the strip on the bus roof: keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   },
+   {
+    "k": "bus2",
+    "text": "",
+    "old": "sweep bus",
+    "x": 5204,
+    "y": 2071,
+    "w": 33,
+    "h": 29,
+    "win": 4,
+    "desc": "the panel on the bus side: keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   },
+   {
+    "k": "bus3",
+    "text": "",
+    "old": "sweep bus",
+    "x": 5314,
+    "y": 2031,
+    "w": 31,
+    "h": 24,
+    "win": 4,
+    "desc": "the panel on the bus side: keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   }
+  ]
+ },
+ {
+  "name": "cg",
+  "x0": 6146,
+  "x1": 7145,
+  "y0": 1189,
+  "y1": 1416,
+  "pad": 4,
+  "items": [
+   {
+    "k": "cg0",
+    "text": "카페",
+    "old": "sweep cg",
+    "x": 6146,
+    "y": 1393,
+    "w": 26,
+    "h": 23,
+    "win": 5
+   },
+   {
+    "k": "cg1",
+    "text": "약국",
+    "old": "sweep cg",
+    "x": 6225,
+    "y": 1292,
+    "w": 17,
+    "h": 55,
+    "win": 5
+   },
+   {
+    "k": "cg2",
+    "text": "식당",
+    "old": "sweep cg",
+    "x": 6248,
+    "y": 1342,
+    "w": 38,
+    "h": 33,
+    "win": 5
+   },
+   {
+    "k": "cg3",
+    "text": "학원",
+    "old": "sweep cg",
+    "x": 7064,
+    "y": 1189,
+    "w": 15,
+    "h": 56,
+    "win": 6
+   },
+   {
+    "k": "cg4",
+    "text": "치과",
+    "old": "sweep cg",
+    "x": 7128,
+    "y": 1212,
+    "w": 17,
+    "h": 41,
+    "win": 6
+   }
+  ]
+ },
+ {
+  "name": "m7a",
+  "x0": 7956,
+  "x1": 8710,
+  "y0": 797,
+  "y1": 1708,
+  "pad": 4,
+  "items": [
+   {
+    "k": "m7a0",
+    "text": "성동시장",
+    "old": "sweep m7a",
+    "x": 7956,
+    "y": 1669,
+    "w": 60,
+    "h": 39,
+    "win": 7
+   },
+   {
+    "k": "m7a1",
+    "text": "성동빌딩",
+    "old": "sweep m7a",
+    "x": 8615,
+    "y": 797,
+    "w": 95,
+    "h": 30,
+    "win": 7,
+    "desc": "lettering on the top of the office building wall reading exactly \"성동빌딩\" in red, same size"
+   }
+  ]
+ },
+ {
+  "name": "m7b",
+  "x0": 8647,
+  "x1": 9112,
+  "y0": 2129,
+  "y1": 2398,
+  "pad": 4,
+  "items": [
+   {
+    "k": "m7b0",
+    "text": "",
+    "old": "sweep m7b",
+    "x": 8647,
+    "y": 2378,
+    "w": 20,
+    "h": 20,
+    "win": 7,
+    "desc": "the label on the vegetable crate: keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   },
+   {
+    "k": "m7b1",
+    "text": "찐빵",
+    "old": "sweep m7b",
+    "x": 8898,
+    "y": 2266,
+    "w": 61,
+    "h": 51,
+    "win": 7,
+    "desc": "the front of the steamer cart reads \"찐빵\" in clean red Hangul"
+   },
+   {
+    "k": "m7b2",
+    "text": "사과",
+    "old": "sweep m7b",
+    "x": 9081,
+    "y": 2129,
+    "w": 31,
+    "h": 33,
+    "win": 8,
+    "desc": "the side of the fruit box reads \"사과\" in clean red Hangul"
+   }
+  ]
+ },
+ {
+  "name": "m9",
+  "x0": 10672,
+  "x1": 10690,
+  "y0": 1640,
+  "y1": 1699,
+  "pad": 3,
+  "items": [
+   {
+    "k": "m90",
+    "text": "성동상회",
+    "old": "sweep m9",
+    "x": 10672,
+    "y": 1640,
+    "w": 18,
+    "h": 59,
+    "win": 9
+   }
+  ]
+ },
+ {
+  "name": "h1",
+  "x0": 13450,
+  "x1": 13656,
+  "y0": 1185,
+  "y1": 1255,
+  "pad": 3,
+  "items": [
+   {
+    "k": "h10",
+    "text": "약국",
+    "old": "sweep h1",
+    "x": 13450,
+    "y": 1239,
+    "w": 28,
+    "h": 16,
+    "win": 11
+   },
+   {
+    "k": "h11",
+    "text": "식당",
+    "old": "sweep h1",
+    "x": 13500,
+    "y": 1223,
+    "w": 42,
+    "h": 19,
+    "win": 12
+   },
+   {
+    "k": "h12",
+    "text": "세탁",
+    "old": "sweep h1",
+    "x": 13562,
+    "y": 1193,
+    "w": 32,
+    "h": 19,
+    "win": 12
+   },
+   {
+    "k": "h13",
+    "text": "철물",
+    "old": "sweep h1",
+    "x": 13625,
+    "y": 1185,
+    "w": 31,
+    "h": 15,
+    "win": 12
+   }
+  ]
+ },
+ {
+  "name": "h2",
+  "x0": 14783,
+  "x1": 15667,
+  "y0": 1312,
+  "y1": 1360,
+  "pad": 3,
+  "items": [
+   {
+    "k": "h20",
+    "text": "복덕방",
+    "old": "sweep h2",
+    "x": 14783,
+    "y": 1312,
+    "w": 49,
+    "h": 13,
+    "win": 13
+   },
+   {
+    "k": "h21",
+    "text": "산동네 커피",
+    "old": "sweep h2",
+    "x": 15561,
+    "y": 1337,
+    "w": 106,
+    "h": 23,
+    "win": 13
+   }
+  ]
+ },
+ {
+  "name": "n1",
+  "x0": 17070,
+  "x1": 18005,
+  "y0": 1320,
+  "y1": 1720,
+  "pad": 4,
+  "items": [
+   {
+    "k": "n10",
+    "text": "",
+    "old": "sweep n1",
+    "x": 17070,
+    "y": 1500,
+    "w": 57,
+    "h": 96,
+    "win": 15,
+    "desc": "the rooftop board fragment: keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   },
+   {
+    "k": "n11",
+    "text": "여관",
+    "old": "sweep n1",
+    "x": 17550,
+    "y": 1320,
+    "w": 28,
+    "h": 100,
+    "win": 15
+   },
+   {
+    "k": "n12",
+    "text": "약국",
+    "old": "sweep n1",
+    "x": 17740,
+    "y": 1385,
+    "w": 42,
+    "h": 53,
+    "win": 15
+   },
+   {
+    "k": "n13",
+    "text": "호프",
+    "old": "sweep n1",
+    "x": 17525,
+    "y": 1557,
+    "w": 30,
+    "h": 48,
+    "win": 15
+   },
+   {
+    "k": "n14",
+    "text": "동네치킨",
+    "old": "sweep n1",
+    "x": 17838,
+    "y": 1560,
+    "w": 72,
+    "h": 70,
+    "win": 15
+   },
+   {
+    "k": "n15",
+    "text": "만화방",
+    "old": "sweep n1",
+    "x": 17927,
+    "y": 1645,
+    "w": 78,
+    "h": 75,
+    "win": 15
+   },
+   {
+    "k": "n16",
+    "text": "할머니떡볶이",
+    "old": "sweep n1",
+    "x": 17359,
+    "y": 1528,
+    "w": 49,
+    "h": 152,
+    "win": 15
+   }
+  ]
+ },
+ {
+  "name": "n2",
+  "x0": 16610,
+  "x1": 16855,
+  "y0": 2230,
+  "y1": 2595,
+  "pad": 4,
+  "items": [
+   {
+    "k": "n20",
+    "text": "",
+    "old": "sweep n2",
+    "x": 16610,
+    "y": 2230,
+    "w": 60,
+    "h": 240,
+    "win": 14,
+    "desc": "the A-frame menu board on the pavement (a few short plain lines are fine, but no letters): keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   },
+   {
+    "k": "n21",
+    "text": "",
+    "old": "sweep n2",
+    "x": 16788,
+    "y": 2490,
+    "w": 67,
+    "h": 105,
+    "win": 14,
+    "desc": "the lit standing sign box: show only a simple white microphone pictogram on its coloured face, no letters"
+   }
+  ]
+ },
+ {
+  "name": "n3",
+  "x0": 18545,
+  "x1": 19013,
+  "y0": 2270,
+  "y1": 2519,
+  "pad": 4,
+  "items": [
+   {
+    "k": "n30",
+    "text": "",
+    "old": "sweep n3",
+    "x": 18545,
+    "y": 2270,
+    "w": 40,
+    "h": 26,
+    "win": 16,
+    "desc": "the upper band of the lit cylinder sign: keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   },
+   {
+    "k": "n31",
+    "text": "분식",
+    "old": "sweep n3",
+    "x": 18546,
+    "y": 2430,
+    "w": 37,
+    "h": 17,
+    "win": 16
+   },
+   {
+    "k": "n32",
+    "text": "사주타로",
+    "old": "sweep n3",
+    "x": 18751,
+    "y": 2422,
+    "w": 32,
+    "h": 97,
+    "win": 16
+   },
+   {
+    "k": "n33",
+    "text": "메뉴",
+    "old": "sweep n3",
+    "x": 18975,
+    "y": 2377,
+    "w": 38,
+    "h": 18,
+    "win": 16
+   },
+   {
+    "k": "n34",
+    "text": "",
+    "old": "sweep n3",
+    "x": 18975,
+    "y": 2399,
+    "w": 33,
+    "h": 15,
+    "win": 16,
+    "desc": "the menu stand line: keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   },
+   {
+    "k": "n35",
+    "text": "",
+    "old": "sweep n3",
+    "x": 18975,
+    "y": 2415,
+    "w": 36,
+    "h": 77,
+    "win": 16,
+    "desc": "the menu stand list (a few short plain lines, no letters): keep its shape, frame and colours but show no letters at all, just its plain coloured face"
+   }
+  ]
+ },
+ {
+  "name": "n4",
+  "x0": 20639,
+  "x1": 20773,
+  "y0": 1169,
+  "y1": 1205,
+  "pad": 4,
+  "items": [
+   {
+    "k": "n40",
+    "text": "약국",
+    "old": "sweep n4",
+    "x": 20639,
+    "y": 1169,
+    "w": 43,
+    "h": 23,
+    "win": 18
+   },
+   {
+    "k": "n41",
+    "text": "부동산",
+    "old": "sweep n4",
+    "x": 20731,
+    "y": 1182,
+    "w": 42,
+    "h": 23,
+    "win": 18
+   }
+  ]
+ },
+ {
+  "name": "bus2",
+  "x0": 5066,
+  "x1": 5140,
+  "y0": 2024,
+  "y1": 2056,
+  "pad": 3,
+  "items": [
+   {
+    "k": "bus2",
+    "text": "광화문",
+    "old": "장화문 (sweep miss)",
+    "x": 5066,
+    "y": 2024,
+    "w": 74,
+    "h": 32,
+    "win": 4,
+    "desc": "the lit destination display above the bus windscreen: three clean bright Hangul syllables \"광화문\" (광 = ㄱ+ㅘ+ㅇ, 화, 문) in white or amber on a dark display, same size"
+   }
+  ]
+ },
+ {
+  "name": "m7c",
+  "x0": 7952,
+  "x1": 8020,
+  "y0": 1665,
+  "y1": 1712,
+  "pad": 3,
+  "items": [
+   {
+    "k": "m7c",
+    "text": "성동시장",
+    "old": "십정시장 (sweep miss)",
+    "x": 7952,
+    "y": 1665,
+    "w": 68,
+    "h": 47,
+    "win": 7,
+    "desc": "the blue market sign partly behind the tree: four clean white Hangul syllables \"성동시장\" (성, 동, 시, 장), same size and colour"
+   }
+  ]
+ },
+ {
+  "name": "w1b",
+  "x0": 1262,
+  "x1": 1313,
+  "y0": 1418,
+  "y1": 1435,
+  "pad": 3,
+  "items": [
+   {
+    "k": "w1b",
+    "text": "기념품",
+    "old": "sweep 2",
+    "x": 1262,
+    "y": 1418,
+    "w": 51,
+    "h": 17,
+    "win": 1
+   }
+  ]
+ },
+ {
+  "name": "w6",
+  "x0": 7431,
+  "x1": 7733,
+  "y0": 1328,
+  "y1": 2099,
+  "pad": 3,
+  "items": [
+   {
+    "k": "w6a",
+    "text": "청계천",
+    "old": "sweep 2",
+    "x": 7431,
+    "y": 2035,
+    "w": 68,
+    "h": 64,
+    "win": 6,
+    "desc": "the small white sign on the bridge railing reads exactly \"청계천\" in clean dark Hangul"
+   },
+   {
+    "k": "w6b",
+    "text": "약국",
+    "old": "sweep 2",
+    "x": 7722,
+    "y": 1328,
+    "w": 11,
+    "h": 74,
+    "win": 6
+   }
+  ]
+ },
+ {
+  "name": "road",
+  "x0": 12883,
+  "x1": 13021,
+  "y0": 1205,
+  "y1": 1246,
+  "pad": 3,
+  "items": [
+   {
+    "k": "rd1",
+    "text": "한강",
+    "old": "sweep 2",
+    "x": 12883,
+    "y": 1205,
+    "w": 34,
+    "h": 21,
+    "win": 11,
+    "desc": "green road direction sign: white Hangul \"한강\" and a small white arrow, nothing else"
+   },
+   {
+    "k": "rd2",
+    "text": "여의도",
+    "old": "sweep 2",
+    "x": 12991,
+    "y": 1221,
+    "w": 30,
+    "h": 25,
+    "win": 11,
+    "desc": "green road direction sign: white Hangul \"여의도\" and a small white arrow, nothing else"
+   }
+  ]
+ },
+ {
+  "name": "road2",
+  "x0": 12883,
+  "x1": 13021,
+  "y0": 1205,
+  "y1": 1246,
+  "pad": 3,
+  "items": [
+   {
+    "k": "rd1b",
+    "text": "",
+    "old": "한장 (too small for text)",
+    "x": 12883,
+    "y": 1205,
+    "w": 34,
+    "h": 21,
+    "win": 11,
+    "desc": "green road direction sign: plain green face with only a simple white arrow, no letters"
+   },
+   {
+    "k": "rd2b",
+    "text": "",
+    "old": "야의도 (too small for text)",
+    "x": 12991,
+    "y": 1221,
+    "w": 30,
+    "h": 25,
+    "win": 11,
+    "desc": "green road direction sign: plain green face with only a simple white arrow, no letters"
+   }
+  ]
+ },
+ {
+  "name": "hall2",
+  "x0": 3412,
+  "x1": 3482,
+  "y0": 1119,
+  "y1": 1147,
+  "pad": 3,
+  "items": [
+   {
+    "k": "h2",
+    "text": "勤政殿",
+    "old": "殿政勳 (wrong first character)",
+    "x": 3412,
+    "y": 1119,
+    "w": 70,
+    "h": 28,
+    "win": 3,
+    "desc": "the palace hall name board: dark navy-black board, thin gilded frame, gold brush calligraphy of the three hanja 勤 (diligent: 堇 on the left, 力 on the right, NO four dots at the bottom), 政, 殿, written right to left so from the viewer's left it shows 殿 政 勤; same size and position"
+   }
+  ]
+ }
+]

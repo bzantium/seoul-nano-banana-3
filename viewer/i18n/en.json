@@ -1,0 +1,69 @@
+{
+ "langName": "English",
+ "title": "A Day in Seoul",
+ "pageTitle": "A Day in Seoul",
+ "hint": "Swipe sideways to unroll the scroll",
+ "about": "From dawn to deep night, one day in Seoul on a single scroll. Swipe and zoom to find the hidden stories. The painting was made with AI.",
+ "play": "Play the day",
+ "seams": "Show seams",
+ "home": "Back to start",
+ "full": "Full screen",
+ "deskHelp": "On a computer: scroll to zoom, drag to move, arrow keys to pan. In a story, ← → turn the stories. Space for the next story, Esc to leave a story, F for full screen.",
+ "storiesHead": "Hidden stories",
+ "language": "Language",
+ "loadError": "Couldn't load the painting. Please refresh.",
+ "prev": "Previous story",
+ "next": "Next story",
+ "close": "Close story",
+ "menu": "Menu",
+ "fsTitle": "Full screen (F)",
+ "stories": {
+  "lostcat": {
+   "title": "The Lost Cat",
+   "text": "At dawn, a 'Lost Cat' poster hangs outside the bakery. The baker sets out a saucer of milk for Cheese."
+  },
+  "balloon": {
+   "title": "The Yellow Balloon",
+   "text": "At the bus stop, a child's yellow balloon floats up into the sky. Follow it all day and see where it goes."
+  },
+  "heron": {
+   "title": "The Gimbap Thief",
+   "text": "On the Cheonggyecheon stepping stones, a heron snatches an office worker's gimbap. What a surprise!"
+  },
+  "rider": {
+   "title": "Faster Than the Rain",
+   "text": "Dark clouds roll in, so a delivery rider races off on a red scooter."
+  },
+  "hotteok": {
+   "title": "Hotteok in the Rain",
+   "text": "A sudden shower! A stallholder covers her fruit with plastic. Under the awning, two kids share one hotteok."
+  },
+  "chicken": {
+   "title": "The Chicken Thief",
+   "text": "At a picnic by the Han River, a puppy runs off with a drumstick. The family can't stop laughing."
+  },
+  "towerballoon": {
+   "title": "Where the Balloon Went",
+   "text": "At sunset, the yellow balloon from this morning is caught on the antenna of Namsan Tower."
+  },
+  "proposal": {
+   "title": "A Rooftop Proposal",
+   "text": "On a rooftop at sunset, a young man holds out a ring under twinkling lights. A cat on the next roof quietly watches."
+  },
+  "tteokbokki": {
+   "title": "Grandma's Tteokbokki",
+   "text": "It's closing time. Grandma hands her last bowl of tteokbokki to a tired student."
+  },
+  "catfound": {
+   "title": "Cheese Is Found!",
+   "text": "Under a street lamp, a girl finally finds Cheese, the cat she lost at dawn. The poster is still on the pole."
+  },
+  "lastshift": {
+   "title": "The Night Shift",
+   "text": "At the Moonlight convenience store, the night clerk has fallen asleep over a book. Outside, a rider eats cup ramen on the curb."
+  }
+ },
+ "keyHint": "← → turn the stories",
+ "license": "The painting and tiles are CC BY-NC 4.0; the code is MIT.",
+ "source": "GitHub"
+}

@@ -1,0 +1,660 @@
+{
+ "W": 87048,
+ "H": 10880,
+ "windows": [
+  {
+   "i": 0,
+   "x0": 0,
+   "ov": 1624
+  },
+  {
+   "i": 1,
+   "x0": 4496,
+   "ov": 1624,
+   "seam": 0.941,
+   "m2k": {
+    "edge_ratio_band_max": 1.804,
+    "edge_ratio_band_p90": 1.233,
+    "scale": 1,
+    "keep_mad": 1.28,
+    "overlap_mad": 2.93,
+    "repainted_part_mad": 7.6,
+    "boundary_ratio": 0.941,
+    "boundary_ratio_band_p90": 1.121,
+    "boundary_ratio_band_max": 1.26
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.736,
+    "edge_ratio_band_p90": 1.093,
+    "scale": 4,
+    "keep_mad": 6.5,
+    "overlap_mad": 7.65,
+    "repainted_part_mad": 10.92,
+    "boundary_ratio": 1.05,
+    "boundary_ratio_band_p90": 1.115,
+    "boundary_ratio_band_max": 2.171
+   }
+  },
+  {
+   "i": 2,
+   "x0": 8992,
+   "ov": 1624,
+   "seam": 0.794,
+   "m2k": {
+    "edge_ratio_band_max": 2.017,
+    "edge_ratio_band_p90": 1.239,
+    "scale": 1,
+    "keep_mad": 1.0,
+    "overlap_mad": 3.19,
+    "repainted_part_mad": 9.4,
+    "boundary_ratio": 0.794,
+    "boundary_ratio_band_p90": 1.059,
+    "boundary_ratio_band_max": 1.134
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.303,
+    "edge_ratio_band_p90": 1.131,
+    "scale": 4,
+    "keep_mad": 5.27,
+    "overlap_mad": 6.68,
+    "repainted_part_mad": 10.65,
+    "boundary_ratio": 0.821,
+    "boundary_ratio_band_p90": 0.995,
+    "boundary_ratio_band_max": 1.088
+   }
+  },
+  {
+   "i": 3,
+   "x0": 13488,
+   "ov": 1624,
+   "seam": 1.121,
+   "m2k": {
+    "edge_ratio_band_max": 2.513,
+    "edge_ratio_band_p90": 1.636,
+    "scale": 1,
+    "keep_mad": 3.99,
+    "overlap_mad": 3.04,
+    "repainted_part_mad": 0.36,
+    "boundary_ratio": 1.121,
+    "boundary_ratio_band_p90": 1.479,
+    "boundary_ratio_band_max": 2.028
+   },
+   "m8k": {
+    "edge_ratio_band_max": 2.643,
+    "edge_ratio_band_p90": 1.742,
+    "scale": 4,
+    "keep_mad": 7.91,
+    "overlap_mad": 7.32,
+    "repainted_part_mad": 5.66,
+    "boundary_ratio": 1.087,
+    "boundary_ratio_band_p90": 1.442,
+    "boundary_ratio_band_max": 1.886
+   }
+  },
+  {
+   "i": 4,
+   "x0": 17984,
+   "ov": 1624,
+   "seam": 0.926,
+   "m2k": {
+    "edge_ratio_band_max": 2.01,
+    "edge_ratio_band_p90": 1.482,
+    "scale": 1,
+    "keep_mad": 1.3,
+    "overlap_mad": 1.79,
+    "repainted_part_mad": 3.17,
+    "boundary_ratio": 0.926,
+    "boundary_ratio_band_p90": 1.151,
+    "boundary_ratio_band_max": 1.328
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.863,
+    "edge_ratio_band_p90": 1.284,
+    "scale": 4,
+    "keep_mad": 5.38,
+    "overlap_mad": 5.78,
+    "repainted_part_mad": 6.9,
+    "boundary_ratio": 0.922,
+    "boundary_ratio_band_p90": 1.107,
+    "boundary_ratio_band_max": 1.346
+   }
+  },
+  {
+   "i": 5,
+   "x0": 22480,
+   "ov": 1624,
+   "seam": 1.091,
+   "m2k": {
+    "edge_ratio_band_max": 2.109,
+    "edge_ratio_band_p90": 1.983,
+    "scale": 1,
+    "keep_mad": 2.99,
+    "overlap_mad": 4.48,
+    "repainted_part_mad": 8.67,
+    "boundary_ratio": 1.091,
+    "boundary_ratio_band_p90": 1.673,
+    "boundary_ratio_band_max": 5.592
+   },
+   "m8k": {
+    "edge_ratio_band_max": 2.079,
+    "edge_ratio_band_p90": 1.638,
+    "scale": 4,
+    "keep_mad": 8.08,
+    "overlap_mad": 9.11,
+    "repainted_part_mad": 12.04,
+    "boundary_ratio": 1.001,
+    "boundary_ratio_band_p90": 1.165,
+    "boundary_ratio_band_max": 3.896
+   }
+  },
+  {
+   "i": 6,
+   "x0": 26976,
+   "ov": 1624,
+   "seam": 0.899,
+   "m2k": {
+    "edge_ratio_band_max": 2.276,
+    "edge_ratio_band_p90": 1.74,
+    "scale": 1,
+    "keep_mad": 1.97,
+    "overlap_mad": 2.08,
+    "repainted_part_mad": 2.42,
+    "boundary_ratio": 0.899,
+    "boundary_ratio_band_p90": 1.026,
+    "boundary_ratio_band_max": 1.242
+   },
+   "m8k": {
+    "edge_ratio_band_max": 2.779,
+    "edge_ratio_band_p90": 1.491,
+    "scale": 4,
+    "keep_mad": 7.39,
+    "overlap_mad": 7.9,
+    "repainted_part_mad": 9.33,
+    "boundary_ratio": 0.931,
+    "boundary_ratio_band_p90": 1.165,
+    "boundary_ratio_band_max": 1.279
+   }
+  },
+  {
+   "i": 7,
+   "x0": 31472,
+   "ov": 1624,
+   "seam": 1.612,
+   "m2k": {
+    "edge_ratio_band_max": 9.601,
+    "edge_ratio_band_p90": 3.925,
+    "scale": 1,
+    "keep_mad": 1.77,
+    "overlap_mad": 4.42,
+    "repainted_part_mad": 11.95,
+    "boundary_ratio": 1.612,
+    "boundary_ratio_band_p90": 5.251,
+    "boundary_ratio_band_max": 13.034
+   },
+   "m8k": {
+    "edge_ratio_band_max": 15.457,
+    "edge_ratio_band_p90": 4.127,
+    "scale": 4,
+    "keep_mad": 7.43,
+    "overlap_mad": 9.05,
+    "repainted_part_mad": 13.65,
+    "boundary_ratio": 1.5,
+    "boundary_ratio_band_p90": 5.042,
+    "boundary_ratio_band_max": 16.013
+   }
+  },
+  {
+   "i": 8,
+   "x0": 35968,
+   "ov": 1624,
+   "seam": 1.26,
+   "m2k": {
+    "edge_ratio_band_max": 1.549,
+    "edge_ratio_band_p90": 1.305,
+    "scale": 1,
+    "keep_mad": 1.53,
+    "overlap_mad": 5.36,
+    "repainted_part_mad": 16.2,
+    "boundary_ratio": 1.26,
+    "boundary_ratio_band_p90": 1.582,
+    "boundary_ratio_band_max": 3.464
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.94,
+    "edge_ratio_band_p90": 1.218,
+    "scale": 4,
+    "keep_mad": 7.89,
+    "overlap_mad": 10.46,
+    "repainted_part_mad": 17.74,
+    "boundary_ratio": 1.143,
+    "boundary_ratio_band_p90": 1.361,
+    "boundary_ratio_band_max": 2.488
+   }
+  },
+  {
+   "i": 9,
+   "x0": 40464,
+   "ov": 1624,
+   "seam": 0.931,
+   "m2k": {
+    "edge_ratio_band_max": 2.175,
+    "edge_ratio_band_p90": 1.365,
+    "scale": 1,
+    "keep_mad": 5.98,
+    "overlap_mad": 4.51,
+    "repainted_part_mad": 0.35,
+    "boundary_ratio": 0.931,
+    "boundary_ratio_band_p90": 1.478,
+    "boundary_ratio_band_max": 1.701
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.951,
+    "edge_ratio_band_p90": 1.497,
+    "scale": 4,
+    "keep_mad": 10.0,
+    "overlap_mad": 9.22,
+    "repainted_part_mad": 7.04,
+    "boundary_ratio": 0.926,
+    "boundary_ratio_band_p90": 1.401,
+    "boundary_ratio_band_max": 1.623
+   }
+  },
+  {
+   "i": 10,
+   "x0": 44960,
+   "ov": 1624,
+   "seam": 1.056,
+   "m2k": {
+    "edge_ratio_band_max": 1.431,
+    "edge_ratio_band_p90": 1.164,
+    "scale": 1,
+    "keep_mad": 1.54,
+    "overlap_mad": 3.59,
+    "repainted_part_mad": 9.39,
+    "boundary_ratio": 1.056,
+    "boundary_ratio_band_p90": 1.552,
+    "boundary_ratio_band_max": 1.709
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.505,
+    "edge_ratio_band_p90": 1.236,
+    "scale": 4,
+    "keep_mad": 6.52,
+    "overlap_mad": 7.7,
+    "repainted_part_mad": 11.04,
+    "boundary_ratio": 0.995,
+    "boundary_ratio_band_p90": 1.357,
+    "boundary_ratio_band_max": 1.544
+   }
+  },
+  {
+   "i": 11,
+   "x0": 49456,
+   "ov": 1624,
+   "seam": 0.931,
+   "m2k": {
+    "edge_ratio_band_max": 2.276,
+    "edge_ratio_band_p90": 1.463,
+    "scale": 1,
+    "keep_mad": 1.93,
+    "overlap_mad": 4.71,
+    "repainted_part_mad": 12.58,
+    "boundary_ratio": 0.931,
+    "boundary_ratio_band_p90": 1.174,
+    "boundary_ratio_band_max": 1.27
+   },
+   "m8k": {
+    "edge_ratio_band_max": 2.206,
+    "edge_ratio_band_p90": 1.158,
+    "scale": 4,
+    "keep_mad": 6.33,
+    "overlap_mad": 8.15,
+    "repainted_part_mad": 13.29,
+    "boundary_ratio": 1.007,
+    "boundary_ratio_band_p90": 1.382,
+    "boundary_ratio_band_max": 1.836
+   }
+  },
+  {
+   "i": 12,
+   "x0": 53952,
+   "ov": 1624,
+   "seam": 0.905,
+   "m2k": {
+    "edge_ratio_band_max": 1.419,
+    "edge_ratio_band_p90": 1.208,
+    "scale": 1,
+    "keep_mad": 1.83,
+    "overlap_mad": 4.41,
+    "repainted_part_mad": 11.72,
+    "boundary_ratio": 0.905,
+    "boundary_ratio_band_p90": 1.291,
+    "boundary_ratio_band_max": 1.494
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.341,
+    "edge_ratio_band_p90": 1.119,
+    "scale": 4,
+    "keep_mad": 7.28,
+    "overlap_mad": 9.0,
+    "repainted_part_mad": 13.88,
+    "boundary_ratio": 0.918,
+    "boundary_ratio_band_p90": 1.083,
+    "boundary_ratio_band_max": 1.138
+   }
+  },
+  {
+   "i": 13,
+   "x0": 58448,
+   "ov": 1624,
+   "seam": 1.191,
+   "m2k": {
+    "edge_ratio_band_max": 1.328,
+    "edge_ratio_band_p90": 1.183,
+    "scale": 1,
+    "keep_mad": 2.19,
+    "overlap_mad": 4.65,
+    "repainted_part_mad": 11.63,
+    "boundary_ratio": 1.191,
+    "boundary_ratio_band_p90": 1.867,
+    "boundary_ratio_band_max": 2.732
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.098,
+    "edge_ratio_band_p90": 1.009,
+    "scale": 4,
+    "keep_mad": 9.09,
+    "overlap_mad": 10.42,
+    "repainted_part_mad": 14.18,
+    "boundary_ratio": 1.06,
+    "boundary_ratio_band_p90": 1.383,
+    "boundary_ratio_band_max": 2.33
+   }
+  },
+  {
+   "i": 14,
+   "x0": 62944,
+   "ov": 1624,
+   "seam": 0.986,
+   "m2k": {
+    "edge_ratio_band_max": 1.294,
+    "edge_ratio_band_p90": 1.225,
+    "scale": 1,
+    "keep_mad": 1.66,
+    "overlap_mad": 3.72,
+    "repainted_part_mad": 9.54,
+    "boundary_ratio": 0.986,
+    "boundary_ratio_band_p90": 1.346,
+    "boundary_ratio_band_max": 1.473
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.194,
+    "edge_ratio_band_p90": 1.074,
+    "scale": 4,
+    "keep_mad": 7.88,
+    "overlap_mad": 8.76,
+    "repainted_part_mad": 11.23,
+    "boundary_ratio": 0.932,
+    "boundary_ratio_band_p90": 1.195,
+    "boundary_ratio_band_max": 1.235
+   }
+  },
+  {
+   "i": 15,
+   "x0": 67440,
+   "ov": 1624,
+   "seam": 1.242,
+   "m2k": {
+    "edge_ratio_band_max": 2.095,
+    "edge_ratio_band_p90": 1.322,
+    "scale": 1,
+    "keep_mad": 1.86,
+    "overlap_mad": 3.81,
+    "repainted_part_mad": 9.31,
+    "boundary_ratio": 1.242,
+    "boundary_ratio_band_p90": 1.986,
+    "boundary_ratio_band_max": 3.76
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.672,
+    "edge_ratio_band_p90": 1.25,
+    "scale": 4,
+    "keep_mad": 6.3,
+    "overlap_mad": 7.67,
+    "repainted_part_mad": 11.56,
+    "boundary_ratio": 1.162,
+    "boundary_ratio_band_p90": 1.731,
+    "boundary_ratio_band_max": 4.439
+   }
+  },
+  {
+   "i": 16,
+   "x0": 71936,
+   "ov": 1624,
+   "seam": 0.958,
+   "m2k": {
+    "edge_ratio_band_max": 1.454,
+    "edge_ratio_band_p90": 1.172,
+    "scale": 1,
+    "keep_mad": 1.84,
+    "overlap_mad": 4.54,
+    "repainted_part_mad": 12.18,
+    "boundary_ratio": 0.958,
+    "boundary_ratio_band_p90": 1.856,
+    "boundary_ratio_band_max": 2.64
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.363,
+    "edge_ratio_band_p90": 1.067,
+    "scale": 4,
+    "keep_mad": 7.49,
+    "overlap_mad": 9.14,
+    "repainted_part_mad": 13.82,
+    "boundary_ratio": 0.951,
+    "boundary_ratio_band_p90": 1.594,
+    "boundary_ratio_band_max": 2.552
+   }
+  },
+  {
+   "i": 17,
+   "x0": 76432,
+   "ov": 1624,
+   "seam": 1.106,
+   "m2k": {
+    "edge_ratio_band_max": 1.991,
+    "edge_ratio_band_p90": 1.345,
+    "scale": 1,
+    "keep_mad": 1.27,
+    "overlap_mad": 2.81,
+    "repainted_part_mad": 7.17,
+    "boundary_ratio": 1.106,
+    "boundary_ratio_band_p90": 2.25,
+    "boundary_ratio_band_max": 3.68
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.309,
+    "edge_ratio_band_p90": 1.134,
+    "scale": 4,
+    "keep_mad": 5.69,
+    "overlap_mad": 6.59,
+    "repainted_part_mad": 9.15,
+    "boundary_ratio": 0.912,
+    "boundary_ratio_band_p90": 1.383,
+    "boundary_ratio_band_max": 1.7
+   }
+  },
+  {
+   "i": 18,
+   "x0": 80928,
+   "ov": 1624,
+   "seam": 1.144,
+   "m2k": {
+    "edge_ratio_band_max": 2.42,
+    "edge_ratio_band_p90": 1.88,
+    "scale": 1,
+    "keep_mad": 1.09,
+    "overlap_mad": 2.65,
+    "repainted_part_mad": 7.08,
+    "boundary_ratio": 1.144,
+    "boundary_ratio_band_p90": 1.628,
+    "boundary_ratio_band_max": 2.288
+   },
+   "m8k": {
+    "edge_ratio_band_max": 1.625,
+    "edge_ratio_band_p90": 1.15,
+    "scale": 4,
+    "keep_mad": 5.39,
+    "overlap_mad": 6.23,
+    "repainted_part_mad": 8.59,
+    "boundary_ratio": 1.166,
+    "boundary_ratio_band_p90": 1.426,
+    "boundary_ratio_band_max": 3.561
+   }
+  }
+ ],
+ "stories": [
+  {
+   "id": "lostcat",
+   "window": 1,
+   "x": 8416,
+   "y": 8480,
+   "w": 2080,
+   "h": 1680,
+   "title": "고양이를 찾습니다",
+   "ko": "새벽 빵집 앞에 '고양이를 찾습니다' 전단지가 붙어 있어요. 빵집 아저씨가 치즈를 위해 우유 한 접시를 내놓았어요.",
+   "en": "Dawn: a lost-cat poster for 치즈 outside the bakery, and a saucer of milk the baker left out.",
+   "tour": true,
+   "ko_before": "새벽 빵집 앞, 치즈를 찾는 전단지. 빵집 주인은 우유 한 접시를 놓아두었다."
+  },
+  {
+   "id": "balloon",
+   "window": 2,
+   "x": 12992,
+   "y": 7800,
+   "w": 2000,
+   "h": 2240,
+   "title": "놓친 노란 풍선",
+   "ko": "버스 정류장에서 아이의 노란 풍선이 하늘로 날아가요. 이 풍선이 어디까지 가는지 하루 내내 따라가 보세요.",
+   "en": "Morning: a girl's yellow balloon slips away at the bus stop. Follow it across the sky all day.",
+   "tour": true,
+   "ko_before": "버스 정류장에서 아이의 노란 풍선이 하늘로 날아간다. 이 풍선을 하루 내내 따라가 보세요."
+  },
+  {
+   "id": "heron",
+   "window": 5,
+   "x": 25760,
+   "y": 7600,
+   "w": 1840,
+   "h": 1400,
+   "title": "김밥 도둑 왜가리",
+   "ko": "청계천 징검다리에서 왜가리가 회사원의 김밥을 낚아채요. 회사원이 깜짝 놀랐어요.",
+   "en": "Late morning on the Cheonggyecheon stepping stones: a heron snatches an office worker's 김밥.",
+   "tour": true,
+   "ko_before": "청계천 징검다리에서 왜가리가 회사원의 김밥을 낚아챈다."
+  },
+  {
+   "id": "rider",
+   "window": 7,
+   "x": 36072,
+   "y": 9000,
+   "w": 1360,
+   "h": 1520,
+   "title": "비보다 빨리",
+   "ko": "먹구름이 몰려오고 있어서 배달 라이더가 빨간 스쿠터로 달려요.",
+   "en": "Noon: a delivery rider races the rain cloud on a red scooter.",
+   "tour": false,
+   "ko_before": "먹구름이 몰려오기 전에, 배달 라이더가 빨간 스쿠터로 달린다."
+  },
+  {
+   "id": "hotteok",
+   "window": 8,
+   "x": 38728,
+   "y": 7920,
+   "w": 1640,
+   "h": 1960,
+   "title": "비 오는 날의 호떡",
+   "ko": "소나기가 내려서 상인 아주머니가 과일 위에 비닐을 덮고 있어요. 처마 밑에서는 아이 둘이 호떡 하나를 나눠 먹어요.",
+   "en": "Noon shower: a stallholder throws plastic over her fruit while two kids share one 호떡 under the awning.",
+   "tour": true,
+   "ko_before": "소나기에 과일 위로 비닐을 덮는 상인, 처마 밑에서 호떡 하나를 나눠 먹는 아이들."
+  },
+  {
+   "id": "chicken",
+   "window": 10,
+   "x": 48560,
+   "y": 9000,
+   "w": 1800,
+   "h": 1280,
+   "title": "치킨 도둑",
+   "ko": "한강에서 소풍을 하는데 강아지가 닭다리를 물고 달아나요. 가족들은 그 모습을 보고 웃고 있어요.",
+   "en": "Afternoon picnic by the Han: a dog runs off with a fried-chicken drumstick.",
+   "tour": false,
+   "ko_before": "한강 피크닉, 강아지가 닭다리를 물고 달아나고 가족은 웃으며 쫓아간다."
+  },
+  {
+   "id": "towerballoon",
+   "window": 13,
+   "x": 61568,
+   "y": 800,
+   "w": 880,
+   "h": 1120,
+   "title": "풍선의 행방",
+   "ko": "아침에 날아간 노란 풍선이 노을 무렵 남산타워 안테나에 걸려 있어요.",
+   "en": "Sunset: the yellow balloon from the morning is caught on N Seoul Tower's antenna.",
+   "tour": true,
+   "ko_before": "아침에 날아간 노란 풍선은 노을 무렵 남산타워 안테나에 걸려 있다."
+  },
+  {
+   "id": "proposal",
+   "window": 13,
+   "x": 61568,
+   "y": 7200,
+   "w": 1880,
+   "h": 1400,
+   "title": "옥탑방 프러포즈",
+   "ko": "노을이 지는 옥상에서 청년이 꼬마전구 아래 반지를 내밀어요. 옆 지붕의 고양이가 가만히 지켜보고 있어요.",
+   "en": "Golden hour: a rooftop proposal under fairy lights, watched by a cat on the next roof.",
+   "tour": true,
+   "ko_before": "노을 아래 꼬마전구가 걸린 옥상에서 반지를 내미는 청년. 옆 지붕의 고양이가 지켜본다."
+  },
+  {
+   "id": "tteokbokki",
+   "window": 15,
+   "x": 67440,
+   "y": 8200,
+   "w": 1920,
+   "h": 2000,
+   "title": "할머니 떡볶이",
+   "ko": "문 닫을 시간이 되어서 할머니가 마지막 떡볶이 한 그릇을 지친 학생에게 건네요.",
+   "en": "Evening: at closing time the grandmother hands the last bowl of 떡볶이 to a tired student.",
+   "tour": true,
+   "ko_before": "문 닫을 시간, 할머니가 마지막 한 그릇을 지친 학생에게 건넨다."
+  },
+  {
+   "id": "catfound",
+   "window": 16,
+   "x": 75456,
+   "y": 9160,
+   "w": 1720,
+   "h": 1600,
+   "title": "치즈를 찾았다",
+   "ko": "가로등 아래에서 소녀가 새벽에 잃어버린 치즈를 드디어 찾았어요. 기둥에는 아직 전단지가 붙어 있어요.",
+   "en": "Night: under a street lamp a girl hugs 치즈 at last, the poster still on the pole.",
+   "tour": true,
+   "ko_before": "가로등 아래, 소녀가 드디어 치즈를 끌어안는다. 기둥에는 아직 전단지가 붙어 있다."
+  },
+  {
+   "id": "lastshift",
+   "window": 17,
+   "x": 77952,
+   "y": 7840,
+   "w": 1520,
+   "h": 2080,
+   "title": "새벽 근무",
+   "ko": "달빛편의점 야간 알바생은 책 위에 엎드려 잠들었어요. 밖에서는 라이더가 길가에 앉아 컵라면을 먹어요.",
+   "en": "Late night: the night-shift clerk asleep over a textbook, a rider eating cup ramen on the curb.",
+   "tour": true,
+   "ko_before": "달빛편의점의 야간 알바는 책 위에서 잠들고, 라이더는 길가에서 컵라면을 먹는다."
+  }
+ ]
+}

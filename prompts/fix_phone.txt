@@ -1,0 +1,1 @@
+Image 1 is a detail of an ink-and-light-colour scroll painting of downtown Seoul. Image 2 is the edit mask: repaint only the white area. Replace the red phone number on the building with a short fictional Hangul shop sign '한빛빌딩' in the same red lettering style, no digits. Keep everything else unchanged.

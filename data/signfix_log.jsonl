@@ -1,0 +1,41 @@
+{"cluster": 5, "crop": [9685, 1479], "touched": [8, 9], "signs": [["재막문서", "시장분식", "시장분식", true], ["바암승권", "과일가게", "과일가게", true]]}
+{"cluster": 4, "crop": [8924, 1050], "touched": [7, 8], "signs": [["병탁간", "정육점", "정육점", true], ["연겁대우제", "철물점", "철물점", true], ["맹잇강림", "꽃집", "꽃집", true], ["지가", "국밥", "국밥", true], ["떡상", "떡집", "떡집", true]]}
+{"cluster": 8, "crop": [16681, 1265], "touched": [14, 15], "signs": [["궤현승장", "노래연습장", "연습장", false], ["노래레당", "당구장", "당구장", true], ["만대국", "순대국", "순대국", true]]}
+{"cluster": 9, "crop": [17541, 1143], "touched": [15, 16], "signs": [["만다공포차", "골목포차", "골목포차", true], ["차방", "다방", "다방", true], ["등포포차", "포장마차", "포장마차", true], ["용우1인전", "국밥", "국밥\n포차1번지", false], ["동포1번지", "포차1번지", "국밥\n포차1번지", false], ["만들 과일", "과일가게", "만두\n과일가게", false], ["만질", "만두", "만두\n과일가", false]]}
+{"cluster": 3, "crop": [5817, 619], "touched": [5], "signs": [["청계천 리조", "청계천", "청계천", true], ["청기상어 리스", "청계빌딩", "청계빌딩", true], ["래미안", "청계상가", "청계상가", true]]}
+{"cluster": 7, "crop": [15933, 633], "touched": [13, 14, 15], "signs": [["남산알상잔", "남산상회", "남산상회", true], ["TOYOTA 116", "서울빌딩", "서울빌딩", true]]}
+{"cluster": 0, "crop": [684, 902], "touched": [0, 1], "signs": [["문운양업", "문구사", "운구사", false], ["기와-불", "찻집", "찻임", false]]}
+{"cluster": 1, "crop": [1761, 906], "touched": [1, 2], "signs": [["상옥목장", "떡집", "떡집", true], ["순님분공방", "방앗간", "방앗간", true]]}
+{"cluster": 2, "crop": [4363, 944], "touched": [3, 4], "signs": [["기와골방", "찻집", "찻집", true], ["순화문방", "문구사", "문구사", true]]}
+{"cluster": 6, "crop": [13946, 874], "touched": [12], "signs": [["번덕김세탁", "세탁소", "세탁소", true], ["골목슈퍼소", "골목슈퍼", "골목슈퍼", true]]}
+{"cluster": 10, "crop": [16441, 1448], "touched": [14, 15], "signs": [["깊_내연습장 (partial fix)", "노래연습장", "노래연습장", true], ["놀앤인", "분식", "분식", true]]}
+{"cluster": 11, "crop": [836, 906], "touched": [0, 1], "signs": [["찻임 (c0 near miss)", "다방", "다방", true]]}
+{"cluster": 12, "crop": [8732, 1030], "touched": [7, 8], "signs": [["만성국 (recheck)", "국수", "국수", true], ["만석간 (recheck)", "이발소", "이발소", true]]}
+{"cluster": 13, "crop": [933, 894], "touched": [0, 1], "signs": [["천도한집 (recheck)", "한약방", "한약방", true]]}
+{"cluster": 14, "crop": [9060, 1062], "touched": [7, 8], "signs": [["market recheck", "약국", "약국", true], ["market recheck", "미용실", "미용실", true], ["market recheck", "여관", "여관", true], ["market recheck", "양복점", "양품점", false], ["market recheck", "신발", "신발", true], ["market recheck", "국밥", "국밥", true], ["market recheck", "식당", "식당", true], ["market recheck", "한복", "한복", true], ["market recheck", "이불", "이름", false], ["market recheck", "잡화", "잡화", true], ["market recheck", "모자", "모자", true], ["market recheck", "건어물", "건어물", true], ["market recheck", "이발소", "이발소", true], ["market recheck", "젓갈", "젓갈", true], ["market recheck", "반찬가게", "천원가게", false], ["market recheck", "그릇", "그릇", true], ["market recheck", "떡집", "떡집", true], ["market recheck", "왕만두", "왕만두", true]]}
+{"cluster": 15, "crop": [9514, 1696], "touched": [8, 9], "signs": [["stall recheck", "어묵", "어묵", true], ["stall recheck", "김밥", "김밥", true]]}
+{"cluster": 16, "crop": [3783, 858], "touched": [3, 4], "signs": [["(illegible inner gate board)", "興禮門", "興禮門", true], ["찻집 (wrong for a palace gate)", "光化門", "光化門", true]]}
+{"cluster": 17, "crop": [3615, 1696], "touched": [2, 3, 4], "signs": [["버스 (mangled road paint)", "버스정류장", "출입금지", false], ["ㅅ ㅣ (fake road paint)", "버스전용", "보행자전용", false], ["(new, before the crosswalk)", "천천히", "천천히", true], ["(fake text on bus stop panel)", "", "", true]]}
+{"cluster": 18, "crop": [9015, 1011], "touched": [7, 8], "signs": [["번원가게 (c14 miss)", "반찬", "반찬", true], ["이틀 (c14 miss)", "이불", "이름", false], ["갈화 (c14 miss)", "잡화", "장화", false]]}
+{"cluster": 19, "crop": [5886, 435], "touched": [5], "signs": [["청계상기 (context check)", "청계상가", "청계상가", true]]}
+{"cluster": 20, "crop": [8905, 933], "touched": [7, 8], "signs": [["이름 (c18 miss)", "솜", "솜", true]]}
+{"cluster": 21, "crop": [2935, 621], "touched": [2, 3], "signs": [["(garbled hall board)", "勤政殿", "勤政殿", true]]}
+{"cluster": 22, "crop": [9093, 812], "touched": [8], "signs": [["식ㅇ (c14 tiny miss)", "밥", "밥", true]]}
+{"cluster": 23, "crop": [4695, 1531], "touched": [4], "signs": [["sweep bus", "광화문", "장화문", false], ["sweep bus", "", "", true], ["sweep bus", "", "", true], ["sweep bus", "", "", true]]}
+{"cluster": 24, "crop": [6133, 790], "touched": [5, 6], "signs": [["sweep cg", "카페", "카페", true], ["sweep cg", "약국", "약국", true], ["sweep cg", "식당", "식당", true], ["sweep cg", "학원", "학원", true], ["sweep cg", "치과", "치과", true]]}
+{"cluster": 25, "crop": [7821, 740], "touched": [6, 7], "signs": [["sweep m7a", "성동시장", "십정시장", false], ["sweep m7a", "성동빌딩", "성동빌딩", true]]}
+{"cluster": 26, "crop": [8367, 1696], "touched": [7, 8], "signs": [["sweep m7b", "", "", true], ["sweep m7b", "찐빵", "찐빵", true], ["sweep m7b", "사과", "사과", true]]}
+{"cluster": 27, "crop": [10169, 1157], "touched": [9], "signs": [["sweep m9", "성동상회", "성동상회", true]]}
+{"cluster": 28, "crop": [13041, 708], "touched": [11, 12], "signs": [["sweep h1", "약국", "약국", true], ["sweep h1", "식당", "식당", true], ["sweep h1", "세탁", "세탁", true], ["sweep h1", "철물", "철물", true]]}
+{"cluster": 29, "crop": [14713, 824], "touched": [12, 13], "signs": [["sweep h2", "복덕방", "복덕방", true], ["sweep h2", "산동네 커피", "산동네커피", true]]}
+{"cluster": 30, "crop": [17025, 1008], "touched": [14, 15, 16], "signs": [["sweep n1", "", "", true], ["sweep n1", "여관", "여관", true], ["sweep n1", "약국", "약국", true], ["sweep n1", "호프", "호프", true], ["sweep n1", "동네치킨", "동네치킨", true], ["sweep n1", "만화방", "만화방", true], ["sweep n1", "할머니떡볶이", "할머니떡볶이", true]]}
+{"cluster": 31, "crop": [16220, 1696], "touched": [14], "signs": [["sweep n2", "", "", true], ["sweep n2", "", "", true]]}
+{"cluster": 32, "crop": [18267, 1696], "touched": [16], "signs": [["sweep n3", "", "", true], ["sweep n3", "분식", "분식", true], ["sweep n3", "사주타로", "사주타로", true], ["sweep n3", "메뉴", "메뉴", true], ["sweep n3", "", "커피", false], ["sweep n3", "", "", true]]}
+{"cluster": 33, "crop": [20194, 675], "touched": [17, 18], "signs": [["sweep n4", "약국", "약국", true], ["sweep n4", "부동산", "부동산", true]]}
+{"cluster": 34, "crop": [4591, 1528], "touched": [4], "signs": [["장화문 (sweep miss)", "광화문", "광화문", true]]}
+{"cluster": 35, "crop": [7474, 1176], "touched": [6, 7], "signs": [["십정시장 (sweep miss)", "성동시장", "성동시장", true]]}
+{"cluster": 36, "crop": [775, 914], "touched": [0, 1], "signs": [["sweep 2", "기념품", "기념품", true]]}
+{"cluster": 37, "crop": [7070, 1201], "touched": [6], "signs": [["sweep 2", "청계천", "청계천", true], ["sweep 2", "약국", "약국", true]]}
+{"cluster": 38, "crop": [12440, 713], "touched": [11], "signs": [["sweep 2", "한강", "한장", false], ["sweep 2", "여의도", "야의도", false]]}
+{"cluster": 39, "crop": [12440, 713], "touched": [11], "signs": [["한장 (too small for text)", "", "", true], ["야의도 (too small for text)", "", "", true]]}
+{"cluster": 40, "crop": [2935, 621], "touched": [2, 3], "signs": [["殿政勳 (wrong first character)", "勤政殿", "勤政殿", true]]}
