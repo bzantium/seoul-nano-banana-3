@@ -12,9 +12,9 @@
 <style>
   @font-face { font-family:"ScrollUI"; src:url("vendor/fonts/ScrollUI-Regular.woff2") format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:"ScrollUI"; src:url("vendor/fonts/ScrollUI-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
-  @font-face { font-family:"NotoJPSub"; src:url("vendor/fonts/NotoSansJPSub.woff2") format("woff2"); font-weight:400 600; font-display:swap; }
+  @font-face { font-family:"NotoJPSub"; src:url("vendor/fonts/NotoSansJPSub.woff2") format("woff2"); font-weight:400 600; font-display:swap; unicode-range:U+0020-00FF,U+2000-206F,U+3000-30FF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF; }
   @font-face { font-family:"LangNames"; src:url("vendor/fonts/NotoLangNames.woff2") format("woff2"); font-display:swap; }
-  @font-face { font-family:"NotoSCSub"; src:url("vendor/fonts/NotoSansSCSub.woff2") format("woff2"); font-weight:400 600; font-display:swap; }
+  @font-face { font-family:"NotoSCSub"; src:url("vendor/fonts/NotoSansSCSub.woff2") format("woff2"); font-weight:400 600; font-display:swap; unicode-range:U+0020-00FF,U+2000-206F,U+3000-30FF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF; }
   :root { --bg:#1c1a17; --silk:#efe6d2; --seal:#b3352b; --gold:#ffd54a;
           --sb:env(safe-area-inset-bottom, 0px); --st:env(safe-area-inset-top, 0px); --sl:env(safe-area-inset-left, 0px); --sr:env(safe-area-inset-right, 0px);
           --bar:30px; --kb:0px; }
@@ -159,7 +159,7 @@
   <div class="grab"></div>
   <h2 data-i18n="title">서울의 하루</h2>
   <p data-i18n="about"></p>
-  <div class="row"><button class="tog" id="bPlay" data-i18n="play"></button><button class="tog" id="bSeams" data-i18n="seams"></button><button class="tog" id="bHome" data-i18n="home"></button><button class="tog" id="bFull" data-i18n="full"></button></div>
+  <div class="row"><button class="tog" id="bFollowCat" data-i18n="followCat"></button><button class="tog" id="bPlay" data-i18n="play" style="display:none"></button><button class="tog" id="bSeams" data-i18n="seams"></button><button class="tog" id="bHome" data-i18n="home"></button><button class="tog" id="bFull" data-i18n="full"></button></div>
   <p style="font-size:12.5px;opacity:.65" data-i18n="deskHelp"></p>
   <p class="lic"><span data-i18n="license"></span> <a href="https://github.com/bzantium/seoul-nano-banana-3" target="_blank" rel="noopener" data-i18n="source">GitHub</a></p>
   <h2 data-i18n="language">언어</h2>
@@ -169,6 +169,8 @@
 </div>
 <script src="vendor/openseadragon/openseadragon.min.js"></script>
 <script src="intro.js"></script>
+<script src="alive/alive.js?v=1208202604"></script>
+<script src="alive/menu.js?v=1208202415"></script>
 <script>
 (async function () {
   // ---------- opening: rolled scroll that unrolls over the live viewer (once per session; ?intro=1 replays) ----------
@@ -230,6 +232,7 @@
     s.textContent = "tiles/scroll.dzi not found: build the tiles with scripts/build.py, or serve the gh-pages branch.";
     p.append(document.createElement("br"), s); document.body.appendChild(p);
   });
+  window.__viewer = v;
   const R = (x, y, w, h) => v.viewport.imageToViewportRectangle(x, y, w, h);
   const barH = () => $("bar").getBoundingClientRect().height;
 
@@ -377,6 +380,7 @@
   }
   function show(i) {
     stopPlay(); closeSheet();
+    if (window.SeoulAlive?.dayFromStory?.(S[Math.max(0, Math.min(S.length - 1, i))].id)) return;   // alive: the stories live in Cheese's day
     if (i < 0 || i >= S.length) { if (si >= 0) { nudge(i < 0 ? -1 : 1); return; } i = Math.max(0, Math.min(S.length - 1, i)); }
     const was = si; si = i;
     renderCap(was >= 0 && was !== si);
@@ -445,6 +449,7 @@
   };
   // ---------- desktop: fullscreen, keyboard, wheel vs trackpad, dot tooltips ----------
   function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+  window.SeoulAliveUI && window.SeoulAliveUI({ $, closeSheet, hideStory, stopPlay, stopFly, T: () => T });
   $("fs").onclick = toggleFull; $("bFull").onclick = () => { closeSheet(); toggleFull(); };
   function panBy(fx, fy) { stopFly(); const b = v.viewport.getBounds(); v.viewport.panBy(new OpenSeadragon.Point(b.width * fx, b.height * fy)); v.viewport.applyConstraints(); }
   addEventListener("keydown", e => {
