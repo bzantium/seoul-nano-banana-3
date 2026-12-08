@@ -862,7 +862,7 @@ try {
       const r = { violations: bad.length, first: bad.slice(0, 20), errors: errs.slice(0, 20) };
       console.log(JSON.stringify(r, null, 1)); writeFileSync(`${outdir}/onecat.json`, JSON.stringify(r, null, 1));
     } else if (preset === "secrets" || preset === "secrets-desk") {
-      // Each secret: hidden at the default and story zoom, revealed close up, counted as found after it stays in view.
+      // Each secret: hidden at the default and story zoom, revealed close up, collected by a tap (zooming only reveals).
       // Then the boat, then the album. Writes secrets.json (found order, errors, visibility per zoom).
       const errs = []; await send("Runtime.enable");
       ws.addEventListener("message", m => { const d = JSON.parse(m.data); if (d.method === "Runtime.exceptionThrown") errs.push(d.params.exceptionDetails.text + " " + (d.params.exceptionDetails.exception?.description || "").slice(0, 300));
