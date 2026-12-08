@@ -72,7 +72,7 @@
  "followStop": "轻点画面即可停止",
  "huntChip": "隐藏的传说",
  "huntTitle": "韩国民间故事图鉴",
- "huntIntro": "这幅画里藏着10个韩国民间故事，放大来找找看",
+ "huntIntro": "这幅画里藏着10个韩国民间传说。放大寻找，看到了就点一下",
  "huntFound": "发现传说！",
  "huntHint": "再多一点提示",
  "huntWarm": "靠近时计数会发光",
@@ -183,7 +183,7 @@
  "entryDaySub": "和小猫芝士一起走过首尔的一天",
  "entryHunt": "寻找隐藏的传说",
  "entryHuntSub": "鬼怪、九尾狐和山神正藏在某处",
- "huntHow": "把画面放大，它们就会现身。放到最大或点一下就算找到",
+ "huntHow": "把画面放大，它们就会现身。看到了就点一下",
  "panelDismiss": "我先随便看看",
  "menuIntro": "关于这幅画",
  "huntTeach": "放大，古老的传说就会出现。看到了就点一下",
@@ -253,5 +253,6 @@
  "huntOn": "重新显示寻找传说",
  "huntRestart": "从头重新寻找",
  "huntRestartQ": "要清除所有已找到的传说，从头重新寻找吗？",
- "panelFull": "全屏观看效果更好"
+ "panelFull": "全屏观看效果更好",
+ "huntTap": "点一下找到"
 }

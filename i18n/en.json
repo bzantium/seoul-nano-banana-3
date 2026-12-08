@@ -72,7 +72,7 @@
  "followStop": "Tap to stop",
  "huntChip": "Folk tales",
  "huntTitle": "Korean folk tale album",
- "huntIntro": "Ten Korean folk tales hide in this painting. Zoom in to find them",
+ "huntIntro": "Ten Korean folk tales hide in this painting. Zoom in, and tap one when you see it",
  "huntFound": "A tale found!",
  "huntHint": "More of a hint",
  "huntWarm": "The counter glows when you are close",
@@ -183,7 +183,7 @@
  "entryDaySub": "Walk through a day in Seoul with Cheese the cat",
  "entryHunt": "Find the hidden folk tales",
  "entryHuntSub": "A dokkaebi, a nine-tailed fox and a mountain spirit are hiding somewhere",
- "huntHow": "Zoom in close on a scene and they'll show themselves. Zoom all the way in, or tap one, to collect it",
+ "huntHow": "Zoom in close on a scene and they'll show themselves. Tap one to collect it",
  "panelDismiss": "I'll just look around",
  "menuIntro": "About this painting",
  "huntTeach": "Zoom in and the old tales appear. Tap one when you see it",
@@ -253,5 +253,6 @@
  "huntOn": "Show the hunt again",
  "huntRestart": "Start the hunt over",
  "huntRestartQ": "Clear every folk tale you found and start the hunt over?",
- "panelFull": "Best in full screen"
+ "panelFull": "Best in full screen",
+ "huntTap": "Tap to find"
 }
