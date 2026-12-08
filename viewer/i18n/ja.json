@@ -183,10 +183,10 @@
  "entryDaySub": "猫のチーズと一緒にソウルの一日を歩きます",
  "entryHunt": "隠れた昔話を探す",
  "entryHuntSub": "トッケビ、九尾の狐、山の神がどこかに隠れています",
- "huntHow": "場面を大きく拡大すると姿を現します",
+ "huntHow": "場面を大きく拡大すると姿を現します。さらに拡大するか、タップして見つけてね",
  "panelDismiss": "自由に見てみる",
  "menuIntro": "この絵について",
- "huntTeach": "拡大すると昔話が現れます",
+ "huntTeach": "拡大すると昔話が現れます。見えたらタップしてね",
  "pinchCoach": "2本の指で広げて拡大します",
  "resetProgress": "進行状況をリセット",
  "resetConfirm": "チーズの一日と昔話の記録を消しますか？",
@@ -252,5 +252,7 @@
  "menuHuntHidden": "非表示",
  "huntOn": "昔話さがしを再表示",
  "huntRestart": "最初から探し直す",
- "huntRestartQ": "見つけた昔話をすべて消して、最初から探し直しますか？"
+ "huntRestartQ": "見つけた昔話をすべて消して、最初から探し直しますか？",
+ "huntShowMe": "すぐに見せて",
+ "panelFull": "全画面で見るのがおすすめ"
 }
