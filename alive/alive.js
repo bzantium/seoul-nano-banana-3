@@ -1639,12 +1639,14 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
             const tier = hintT[id] || 1;
             if (tier >= 2) add("rg", T(`sec_${id}_r`));
             if (tier >= 3) add("rg", T("huntWarm"));
-            // owner 12/09: one button at a time; "take me nearby" turns into "show me" (fly right onto it, counted as found)
-            if (tier >= 4) { const sm = document.createElement("button"); sm.className = "hb"; sm.type = "button"; sm.textContent = T("huntShowMe");
-              sm.onclick = () => { close(); flyTo(id); }; el.appendChild(sm); }
-            else if (tier >= 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntNear");
-              b.onclick = () => { hintT[id] = 4; saveHints(); close(); const bx = Alive.secretBox(id), h = Math.min(10880, Math.max(innerHeight / 0.3, 2600)); const c = { cx: bx.x + bx.w / 2 + (Math.random() - 0.5) * h * 0.3, cy: clamp(bx.y + bx.h / 2, h / 2, 10880 - h / 2), h };
-                flyCamTo(c, 2.4); };
+            // owner 12/09: one button. It flies onto the tale and stops where it shimmers into view (reveal about 0.7):
+            // past the tap threshold (0.6), short of the auto-find one (0.8), the same on every screen; one tap or a little
+            // more zoom collects it
+            if (tier >= 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntNear");
+              b.onclick = () => { close(); Alive.revealBand && Alive.revealBand();
+                let lo = REVEAL[0], hi = REVEAL[1]; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (smooth(REVEAL[0], REVEAL[1], m) < 0.7) lo = m; else hi = m; }
+                const bx = Alive.secretBox(id), h = Math.min(10880, innerHeight / lo);
+                flyCamTo({ cx: bx.x + bx.w / 2, cy: clamp(bx.y + bx.h / 2, h / 2, 10880 - h / 2), h }, 2.4); };
               el.appendChild(b); }
             if (tier < 3) { const b = document.createElement("button"); b.className = "hb"; b.type = "button"; b.textContent = T("huntHint");
               b.onclick = () => { hintT[id] = tier + 1; if (hintT[id] >= 3) hunt.warm[id] = true; saveHints(); render(); }; el.appendChild(b); }
