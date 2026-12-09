@@ -78,7 +78,7 @@
   function start() {
     if (unlocked) return;
     try { ctx = new AC(); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = on ? 1 : 0; master.connect(ctx.destination);
+    ctx.onstatechange = paint; master = ctx.createGain(); master.gain.value = on ? 1 : 0; master.connect(ctx.destination);
     unlocked = true; ctx.resume && ctx.resume();
     for (let i = 0; i < 2; i++) P.push(player());
     const first = target(); cur = null; P[0].name = first; P[0].el.src = url(first);       // the first loop starts in the gesture itself
@@ -91,6 +91,7 @@
   function setOn(v) {
     on = v; LS.set("seoulSound", v ? "on" : "off");
     if (v && !unlocked) start();
+    setTimeout(paint, 400);
     if (ctx) { ramp(master.gain, v ? 1 : 0, 0.4); if (v) { ctx.resume && ctx.resume(); const a = active(); if (a) a.el.play().catch(() => {}); } else setTimeout(() => { if (!on) for (const p of P) p.el.pause(); }, 450); }
     paint();
   }
@@ -99,10 +100,20 @@
     if (document.hidden) { for (const p of P) p.el.pause(); ctx.suspend && ctx.suspend(); }
     else if (on) { ctx.resume && ctx.resume(); const a = active(); if (a) a.el.play().catch(() => {}); }
   });
-  // the first tap or key anywhere starts sound (if it is on)
-  const first = e => { if (e.target && e.target.closest && e.target.closest("#sound")) return;   // the button handles its own tap
-    removeEventListener("pointerdown", first, true); removeEventListener("keydown", first, true); if (on) start(); };
-  addEventListener("pointerdown", first, true); addEventListener("keydown", first, true);
+  // Sound starts at a tap or key. A touch counts as a user gesture only when the finger lifts (pointerup, touchend,
+  // click), not when it lands, so listen for those too; and keep listening until sound really plays, since a drag
+  // that turned into a pan may not count either.
+  const running = () => !!(ctx && ctx.state === "running" && active() && !active().el.paused);
+  function kick() {
+    if (!on) return;
+    if (!unlocked) start();
+    else { ctx.resume && ctx.resume(); const a = active(); if (a && a.el.paused) a.el.play().catch(() => {}); }
+    setTimeout(settle, 400);
+  }
+  const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  function settle() { paint(); if (running()) for (const g of GESTURES) removeEventListener(g, gesture, true); }
+  const gesture = e => { if (e.target && e.target.closest && e.target.closest("#sound")) return; kick(); };   // the button handles its own tap
+  for (const g of GESTURES) addEventListener(g, gesture, true);
 
   // the button: under the menu button, hidden during the unroll like the other corner buttons
   const css = document.createElement("style");
@@ -117,9 +128,9 @@ background:rgba(28,26,23,.55);color:#efe6d2;display:grid;place-items:center;curs
     off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
   };
   function paint() {   // before the first tap nothing plays yet: the button offers to turn sound on
-    const live = on && unlocked; b.innerHTML = live ? ICON.on : ICON.off; const t = live ? L().on : L().off;
+    const live = on && running(); b.innerHTML = live ? ICON.on : ICON.off; const t = live ? L().on : L().off;
     b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", live ? "true" : "false"); }
-  b.onclick = e => { e.stopPropagation(); if (on && !unlocked) { start(); return; } setOn(!on); };
+  b.onclick = e => { e.stopPropagation(); if (on && !running()) { kick(); return; } setOn(!on); };   // on but silent: this tap starts it
   document.body.appendChild(b); paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
