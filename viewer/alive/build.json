@@ -1,6 +1,6 @@
 {
- "built_utc": "2026-12-09T06:01:40Z",
- "commit": "8e9758e",
+ "built_utc": "2026-12-09T07:11:25Z",
+ "commit": "d187206",
  "hunt_default": true,
  "version": "1208203430",
  "tiles": "expects tiles/scroll.dzi and tiles/scroll_files/ from the base build (not bundled)",
