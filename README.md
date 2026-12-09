@@ -10,7 +10,7 @@ model. This repo holds the pipeline, the life layer, the checks behind both and 
 blog post](https://bzantium.github.io/posts/seoul-nano-banana-3/). It is a demo and an artwork, not a
 library.
 
-**Open the scroll: https://bzantium.github.io/seoul-nano-banana-3/**
+**Open the scroll: https://bzantium.github.io/demos/seoul-nano-banana-3/**
 
 ![The whole scroll, left to right: misty dawn over a hanok village, the palace, a rainy market, the river at noon, sunset and a neon night](docs/figures/overview.jpg)
 
