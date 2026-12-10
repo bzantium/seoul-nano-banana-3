@@ -255,5 +255,8 @@
  "huntRestartQ": "¿Borrar todas las leyendas encontradas y empezar la búsqueda de nuevo?",
  "panelFull": "Mejor a pantalla completa",
  "huntTap": "Toca para encontrar",
- "menuSeams": "Uniones"
+ "menuSeams": "Uniones",
+ "panelSoundOn": "Activar música",
+ "panelSoundOff": "Silenciar música",
+ "cancel": "Cancelar"
 }

@@ -194,7 +194,10 @@
   "sec_gumiho_r": "밤 다리 위의 지하철",
   "panelFull": "전체 화면으로 보면 더 좋아요",
   "huntTap": "눌러서 찾기",
-  "menuSeams": "이음새"
+  "menuSeams": "이음새",
+  "panelSoundOn": "배경음악 켜기",
+  "panelSoundOff": "배경음악 끄기",
+  "cancel": "취소"
  },
  "en": {
   "life": "Life",
@@ -391,7 +394,10 @@
   "sec_gumiho_r": "The subway on the night bridge",
   "panelFull": "Best in full screen",
   "huntTap": "Tap to find",
-  "menuSeams": "Seams"
+  "menuSeams": "Seams",
+  "panelSoundOn": "Turn music on",
+  "panelSoundOff": "Turn music off",
+  "cancel": "Cancel"
  },
  "ja": {
   "life": "動き",
@@ -588,7 +594,10 @@
   "sec_gumiho_r": "夜の橋の上の地下鉄",
   "panelFull": "全画面で見るのがおすすめ",
   "huntTap": "タップで見つける",
-  "menuSeams": "つなぎ目"
+  "menuSeams": "つなぎ目",
+  "panelSoundOn": "音楽をオンにする",
+  "panelSoundOff": "音楽をオフにする",
+  "cancel": "キャンセル"
  },
  "zh-Hans": {
   "life": "动起来",
@@ -785,7 +794,10 @@
   "sec_gumiho_r": "夜晚桥上的地铁",
   "panelFull": "全屏观看效果更好",
   "huntTap": "点一下找到",
-  "menuSeams": "接缝"
+  "menuSeams": "接缝",
+  "panelSoundOn": "打开背景音乐",
+  "panelSoundOff": "关闭背景音乐",
+  "cancel": "取消"
  },
  "es": {
   "life": "Vida",
@@ -982,6 +994,9 @@
   "sec_gumiho_r": "El metro sobre el puente de noche",
   "panelFull": "Mejor a pantalla completa",
   "huntTap": "Toca para encontrar",
-  "menuSeams": "Uniones"
+  "menuSeams": "Uniones",
+  "panelSoundOn": "Activar música",
+  "panelSoundOff": "Silenciar música",
+  "cancel": "Cancelar"
  }
 }

@@ -255,5 +255,8 @@
  "huntRestartQ": "見つけた昔話をすべて消して、最初から探し直しますか？",
  "panelFull": "全画面で見るのがおすすめ",
  "huntTap": "タップで見つける",
- "menuSeams": "つなぎ目"
+ "menuSeams": "つなぎ目",
+ "panelSoundOn": "音楽をオンにする",
+ "panelSoundOff": "音楽をオフにする",
+ "cancel": "キャンセル"
 }

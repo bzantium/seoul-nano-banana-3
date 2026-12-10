@@ -255,5 +255,8 @@
  "huntRestartQ": "Clear every folk tale you found and start the hunt over?",
  "panelFull": "Best in full screen",
  "huntTap": "Tap to find",
- "menuSeams": "Seams"
+ "menuSeams": "Seams",
+ "panelSoundOn": "Turn music on",
+ "panelSoundOff": "Turn music off",
+ "cancel": "Cancel"
 }

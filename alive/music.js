@@ -1,12 +1,13 @@
-// Music: a background loop per time of day (dawn, day, evening, night, by where the view is on the scroll),
-// Cheese's theme while her day plays, and a short sting for each folk tale found (the loop dips under it).
-// Made with Lyria. Sound starts at the visitor's first tap or key (browsers block sound before that) and is
-// remembered as on or off. A round button under the menu button switches it. Self-contained: own strings
-// and styles; files under alive/music/.
+// Music: one cheerful piece that walks through the day (sunrise, busy day, golden evening, cozy night) and repeats,
+// Cheese's theme while her day plays, a short sting for each folk tale found (the music dips under it), and a cue as
+// the scroll opens. Made with Lyria. The piece starts at the part for the time of day in view and then plays straight
+// through; moving the view never restarts or jumps it. Sound starts at the visitor's first tap or key (browsers block
+// sound before that) and is remembered as on or off. A button under the menu button switches it. Self-contained: own
+// strings and styles; files under alive/music/.
 (() => {
   const S = {
-    ko: { on: "소리 끄기", off: "소리 켜기" }, en: { on: "Sound off", off: "Sound on" },
-    ja: { on: "音を消す", off: "音を出す" }, "zh-Hans": { on: "关闭声音", off: "打开声音" }, es: { on: "Silenciar", off: "Activar sonido" },
+    ko: { on: "음소거", off: "소리 켜기", tap: "탭해서 두루마리 펼치기", isOn: "소리 켜짐", isOff: "소리 꺼짐" }, en: { on: "Mute", off: "Sound on", tap: "Tap to unroll the scroll", isOn: "Sound on", isOff: "Sound off" },
+    ja: { on: "ミュート", off: "音を出す", tap: "タップして巻物を広げる", isOn: "音あり", isOff: "音なし" }, "zh-Hans": { on: "静音", off: "打开声音", tap: "点击展开画卷", isOn: "声音开", isOff: "声音关" }, es: { on: "Silenciar", off: "Activar sonido", tap: "Toca para desenrollar el pergamino", isOn: "Sonido activado", isOff: "Sonido desactivado" },
   };
   const L = () => { const l = document.documentElement.lang || "ko"; return S[l] || S[l.split("-")[0]] || S.en; };
   const q = new URLSearchParams(location.search);
@@ -19,42 +20,49 @@
 
   let ctx = null, master = null, unlocked = false;
   let on = LS.get("seoulSound") !== "off";            // default on, after the first tap
-  // Two players take turns: the one fading in gets the new file. Both are started inside the first tap, since
-  // browsers (iOS above all) only let an audio element play later if it first played during a user gesture.
+  // Two players take turns: the one fading in gets the new file or the new place in the piece. Both are started
+  // inside the first tap, since browsers (iOS above all) only let an audio element play later if it first played
+  // during a user gesture.
+  const SEC = { dawn: 0, day: 30, evening: 62, night: 97 };      // where each time of day starts in day.mp3 (s)
   const P = [];                                       // { el, gain, name }
-  let cur = null, want = null, wantSince = 0, duckUntil = 0;
-  const url = name => `alive/music/${name === "cheese" ? name : "bgm_" + name}.mp3`;
+  let act = null, cur = null, duckUntil = 0;
+  const url = name => `alive/music/${name}.mp3`;
   const SILENT = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";   // 50 ms of silence
   function player() {
     const el = new Audio(); el.loop = true; el.preload = "auto"; el.crossOrigin = "anonymous";
     const gain = ctx.createGain(); gain.gain.value = 0; ctx.createMediaElementSource(el).connect(gain).connect(master);
     return { el, gain, name: null };
   }
-  const active = () => P.find(p => p.name === cur);
+  const active = () => act;
   function ramp(g, v, s) { const t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + s); }
-  function switchTo(name) {
-    if (cur === name || !P.length) return;
-    const old = active(), n = P.find(p => p !== old) || P[0]; cur = name;
-    if (old) { ramp(old.gain.gain, 0, FADE); setTimeout(() => { if (old.name !== cur) old.el.pause(); }, FADE * 1000 + 100); }
+  function seek(el, t) { if (el.readyState >= 1) el.currentTime = t; else el.addEventListener("loadedmetadata", () => { el.currentTime = t; }, { once: true }); }
+  // fade the playing part out and the given file, from t seconds, in on the other player
+  function playAt(name, t, fade = FADE) {
+    if (!P.length) return;
+    const old = act, n = P.find(p => p !== old) || P[0];
+    if (old) { ramp(old.gain.gain, 0, fade); setTimeout(() => { if (old !== act) old.el.pause(); }, fade * 1000 + 100); }
     if (n.name !== name) { n.name = name; n.el.src = url(name); }
-    n.el.play().catch(() => {});
-    ramp(n.gain.gain, duckUntil > performance.now() ? LOOP_GAIN * DUCK : LOOP_GAIN, FADE);
+    seek(n.el, t); n.el.play().catch(() => {});
+    ramp(n.gain.gain, duckUntil > performance.now() ? LOOP_GAIN * DUCK : LOOP_GAIN, fade);
+    act = n; cur = name;
   }
 
-  // which loop the view calls for: Cheese's theme during her day, otherwise the time of day under the view's centre
-  function target() {
+  // the time of day under the view's centre, and which part of the piece is playing
+  function zone() {
     const A = window.SeoulAlive;
-    if (A && A.tour && A.tour.name === "day") return "cheese";
     let x = 0; try { x = A && A.curCam ? A.curCam().cx : 0; } catch (e) {}
     const f = x / W; for (const [z, n] of ZONES) if (f < z) return n;
     return "night";
   }
+  const partAt = t => t >= SEC.night ? "night" : t >= SEC.evening ? "evening" : t >= SEC.day ? "day" : "dawn";
+  const cheese = () => { const A = window.SeoulAlive; return !!(A && A.tour && A.tour.name === "day"); };
+  // The day's piece plays straight through and repeats; moving the view never moves the music (owner 12/10). Cheese's
+  // theme takes over during her day, and the piece then picks up where it left off.
+  let dayPos = 0;
   function tick() {
-    if (unlocked && on && !document.hidden) {
-      const t = target(), now = performance.now();
-      if (t !== want) { want = t; wantSince = now; }
-      // a new time of day takes over after the view has stayed in it a moment (no flapping at a boundary)
-      if (want !== cur && (cur === null || want === "cheese" || cur === "cheese" || now - wantSince > 1500)) switchTo(want);
+    if (unlocked && on && !document.hidden && act) {
+      if (cheese()) { if (cur !== "cheese") { if (cur === "day") dayPos = act.el.currentTime; playAt("cheese", 0); } }
+      else if (cur !== "day") playAt("day", dayPos);
     }
     setTimeout(tick, 500);
   }
@@ -75,15 +83,18 @@
     } catch (e) {}
   }
 
-  function start() {
+  function start(delay = 0) {
     if (unlocked) return;
     try { ctx = new AC(); } catch (e) { return; }
     ctx.onstatechange = paint; master = ctx.createGain(); master.gain.value = on ? 1 : 0; master.connect(ctx.destination);
     unlocked = true; ctx.resume && ctx.resume();
     for (let i = 0; i < 2; i++) P.push(player());
-    const first = target(); cur = null; P[0].name = first; P[0].el.src = url(first);       // the first loop starts in the gesture itself
+    // the first part starts in the gesture itself: Cheese's theme if her day is on, else the time of day in view
+    const z = zone(), ch = cheese(); P[0].name = ch ? "cheese" : "day"; P[0].el.src = url(P[0].name); seek(P[0].el, ch ? 0 : SEC[z]);
     P[0].el.play().catch(() => {}); P[1].el.src = SILENT; P[1].el.play().then(() => P[1].el.pause()).catch(() => {});
-    cur = first; want = first; ramp(P[0].gain.gain, LOOP_GAIN, FADE);
+    act = P[0]; cur = P[0].name;
+    if (delay) { const g = P[0].gain.gain, t = ctx.currentTime; g.setValueAtTime(0, t); g.setValueAtTime(0, t + delay); g.linearRampToValueAtTime(LOOP_GAIN, t + delay + FADE); }
+    else ramp(P[0].gain.gain, LOOP_GAIN, FADE);
     // iOS keeps a context silent until a sound starts inside the gesture: a one-sample buffer does it
     try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch (e) {}
     paint();
@@ -112,13 +123,16 @@
   }
   const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
   function settle() { paint(); if (running()) for (const g of GESTURES) removeEventListener(g, gesture, true); }
-  const gesture = e => { if (e.target && e.target.closest && e.target.closest("#sound")) return; kick(); };   // the button handles its own tap
+  const gesture = e => { const t = e.target;
+    if (t && t.closest && (t.closest("#sound") || t.closest("#startPanel .snd") || t.closest("#introLangs"))) return;   // the opening's languages don't start sound   // these buttons handle their own tap
+    if (document.getElementById("intro") && !unlocked) return;   // during the opening, only the roll's own tap starts sound (SeoulMusic.begin)
+    kick(); };
   for (const g of GESTURES) addEventListener(g, gesture, true);
 
   // the button: under the menu button, hidden during the unroll like the other corner buttons
   const css = document.createElement("style");
-  css.textContent = `#sound{position:fixed;top:calc(62px + var(--st,0px));right:calc(10px + var(--sr,0px));z-index:8;width:44px;height:44px;border-radius:50%;border:0;padding:0;
-background:rgba(28,26,23,.55);color:#efe6d2;display:grid;place-items:center;cursor:pointer;transition:opacity .5s}
+  css.textContent = `#sound{position:fixed;top:calc(62px + var(--st,0px));right:calc(10px + var(--sr,0px));z-index:8;height:44px;border-radius:22px;border:0;padding:0 14px 0 12px;gap:6px;font:500 14px "ScrollUI","NotoJPSub","NotoSCSub",system-ui,sans-serif;white-space:nowrap;
+background:rgba(28,26,23,.55);color:#efe6d2;display:flex;align-items:center;cursor:pointer;transition:opacity .5s}
 #sound svg{width:20px;height:20px} body.intro #sound{opacity:0!important;pointer-events:none}
 #sound:focus-visible{outline:2px solid #ffd54a;outline-offset:2px}`;
   document.head.appendChild(css);
@@ -128,8 +142,9 @@ background:rgba(28,26,23,.55);color:#efe6d2;display:grid;place-items:center;curs
     off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
   };
   function paint() {   // before the first tap nothing plays yet: the button offers to turn sound on
-    const live = on && running(); b.innerHTML = live ? ICON.on : ICON.off; const t = live ? L().on : L().off;
-    b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", live ? "true" : "false"); }
+    const live = on && running(); const t = live ? L().on : L().off; b.innerHTML = (live ? ICON.on : ICON.off) + "<span></span>"; b.lastChild.textContent = t;   // owner 12/10: the word beside the icon
+    b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", live ? "true" : "false");
+    dispatchEvent(new Event("seoulsound")); }   // the start panel's music row follows
   b.onclick = e => { e.stopPropagation(); if (on && !running()) { kick(); return; } setOn(!on); };   // on but silent: this tap starts it
   document.body.appendChild(b); paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -141,7 +156,35 @@ background:rgba(28,26,23,.55);color:#efe6d2;display:grid;place-items:center;curs
     const orig = h.onFound; h.onFound = (id, x, y) => { orig(id, x, y); sting(id); };
   })();
   tick();
-  window.SeoulMusic = { setOn, get on() { return on; }, get playing() { return cur; },
+  // ---------- the opening cue (Lyria): a gayageum sweep up as the roll opens; fetched while the roll waits ----------
+  let cueBytes = null, cueBuf = null;
+  const fetchCue = () => cueBytes || (cueBytes = fetch("alive/music/unroll.mp3").then(r => r.arrayBuffer()).catch(() => null));
+  async function playCue() {
+    const t0 = performance.now();
+    try {
+      if (!cueBuf) { const b = await fetchCue(); if (!b) return; cueBuf = await new Promise((ok, no) => ctx.decodeAudioData(b.slice(0), ok, no)); }
+      if (performance.now() - t0 > 1500) return;           // too late to match the unroll: skip it
+      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = cueBuf; g.gain.value = STING_GAIN; s.connect(g).connect(master); s.start();
+    } catch (e) {}
+  }
+
+  window.SeoulMusic = {
+    wantsIntro: () => { const w = on && !unlocked; if (w) fetchCue(); return w; },
+    tapLabel: () => L().tap,
+    // the opening's own switch (owner 12/10: sound must not surprise anyone): it only sets the choice; sound starts
+    // with the roll's tap, and only if the choice is on
+    introToggle() {
+      const t = document.createElement("button"); t.type = "button"; t.id = "introSound";
+      t.style.cssText = "display:flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 13px;border-radius:22px;border:1px solid rgba(246,239,225,.3);background:rgba(246,239,225,.08);color:#f6efe1;font:500 14px 'ScrollUI','NotoJPSub','NotoSCSub',system-ui,sans-serif;cursor:pointer;white-space:nowrap";
+      const draw = () => { t.innerHTML = (on ? ICON.on : ICON.off) + "<span></span>"; t.lastChild.textContent = on ? L().isOn : L().isOff;
+        t.querySelector("svg").style.cssText = "width:19px;height:19px"; t.setAttribute("aria-pressed", on ? "true" : "false"); };
+      t.onclick = e => { e.stopPropagation(); on = !on; LS.set("seoulSound", on ? "on" : "off"); draw(); paint(); };
+      new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      draw(); return t;
+    },
+    // in the opening tap: sound on, the cue plays as the roll opens, the day's music fades in behind it
+    begin() { if (!on) return; start(1.2); if (ctx) playCue(); },
+    unroll() {}, setOn, get on() { return on; }, get playing() { return cur; }, get part() { return act && cur === "day" ? partAt(act.el.currentTime) : null; },
     get time() { const l = active(); return l ? +l.el.currentTime.toFixed(1) : null; }, get paused() { const l = active(); return l ? l.el.paused : null; },
     get gain() { const l = active(); return l ? +l.gain.gain.value.toFixed(2) : null; } };
 })();

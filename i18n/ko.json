@@ -255,5 +255,8 @@
  "huntRestartQ": "찾은 설화를 모두 지우고 처음부터 다시 찾을까요?",
  "panelFull": "전체 화면으로 보면 더 좋아요",
  "huntTap": "눌러서 찾기",
- "menuSeams": "이음새"
+ "menuSeams": "이음새",
+ "panelSoundOn": "배경음악 켜기",
+ "panelSoundOff": "배경음악 끄기",
+ "cancel": "취소"
 }

@@ -2,7 +2,10 @@
 // The roll, wrapper and tie are painted sprites (Nano Banana 3, native alpha; viewer/intro/*.webp, made by
 // scripts/sprites.py + scripts/sprite_assets.py). The painting revealed behind the roll IS the OpenSeadragon canvas at
 // the opening view (tiles pre-warmed while the roll waits), so the hand-off needs no texture swap.
-// SeoulIntro.run({ paintH, isReady, paused, onDone }); window.__introSeek(t) renders time t (tests, clip export).
+// SeoulIntro.run({ paintH, isReady, paused, onDone, hold, holdLabel, holdBottom, onStart, onUnroll }): with hold() true the tied roll
+// waits for a tap (so sound may start: browsers allow it only inside a gesture), onStart runs in that tap, onUnroll
+// when the roll starts to move.
+// window.__introSeek(t) renders time t (tests, clip export).
 (function () {
   const BG = "#1c1a17", SRC = (document.currentScript && document.currentScript.src) || location.href;
   // sprite geometry from scripts/sprite_assets.py (px in the WebP files)
@@ -57,8 +60,8 @@
     function draw(t) {                        // t in seconds since the start
       lastT = t; g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const ph = o.paintH(), d0 = Math.max(46, Math.min(104, W * .15)), d1 = d0 * .62, capS = d0 / G.open.body;
-      // the closed roll sits a little smaller in the middle; it grows to the painting's full height as it moves to the left edge
-      const k = t < T_TIE ? .8 : t < T_TIE + T_SLIDE ? .8 + .2 * inOut((t - T_TIE) / T_SLIDE) : 1;
+      // the closed roll sits smaller in the middle; it grows to the painting's full height as it moves to the left edge
+      const k = t < T_TIE ? .64 : t < T_TIE + T_SLIDE ? .64 + .36 * inOut((t - T_TIE) / T_SLIDE) : 1;   // .64 leaves room for the language row above
       const top = ph / 2 * (1 - k), bot = ph / 2 * (1 + k);
       let x, d = d0, reveal = 0, wrap = 1, p = 0;
       if (t < T_TIE) x = W / 2;
@@ -87,22 +90,77 @@
     let t0 = 0, raf = 0, done = false, started = false, ft = [], last = 0;
     window.__introFT = ft;
     function finish(fast) {
-      if (done) return; done = true; cancelAnimationFrame(raf);
+      if (done) return; done = true; cancelAnimationFrame(raf); cancelAnimationFrame(hraf); holding = false;
+      for (const r of [langRow, bottomEl]) if (r) r.remove();       // the waiting screen's rows go with it, whatever ended the opening
       cv.style.transition = `opacity ${fast ? .25 : .35}s`; cv.style.opacity = "0";
       setTimeout(() => cv.remove(), 400); o.onDone();
+    }
+    // waiting for the tap: the tied roll and a pulsing label under it
+    let holding = false, hraf = 0, holdFont = "";
+    function holdFrame(now) {
+      draw(0);
+      const W = cv.width / dpr, H = cv.height / dpr, a = .55 + .45 * Math.sin(now / 1000 * 2.4);
+      const txt = (o.holdLabel && o.holdLabel()) || "", l = document.documentElement.lang;
+      // the page's own web fonts (subsets that carry this label), then the system's
+      const fam = (l === "ja" ? '"NotoJPSub","ScrollUI","NotoSCSub"' : l === "zh-Hans" ? '"NotoSCSub","ScrollUI","NotoJPSub"' : '"ScrollUI","NotoJPSub","NotoSCSub"') + ",system-ui,-apple-system,sans-serif";
+      const font = "600 17px " + fam;
+      if (document.fonts && txt && holdFont !== font + txt) { holdFont = font + txt; document.fonts.load(font, txt).catch(() => {}); }
+      g.save(); g.font = font; g.textAlign = "center";
+      g.fillStyle = `rgba(246,239,225,${.35 + .65 * a})`; g.fillText(txt, W / 2, Math.min(H - (bottomEl ? 86 : 40), H * .5 + o.paintH() * .45 + 4)); g.restore();
+      hraf = requestAnimationFrame(holdFrame);
+    }
+    // while the roll waits, the languages along the top: the one in use is marked; picking one only switches the
+    // language (the roll still opens on its own tap). Built from a fixed list, not the menu, which may not exist yet.
+    const LANGS = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-Hans", "简体中文"], ["es", "Español"]];
+    let langRow = null, bottomEl = null;
+    // and anything the page puts at the bottom while the roll waits (the sound switch, alive/music.js)
+    function showBottom() {
+      const el = o.holdBottom && o.holdBottom(); if (!el) return;
+      bottomEl = document.createElement("div"); bottomEl.id = "introBottom";
+      bottomEl.style.cssText = "position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:21;display:flex;justify-content:center;transition:opacity .3s";
+      bottomEl.appendChild(el); document.body.appendChild(bottomEl);
+    }
+    function setLang(l) {
+      const m = [...document.querySelectorAll("#langs .tog")].find(x => x.lang === l);
+      if (m) m.click(); else if (window.__langEarly) window.__langEarly(l);    // the menu's button also saves the choice
+    }
+    function showLangs() {
+      langRow = document.createElement("div"); langRow.id = "introLangs"; langRow.setAttribute("role", "group");
+      langRow.style.cssText = "position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));z-index:21;display:flex;flex-wrap:nowrap;justify-content:safe center;gap:5px;padding:0 8px;overflow-x:auto;scrollbar-width:none;transition:opacity .3s";
+      const paint = () => { const cur = document.documentElement.lang;
+        for (const b of langRow.children) { const on = b.lang === cur; b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.style.background = on ? "rgba(246,239,225,.92)" : "rgba(246,239,225,.08)"; b.style.color = on ? "#1c1a17" : "#f6efe1"; } };
+      for (const [l, name] of LANGS) {
+        const b = document.createElement("button"); b.type = "button"; b.lang = l; b.textContent = name;
+        b.style.cssText = "flex:none;font:500 13px 'ScrollUI','LangNames',system-ui,sans-serif;padding:7px 10px;min-height:40px;border-radius:999px;border:1px solid rgba(246,239,225,.3);cursor:pointer";
+        b.onclick = e => { e.stopPropagation(); if (l !== document.documentElement.lang) setLang(l); };
+        langRow.appendChild(b);
+      }
+      document.body.appendChild(langRow); paint();
+      new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    function go() {
+      if (!holding) return; holding = false; cancelAnimationFrame(hraf);
+      for (const r of [langRow, bottomEl]) if (r) { r.style.opacity = "0"; r.style.pointerEvents = "none"; setTimeout(() => r.remove(), 350); }
+      try { o.onStart && o.onStart(); } catch (e) {}
+      t0 = performance.now(); raf = requestAnimationFrame(frame);
     }
     function frame(now) {
       if (last) ft.push(now - last); last = now;
       const t = (now - t0) / 1000;
       // hold the tied roll until the opening tiles are in (at most 1.8 s), then run the timeline
       if (!started && t >= T_TIE && !o.isReady()) { if (t < 1.8) { draw(T_TIE - 1e-3); raf = requestAnimationFrame(frame); return; } }
-      if (!started && t >= T_TIE) { started = true; window.__introHold = Math.round((t - T_TIE) * 1000); t0 = now - T_TIE * 1000; }
+      if (!started && t >= T_TIE) { started = true; try { o.onUnroll && o.onUnroll(); } catch (e) {} window.__introHold = Math.round((t - T_TIE) * 1000); t0 = now - T_TIE * 1000; }
       const tt = (now - t0) / 1000;
       if (tt >= T_END) { cv.style.background = "none"; draw(T_END); finish(false); return; }
       draw(tt); raf = requestAnimationFrame(frame);
     }
-    cv.addEventListener("pointerdown", () => finish(true));
-    addEventListener("keydown", function k(e) { if (!done) e.stopImmediatePropagation(); finish(true); removeEventListener("keydown", k); });   // the skip key does nothing else
+    // a tap skips the opening; while the roll waits, a tap (click: a touch counts as a gesture only on release) opens it
+    cv.addEventListener("pointerdown", () => { if (!holding && t0) finish(true); });
+    cv.addEventListener("click", () => go());
+    addEventListener("keydown", function k(e) { if (!done) e.stopImmediatePropagation();
+      if (holding) { if ((e.key === "Enter" || e.key === " ") && !e.target.closest?.("#introLangs,#introBottom")) go(); return; }   // Enter on a language picks it
+      finish(true); removeEventListener("keydown", k); });   // the skip key does nothing else
     window.__introEnd = T_END;
     Promise.all(["closed", "open", "tie"].map(n => load(new URL(`intro/${n}.webp`, SRC).href))).then(([closed, open, tie]) => {
       if (!closed || !open || !tie) { finish(true); return; }          // assets missing: skip the intro, never block the viewer
@@ -111,6 +169,7 @@
       window.__introReady = true;
       draw(0);
       if (o.paused || done) return;
+      if (o.hold && o.hold()) { holding = true; cv.setAttribute("role", "button"); cv.setAttribute("aria-label", (o.holdLabel && o.holdLabel()) || ""); hraf = requestAnimationFrame(holdFrame); showLangs(); showBottom(); return; }
       t0 = performance.now(); raf = requestAnimationFrame(frame);
     });
   }
