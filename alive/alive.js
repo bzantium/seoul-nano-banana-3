@@ -1786,14 +1786,26 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
       function replay() {
         let i = 0; const next = () => { if (i >= Alive.SEC.length || Alive.tour || document.body.classList.contains("story")) return; flyTo(Alive.SEC[i++]); flight.timer = setTimeout(next, 4200); }; next();
       }
-      function shareCard() {
+      const STRIP = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = "overview_strip.jpg"; });
+      // owner 12/10: the card shows the painting itself and the ten tales found, not a color band and ten ticks
+      async function shareCard() {
         const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const x = c.getContext("2d");
-        const g = x.createLinearGradient(0, 0, 1200, 0); ["#3c4a63", "#d9c9a2", "#e8c27a", "#d98a5c", "#25304a"].forEach((col, k) => g.addColorStop(k / 4, col));
-        x.fillStyle = "#f3e8d4"; x.fillRect(0, 0, 1200, 630); x.fillStyle = g; x.fillRect(60, 120, 1080, 220);
-        x.fillStyle = "#2b241c"; x.font = "bold 44px serif"; x.textAlign = "center"; x.fillText(T("huntShare"), 600, 90);
-        Alive.SEC.forEach((id, k) => { const tx = 120 + k * 107, ty = 470; x.save(); x.translate(tx, ty); x.rotate(-0.08 + 0.05 * Math.sin(k));
-          x.fillStyle = "rgba(184,50,42,.92)"; x.fillRect(-36, -36, 72, 72); x.fillStyle = "#fbe9d6"; x.strokeStyle = "#fbe9d6"; x.lineWidth = 6; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(-15, 1); x.lineTo(-4, 12); x.lineTo(16, -11); x.stroke(); x.restore(); });
-        x.fillStyle = "#6b4f36"; x.font = "22px sans-serif"; x.fillText("10 / 10", 600, 580);
+        const strip = await STRIP;       // loaded ahead, so the share sheet still opens inside the tap (iOS needs that)
+        const FONT = '"ScrollUI","NotoJPSub","NotoSCSub",system-ui,sans-serif';
+        try { await Promise.all([document.fonts.load("700 44px ScrollUI", T("huntShare")), document.fonts.load("20px ScrollUI", "10 / 10")]); } catch (e) {}
+        x.fillStyle = "#f3e8d4"; x.fillRect(0, 0, 1200, 630);
+        x.fillStyle = "#2b241c"; x.font = "700 42px " + FONT; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillText(T("huntShare"), 600, 74);
+        if (strip) { const h = Math.round(1080 * strip.height / strip.width); x.drawImage(strip, 60, 100, 1080, h); x.strokeStyle = "#6b4f36"; x.lineWidth = 2; x.strokeRect(59, 99, 1082, h + 2); }
+        Alive.SEC.forEach((id, k) => {           // two rows of five, each tale drawn whole in its cell with a red seal
+          const cx = 60 + (k % 5) * 218, cy = 268 + Math.floor(k / 5) * 160, cw = 202, ch = 146, got = hunt.found.has(id);
+          x.fillStyle = got ? "#efe2c9" : "#e7d8bc"; x.beginPath(); x.roundRect ? x.roundRect(cx, cy, cw, ch, 10) : x.rect(cx, cy, cw, ch); x.fill();
+          const t = thumb(id, !got);
+          if (t.width > 1) { const s = Math.min((cw - 20) / t.width, (ch - 20) / t.height, 2); const w = t.width * s, h = t.height * s; x.drawImage(t, cx + (cw - w) / 2, cy + (ch - h) / 2, w, h); }
+          if (got) { x.save(); x.translate(cx + cw - 18, cy + 18); x.rotate(-0.1); x.fillStyle = "#b8322a"; x.fillRect(-13, -13, 26, 26);
+            x.strokeStyle = "#fbe9d6"; x.lineWidth = 3.5; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(-6, 0); x.lineTo(-1.5, 5); x.lineTo(7, -5); x.stroke(); x.restore(); }
+        });
+        x.fillStyle = "#6b4f36"; x.font = "20px " + FONT; x.textAlign = "left"; x.fillText(count() + " / " + N, 60, 612);
+        x.textAlign = "right"; x.fillText("bzantium.github.io/demos/seoul-nano-banana-3", 1140, 612);
         c.toBlob(async b => {
           const f = new File([b], "seoul-secrets.png", { type: "image/png" });
           try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: T("huntShare") }); return; } } catch (e) {}
