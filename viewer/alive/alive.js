@@ -953,7 +953,14 @@
     const { bar, card } = dayBox(), sc = c.h / Math.max(1, innerHeight - bar);
     // looking past the painting's foot is only hidden where the card spans the screen (a phone); on a wide screen
     // the card is 580 px and the void would show beside it as a black band (owner 12/09), so stay inside there
-    return { ...c, cy: c.cy + card * sc / 2, slack: innerWidth < 720 ? card * sc : 0 };
+    if (innerWidth < 720) return { ...c, cy: c.cy + card * sc / 2, slack: card * sc };
+    // Wide screens: near the painting's foot the camera can't go low enough, and the subject would sit behind the card
+    // (owner 12/10: Cheese hidden at "faster than the rain"). Then the card moves to the top for that step and the
+    // subject is framed below it. Once moved it stays there until the step changes, so it never flips back and forth.
+    const R = Alive.tour, h = Math.min(c.h, 10880 * 0.995), low = c.cy + card * sc / 2, max = 10880 - h / 2;
+    const top = (R && R.cardTop) || (low - max) / sc > card * 0.3;
+    if (R && top && !R.cardTop) { R.cardTop = true; ui && ui.dayCardTop && ui.dayCardTop(true); }
+    return { ...c, cy: top ? c.cy - card * sc / 2 : low, slack: 0 };
   }
   function stopCam(id, foot) {
     let r = STORIES[id]; if (!r) return curCam();
@@ -965,9 +972,9 @@
   // seconds each step stays before auto-advance moves on (chapters: the scene, then time to read)
   function dayHold(k) {
     const [id, kind] = DAY[k];
-    if (kind === "s") return 7;
-    if (kind === "w") return Math.max(7, dayScene(DAY[k][2]).hold);
-    const s = dayScene(id); return (reduced.matches ? 0 : (s.hold || s.script.t)) + 4;
+    if (kind === "s") return 6;                                          // owner 12/10: the day felt slow; a beat less everywhere
+    if (kind === "w") return Math.max(6, dayScene(DAY[k][2]).hold);
+    const s = dayScene(id); return (reduced.matches ? 0 : (s.hold || s.script.t)) + 3;
   }
   Alive.dayLength = () => DAY.reduce((a, _, k) => a + dayHold(k), 0) + DAY.length * 2.4;
   // One-shot actors (the bus-stop balloon lets go, the rider pulls away) belong to their own day step: entering that
@@ -995,6 +1002,7 @@
     k = clamp(k, 0, DAY.length - 1);
     if (k === R.k) { if (k <= dayIndex("balloon") || k <= dayIndex("rider")) resetOneShots(k); ui && ui.dayChanged(R); return; }   // a jump to the step it is on replays it
     R.k = k; R.phase = "fly"; R.t = 0; R.from = curCam(); R.armed = false; R.cue = false;
+    if (R.cardTop) { R.cardTop = false; ui && ui.dayCardTop && ui.dayCardTop(false); }      // each step decides afresh (withCard)
     const ch = dayChapter(k);
     resetOneShots(k);
     // only the chapter that holds her now and the one we go to keep their state; the rest rest as the painting
@@ -1004,7 +1012,13 @@
     ui && ui.dayChanged(R);
   }
   function dayNext() { const R = Alive.tour; if (!R || R.name !== "day") return; if (R.k >= DAY.length - 1) endTour(true); else goDay(R.k + 1); }
-  function dayAuto(on) { const R = Alive.tour; if (!R || R.name !== "day") return; R.auto = on == null ? !R.auto : on; if (R.phase === "hold") R.t = 0; ui && ui.dayChanged(R); }
+  function dayAuto(on) {
+    const R = Alive.tour; if (!R || R.name !== "day") return; R.auto = on == null ? !R.auto : on;
+    // owner 12/10: play pressed after a step had played out waited its whole hold again (5 s and more). Now a step
+    // that is over moves on after a short beat; one still playing keeps the time it has left.
+    if (R.auto && R.phase === "hold" && R.cue) R.t = Math.max(R.t, dayHold(R.k) - 0.8);
+    ui && ui.dayChanged(R);
+  }
   function stepDay(R, dt) {
     const [id, kind, , foot] = DAY[R.k], ch = dayChapter(R.k);
     if (R.phase === "fly") {
@@ -1194,6 +1208,34 @@
   Alive.render = () => draw(0);
   // test: redraw the current state with the camera the last frame used (the tour moves the camera after drawing)
   Alive.renderSame = () => { forcedT = Alive.lastT || null; try { draw(0); } finally { forcedT = null; } };
+  // An in-page yes/no (owner 12/10: the browser's confirm() left full screen and looked foreign). Resolves true or false;
+  // Escape, the backdrop and Cancel say no; focus starts on Cancel, since the yes clears progress.
+  Alive.ask = (q, okLabel, cancelLabel) => new Promise(done => {
+    if (!document.getElementById("askCss")) { const st = document.createElement("style"); st.id = "askCss"; st.textContent = `
+#ask{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(0,0,0,.45);padding:20px;opacity:0;transition:opacity .2s}
+#ask.on{opacity:1} #ask .bx{width:min(360px,100%);background:rgb(24,21,18);color:#f6efe1;border-radius:14px;padding:20px 18px 14px;box-shadow:0 10px 36px rgba(0,0,0,.45);word-break:keep-all;overflow-wrap:anywhere}
+html:lang(ja) #ask .bx,html:lang(zh-Hans) #ask .bx{word-break:normal;line-break:strict}
+#ask p{margin:0 0 16px;font-size:15px;line-height:1.55} #ask .bt{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#ask button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(246,239,225,.25);background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+#ask button.ok{background:#b0302a;border-color:#b0302a;color:#fff6ea;font-weight:600}
+#ask button:focus-visible{outline:2px solid #ffd54a;outline-offset:2px}
+@media (hover:hover){#ask button:not(.ok):hover{background:rgba(255,255,255,.08)} #ask button.ok:hover{filter:brightness(1.08)}}
+@media (prefers-reduced-motion: reduce){#ask{transition:none}}`; document.head.appendChild(st); }
+    const back = document.activeElement, el = document.createElement("div"); el.id = "ask";
+    el.setAttribute("role", "alertdialog"); el.setAttribute("aria-modal", "true");
+    el.innerHTML = '<div class="bx"><p></p><div class="bt"><button type="button" class="no"></button><button type="button" class="ok"></button></div></div>';
+    el.querySelector("p").textContent = q; el.querySelector(".no").textContent = cancelLabel || "Cancel"; el.querySelector(".ok").textContent = okLabel || "OK";
+    el.setAttribute("aria-label", q);
+    const end = yes => { removeEventListener("keydown", key, true); el.classList.remove("on"); setTimeout(() => el.remove(), 200);
+      try { back && back.isConnected && back.focus({ preventScroll: true }); } catch (e) {} done(yes); };
+    const key = e => { e.stopImmediatePropagation();          // the viewer's keys stay quiet while it is open
+      if (e.key === "Escape") { e.preventDefault(); end(false); }
+      else if (e.key === "Tab") { e.preventDefault(); const b = [...el.querySelectorAll("button")], i = b.indexOf(document.activeElement); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } };
+    el.addEventListener("click", e => { if (e.target === el) end(false); });
+    el.querySelector(".no").onclick = () => end(false); el.querySelector(".ok").onclick = () => end(true);
+    addEventListener("keydown", key, true); document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("on")); el.querySelector(".no").focus({ preventScroll: true });
+  });
   Alive.scenes = scenes; Alive.balloon = balloon; Alive.rider = rider; Alive.riderAt = t => riderAt(t); Alive.assets = () => A;
   Alive.tourLength = (kind, opts) => {
     const o = opts || {}, ids = o.legs || ["s1", "s2", "s3", "s4", "s5"];
@@ -1211,12 +1253,13 @@
       tourChanged: kind => {
         H.$("bFollowCat").classList.toggle("on", kind === "day" || kind === "cat");
         clearTimeout(pillT);
-        day.show(kind === "day");
+        day.show(kind === "day"); if (kind !== "day") day.cardTop(false);
         if (kind && kind !== "day") { pill.textContent = H.T().followStop || ""; pill.style.opacity = "1"; pillT = setTimeout(() => pill.style.opacity = "0", 3200); }
         else pill.style.opacity = "0";
       },
       dayChanged: R => day.render(R),
       dayCue: on => day.cue(on),
+      dayCardTop: on => day.cardTop(on),
       waiting: on => {     // the first way into Cheese's day loads her (a second or two): say so, quietly
         clearTimeout(pillT);
         if (on) { pill.textContent = H.T().dayLoading || ""; pill.style.opacity = "1"; pillT = setTimeout(() => pill.style.opacity = "0", 15000); }
@@ -1244,6 +1287,7 @@ html:lang(ja) #dayCard .tx,html:lang(zh-Hans) #dayCard .tx{word-break:normal;lin
 @media (prefers-reduced-motion: reduce){#dayCard .nx.cue{animation:none;box-shadow:0 0 0 2px rgba(255,213,74,.5)}}
 @media (hover:hover){#dayCard button:not(:disabled):hover{background:rgba(255,255,255,.12)}}
 @media (min-width:720px){#dayCard{left:50%;right:auto;width:580px;transform:translateX(-50%);border-radius:12px 12px 0 0;padding:8px 16px 2px}}
+@media (min-width:720px){#dayCard.top{top:calc(12px + var(--st,0px));bottom:auto;width:min(580px,calc(100vw - 270px));border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.3)}}
 @media (prefers-reduced-motion: reduce){#dayCard .tx{transition:none}}
 body.day #sbtn,body.day #aliveChip,body.day #cap{opacity:0!important;pointer-events:none}`;
       document.head.appendChild(st);
@@ -1301,6 +1345,7 @@ body.day #sbtn,body.day #aliveChip,body.day #cap{opacity:0!important;pointer-eve
           if (was && (had || document.activeElement === document.body)) refocus(backTo); backTo = null; }
       }
       let cardH = 0; if (window.ResizeObserver) new ResizeObserver(() => { cardH = el.getBoundingClientRect().height; }).observe(el);
+      const cardTop = on => el.classList.toggle("top", !!on);
       Alive.dayCardH = () => el.style.display === "none" ? 0 : (cardH || (cardH = el.getBoundingClientRect().height));
       new MutationObserver(() => { const R = Alive.tour; if (R && R.name === "day") { measure(); lastK = -1; render(R); cue(R.cue && !R.auto && R.k < DAY.length - 1);
           document.fonts && document.fonts.ready.then(() => { if (Alive.tour === R) measure(); }); } })
@@ -1308,7 +1353,7 @@ body.day #sbtn,body.day #aliveChip,body.day #cap{opacity:0!important;pointer-eve
       addEventListener("resize", () => { if (el.style.display !== "none") measure(); });
       const cue = on => { const b = $c(".nx"), T = H.T(); b.classList.toggle("cue", !!on);
         if (Alive.tour && Alive.tour.k < DAY.length - 1) textIcon(b, on ? T.dayFollow || T.dayNext : T.dayNext || "", "next"); };
-      return { show, render: R => { cue(false); render(R); }, cue };
+      return { show, render: R => { cue(false); render(R); }, cue, cardTop };
     })();
     // focus goes back where it was when a layer closes; failing that, to the menu button (never lost on body)
     function refocus(t) { const ok = t && t !== document.body && t.isConnected && t.offsetParent !== null; try { (ok ? t : document.getElementById("menu"))?.focus({ preventScroll: true }); } catch (e) {} }
@@ -1360,9 +1405,11 @@ html:lang(ja) #startPanel,html:lang(zh-Hans) #startPanel{word-break:normal;line-
 @media (min-width:720px){#startPanel{left:calc(16px + var(--sl,0px));right:auto;bottom:calc(var(--bar,30px) + var(--sb,0px) + 16px);width:400px;border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.35)}}
 #startPanel h2{margin:0 34px 4px 0;font-size:18px;letter-spacing:1px;font-weight:600}
 #startPanel .in{margin:0 0 12px;font-size:13.5px;line-height:1.5;opacity:.82}
-#startPanel .fs{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;padding:7px 12px;border:1px solid rgba(255,236,200,.28);border-radius:999px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;opacity:.9}
+#startPanel .pills{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 12px} #startPanel .pills:not(:has(button:not([hidden]))){display:none}
+#startPanel .fs,#startPanel .snd{display:flex;align-items:center;gap:6px;margin:0;padding:7px 12px;border:1px solid rgba(255,236,200,.28);border-radius:999px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;opacity:.9}
 #startPanel .fs::before{content:"";width:12px;height:12px;border:1.6px solid currentColor;border-radius:2px;flex:none}
-@media (hover:hover){#startPanel .fs:hover{opacity:1;background:rgba(255,255,255,.08)}}
+#startPanel .snd svg{width:15px;height:15px;flex:none}
+@media (hover:hover){#startPanel .fs:hover,#startPanel .snd:hover{opacity:1;background:rgba(255,255,255,.08)}}
 #startPanel .x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:inherit;font:inherit;font-size:15px;opacity:.75;cursor:pointer;border-radius:10px}
 #startPanel .en{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,236,200,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
 #startPanel .en b{display:block;font-size:15px;font-weight:600;color:var(--gold,#ffd54a)} #startPanel .en span{display:block;font-size:12.5px;line-height:1.45;opacity:.8;margin-top:2px}
@@ -1385,7 +1432,7 @@ body.panel #sbtn{opacity:0!important;pointer-events:none} @media (max-width:719p
       const PAW = '<svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="#f3d9c4" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 22.5c0-4 3-7.2 6.5-7.2s6.5 3.2 6.5 7.2c0 3-2.6 4.3-6.5 4.3s-6.5-1.3-6.5-4.3z"/><ellipse cx="8" cy="13.5" rx="2.4" ry="3.2" transform="rotate(-18 8 13.5)"/><ellipse cx="13.4" cy="8.6" rx="2.4" ry="3.3" transform="rotate(-6 13.4 8.6)"/><ellipse cx="20.6" cy="8.6" rx="2.4" ry="3.3" transform="rotate(6 20.6 8.6)"/><ellipse cx="26" cy="13.5" rx="2.4" ry="3.2" transform="rotate(18 26 13.5)"/></g></svg>';
       const SEAL = '<svg viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(-5 17 17)"><rect x="5" y="5" width="24" height="24" rx="3" fill="#b0302a"/><rect x="8" y="8" width="18" height="18" rx="2" fill="none" stroke="#f3d9c4" stroke-width="1.6"/><text x="17" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#f3d9c4">설</text></g></svg>';
       const el = document.createElement("div"); el.id = "startPanel"; el.setAttribute("role", "region");
-      el.innerHTML = '<button class="x" type="button">' + SVG.x + '</button><h2></h2><p class="in"></p><button class="fs" type="button" hidden></button>' +
+      el.innerHTML = '<button class="x" type="button">' + SVG.x + '</button><h2></h2><p class="in"></p><div class="pills"><button class="fs" type="button" hidden></button><button class="snd" type="button" hidden></button></div>' +
         '<button class="en day" type="button">' + PAW + '<div><b></b><span></span></div></button>' +
         '<button class="en hunt" type="button">' + SEAL + '<div><b></b><span class="sub"></span><span class="how"></span></div></button>' +
         '<button class="ds" type="button"></button>';
@@ -1395,6 +1442,14 @@ body.panel #sbtn{opacity:0!important;pointer-events:none} @media (max-width:719p
         const upd = () => { fs.hidden = !ok || !!document.fullscreenElement; };
         fs.onclick = () => { document.documentElement.requestFullscreen().catch(() => {}); };
         document.addEventListener("fullscreenchange", upd); upd(); }
+      // owner 12/10: and the music, on or off, like the full-screen row (alive/music.js; absent without Web Audio)
+      { const sn = el.querySelector(".snd"), M = () => window.SeoulMusic;
+        const ICON = { on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>',
+                       off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>' };
+        const upd = () => { if (!M()) { sn.hidden = true; return; } sn.hidden = false; const live = M().on;
+          sn.innerHTML = (live ? ICON.on : ICON.off) + "<span></span>"; sn.lastChild.textContent = T(live ? "panelSoundOff" : "panelSoundOn"); sn.setAttribute("aria-pressed", live ? "true" : "false"); };
+        sn.onclick = () => { if (M()) M().setOn(!M().on); upd(); };
+        addEventListener("seoulsound", upd); el._sndUpd = upd; upd(); }
       const coach = document.createElement("div"); coach.id = "pinchCoach";
       coach.innerHTML = '<svg viewBox="0 0 96 72" aria-hidden="true"><g fill="none" stroke="#2b241c" stroke-width="2.4" stroke-linecap="round"><path d="M30 66c-6-8-8-16-4-22l10-4 4 8"/><path class="f" d="M36 40l-10-14"/><path class="f f2" d="M44 46l14 10"/><path d="M40 48c6 6 12 10 22 12"/></g><g class="f" fill="#2b241c"><circle cx="26" cy="26" r="3.2"/></g><g class="f f2" fill="#2b241c"><circle cx="58" cy="56" r="3.2"/></g></svg><div></div>';
       document.body.appendChild(coach);
@@ -1406,7 +1461,7 @@ body.panel #sbtn{opacity:0!important;pointer-events:none} @media (max-width:719p
         $p(".day b").textContent = T("entryDay"); $p(".day span").textContent = T("entryDaySub");
         $p(".hunt b").innerHTML = ""; $p(".hunt b").append(T("entryHunt"), Object.assign(document.createElement("i"), { textContent: huntN() }));
         $p(".hunt .sub").textContent = T("entryHuntSub"); $p(".hunt .how").textContent = T("huntHow");
-        $p(".ds").textContent = T("panelDismiss"); $p(".fs").textContent = T("panelFull"); $p(".x").setAttribute("aria-label", T("close") || T("huntClose"));
+        $p(".ds").textContent = T("panelDismiss"); $p(".fs").textContent = T("panelFull"); el._sndUpd && el._sndUpd(); $p(".x").setAttribute("aria-label", T("close") || T("huntClose"));
         el.setAttribute("aria-label", T("title"));
         $p(".hunt").hidden = !HUNT; $p(".day").hidden = !!Alive.failed;
         // returning visitors: the story button is the tour chip (no duration or step count, owner)
@@ -1474,7 +1529,7 @@ body.panel #sbtn{opacity:0!important;pointer-events:none} @media (max-width:719p
         Alive.resetProgress = () => {
           for (const k of ["seoulDayStep", "seoulDayDone", "seoulSecrets", "seoulPanelSeen", "seoulPinchSeen", "seoulHuntIntro", "seoulHuntTaught"]) { try { localStorage.removeItem(k); } catch (e) {} }
           hunt.found && hunt.found.clear(); hunt.fx = null; label(); Alive.huntUI && Alive.huntUI.render && Alive.huntUI.render(); };
-        resetBtn.onclick = () => { if (!confirm(T(HUNT ? "resetConfirm" : "resetConfirmDay"))) return; Alive.resetProgress(); };
+        resetBtn.onclick = async () => { if (!await Alive.ask(T(HUNT ? "resetConfirm" : "resetConfirmDay"), T("resetProgress"), T("cancel"))) return; Alive.resetProgress(); };
       }
       { const sh = document.getElementById("sheet"); if (sh) new MutationObserver(() => { if (sh.classList.contains("open")) hide(); }).observe(sh, { attributes: true, attributeFilter: ["class"] }); }
       const sb = H.$("sbtn"); if (sb) { const plain = sb.onclick; sb.onclick = e => { if (Alive.failed) return plain && plain.call(sb, e); startDayFromPanel(); }; }   // assets failed: the plain stories
@@ -1675,8 +1730,8 @@ body.huntcard #sbtn,body.huntcard #huntChip{opacity:0;pointer-events:none}
       // owner 12/09: a toggle that shows its state (hide / show again); the menu row and the start panel also turn it back on
       book.querySelector(".off").onclick = () => { hunt.off = !hunt.off; LS.set("seoulHuntOff", hunt.off ? "1" : "0"); show(); Alive.panel && Alive.panel.refresh && Alive.panel.refresh(); window.SeoulMenu && window.SeoulMenu.render(); };
       // owner 12/09: start the hunt over: only the hunt's own progress (found, hints, the find effect); Cheese's Day is kept
-      book.querySelector(".restart").onclick = () => {
-        if (!confirm(T("huntRestartQ"))) return;
+      book.querySelector(".restart").onclick = async () => {
+        if (!await Alive.ask(T("huntRestartQ"), T("huntRestart"), T("cancel"))) return;
         hunt.found.clear(); hunt.fx = null; hunt.warm = {}; hunt.warmNow = false; hunt.cueShown = {}; hunt.near = {}; hunt.seen = {}; hunt.sv = {}; hunt.drawnNow = [];
         for (const k of Object.keys(hintT)) delete hintT[k];
         try { localStorage.removeItem("seoulSecrets"); localStorage.removeItem("seoulSecretHints"); } catch (e) {}

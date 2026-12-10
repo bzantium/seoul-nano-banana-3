@@ -188,11 +188,11 @@ if (location.hostname === "bzantium.github.io") {
   <div id="slist" style="margin-top:8px"></div>
 </div>
 <script src="vendor/openseadragon/openseadragon.min.js"></script>
-<script src="intro.js"></script>
-<script src="alive/alive.js?v=1208233924"></script>
+<script src="intro.js?v=1210003414"></script>
+<script src="alive/alive.js?v=1210005251"></script>
 <script src="alive/menu.js?v=1208233741"></script>
 <script src="alive/making.js?v=1208233825"></script>
-<script src="alive/music.js?v=1209233823"></script>
+<script src="alive/music.js?v=1210003414"></script>
 <script>
 (async function () {
   // ---------- opening: rolled scroll that unrolls over the live viewer (once per session; ?intro=1 replays) ----------
@@ -211,7 +211,12 @@ if (location.hostname === "bzantium.github.io") {
     } else {
       window.SeoulIntro.run({ paintH: () => innerHeight - document.getElementById("bar").getBoundingClientRect().height,
         isReady: () => { const it = viewerRef && viewerRef.world.getItemAt(0); return !!(it && it.getFullyLoaded()); },
-        paused: qIntro === "pause", onDone: endIntro });
+        paused: qIntro === "pause", onDone: endIntro,
+        // the tied roll waits for a tap, with the languages along the top (owner 12/10: language first); with sound on,
+        // that tap also starts the opening cue and the music (alive/music.js)
+        hold: () => { window.SeoulMusic && SeoulMusic.wantsIntro(); return true; }, holdLabel: () => (window.SeoulMusic && SeoulMusic.tapLabel()) || T.introTap || "",
+        holdBottom: () => window.SeoulMusic ? SeoulMusic.introToggle() : null,
+        onStart: () => window.SeoulMusic && SeoulMusic.begin(), onUnroll: () => window.SeoulMusic && SeoulMusic.unroll() });
     }
   } else introDone = true;
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, x) => { try { localStorage.setItem(k, x); } catch (e) {} } };
@@ -229,13 +234,15 @@ if (location.hostname === "bzantium.github.io") {
     document.querySelectorAll("[data-i18n-title]").forEach(e => e.title = T[e.dataset.i18nTitle]);
   }
   try { await loadLang(lang); } catch (e) { await loadLang("ko"); }
+  window.__langEarly = l => loadLang(l).then(() => LS.set("seoulLang", l));   // the opening's language row, before the menu exists
   let meta;
   try { meta = await (await fetch("scroll.json")).json(); }
   catch (e) { document.body.insertAdjacentHTML("beforeend", `<p style='position:fixed;top:45%;width:100%;text-align:center'>${T.loadError}</p>`); return; }
   const W = meta.W, H = meta.H, S = meta.stories;
+  const TV = meta.tiles_v ? "?v=" + meta.tiles_v : "";      // OpenSeadragon carries it to every tile URL: a repaint is never served from cache
   const $ = id => document.getElementById(id);
   const v = viewerRef = OpenSeadragon({
-    element: $("osd"), prefixUrl: "vendor/openseadragon/images/", tileSources: "tiles/scroll.dzi",
+    element: $("osd"), prefixUrl: "vendor/openseadragon/images/", tileSources: "tiles/scroll.dzi" + TV,
     showNavigationControl: false, maxZoomPixelRatio: 1.0, visibilityRatio: 1, constrainDuringPan: true,
     animationTime: 0.9, springStiffness: 9, blendTime: 0, immediateRender: false, imageLoaderLimit: 8,
     minZoomImageRatio: 1, preserveImageSizeOnResize: false, smoothTileEdgesMinZoom: Infinity,

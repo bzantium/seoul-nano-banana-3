@@ -31,7 +31,7 @@ def main(tag, x, y, w, h, prompt, margin=40):
     m = np.zeros((C, C), np.uint8); m[y - margin - cy:y + h + margin - cy, x - margin - cx:x + w + margin - cx] = 255
     Image.fromarray(m, "L").save(F / f"{tag}_mask.png")
     r = nb.call(f"region_{tag}", F / f"{tag}_fixed", prompt, images=[(send, "base_image"), (F / f"{tag}_mask.png", "mask")],
-                size="2K", ar="1:1")
+                size="2K", ar="1:1", model_id=os.environ.get("SCROLL_MODEL"))   # nb.model(): the public id first
     if not r["files"]: print("!! failed"); return
     fx = Image.open(F / f"{tag}_fixed.png").convert("RGB")
     if fx.size != (C, C): fx = fx.resize((C, C), Image.LANCZOS)

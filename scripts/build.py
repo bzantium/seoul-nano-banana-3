@@ -41,7 +41,9 @@ def main(metrics=True):
         rows.append(r)
     meta_p = V / "scroll.json"
     old = json.loads(meta_p.read_text()) if meta_p.exists() else {}
-    meta = {"W": Wd, "H": Hd, "windows": rows, "stories": old.get("stories", [])}
+    # tiles_v: the viewer appends it to the tile URLs, so browsers fetch the new tiles after a repaint (owner 12/10:
+    # the removed rooftop signs still showed from cache)
+    meta = {"W": Wd, "H": Hd, "tiles_v": time.strftime("%Y%m%d%H%M%S"), "windows": rows, "stories": old.get("stories", [])}
     meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     (ROOT / "data/seams.json").write_text(json.dumps(rows, indent=1))
     print("done")

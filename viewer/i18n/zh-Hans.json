@@ -255,5 +255,8 @@
  "huntRestartQ": "要清除所有已找到的传说，从头重新寻找吗？",
  "panelFull": "全屏观看效果更好",
  "huntTap": "点一下找到",
- "menuSeams": "接缝"
+ "menuSeams": "接缝",
+ "panelSoundOn": "打开背景音乐",
+ "panelSoundOff": "关闭背景音乐",
+ "cancel": "取消"
 }
